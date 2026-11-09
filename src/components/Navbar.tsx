@@ -46,6 +46,7 @@ export default function Navbar() {
     { label: "Services", href: "/services" },
     { label: "Projects", href: "/projects" },
     { label: "Pricing", href: "/pricing" },
+    { label: "Insights", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ];
 
@@ -196,3 +197,4 @@ export default function Navbar() {
     </>
   );
 }
+

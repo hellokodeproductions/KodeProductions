@@ -92,6 +92,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href="/blog" className="hover:text-white transition-colors">
+                  Insights & Journal
+                </a>
+              </li>
+              <li>
                 <a href="/contact" className="hover:text-white transition-colors">
                   Contact & Inquiries
                 </a>

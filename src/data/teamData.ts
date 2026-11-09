@@ -44,3 +44,4 @@ export const teamMembers: TeamMember[] = [
     image: "/assets/brand/brand-page-7.jpg",
   },
 ];
+

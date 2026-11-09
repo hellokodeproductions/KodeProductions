@@ -122,3 +122,4 @@ export default function ProjectCard({ project, layout = "standard" }: ProjectCar
     </>
   );
 }
+

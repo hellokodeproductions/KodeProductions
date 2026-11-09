@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { OrganizationSchema, LocalBusinessSchema } from "@/components/JsonLd";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 const magnetik = localFont({
   src: [
@@ -92,6 +94,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${magnetik.variable} ${montserrat.variable} dark scroll-smooth`}>
       <body className="min-h-screen bg-[#07070d] text-white flex flex-col font-sans antialiased selection:bg-[#703fed] selection:text-white">
+        <GoogleAnalytics />
+        <OrganizationSchema />
+        <LocalBusinessSchema />
         {children}
       </body>
     </html>

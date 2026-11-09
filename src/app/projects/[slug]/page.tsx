@@ -1,3 +1,4 @@
+
 import React from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -16,6 +17,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { projectsData, ProjectItem } from "@/data/projectsData";
 
 export function generateStaticParams() {
@@ -91,13 +93,12 @@ export default async function ProjectDetailPage({
         </div>
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
-          <a
-            href="/projects"
-            className="inline-flex items-center text-xs font-mono text-zinc-400 hover:text-white transition-colors mb-2"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 mr-1" />
-            Back to All Projects
-          </a>
+          <Breadcrumbs
+            items={[
+              { label: "Projects", href: "/projects" },
+              { label: project.title },
+            ]}
+          />
 
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#703fed]/20 text-[#bfaeff] border border-[#703fed]/40">
@@ -280,3 +281,4 @@ export default async function ProjectDetailPage({
     </div>
   );
 }
+

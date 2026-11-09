@@ -14,6 +14,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import PricingSection from "@/components/PricingSection";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { ServiceSchema } from "@/components/JsonLd";
 import { servicesData, ServiceItem } from "@/data/servicesData";
 import { testimonialsData } from "@/data/testimonialsData";
 
@@ -64,6 +66,13 @@ export default async function ServiceDetailPage({
     <div className="min-h-screen bg-[#07070d] text-white selection:bg-[#703fed] selection:text-white">
       <Navbar />
 
+      <ServiceSchema
+        name={service.title}
+        serviceType={service.subtitle}
+        description={service.shortDescription}
+        url={`https://kodeproductions.in/services/${service.slug}`}
+      />
+
       {/* Hero */}
       <section className="relative pt-36 pb-20 sm:pt-44 sm:pb-28 overflow-hidden">
         <div className="absolute inset-0 z-0">
@@ -78,14 +87,13 @@ export default async function ServiceDetailPage({
           <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-3/4 h-80 bg-[#703fed]/20 blur-[130px] pointer-events-none" />
         </div>
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
-          <a
-            href="/services"
-            className="inline-flex items-center text-xs font-mono text-zinc-400 hover:text-white transition-colors mb-2"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 mr-1" />
-            Back to All Services
-          </a>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
+          <Breadcrumbs
+            items={[
+              { label: "Services", href: "/services" },
+              { label: service.title },
+            ]}
+          />
 
           <div className="flex items-center justify-center space-x-2">
             <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#703fed]/20 text-[#bfaeff] border border-[#703fed]/40">
@@ -266,3 +274,4 @@ export default async function ServiceDetailPage({
     </div>
   );
 }
+

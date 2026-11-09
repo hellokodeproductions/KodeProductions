@@ -48,3 +48,4 @@ export const testimonialsData: TestimonialItem[] = [
     isVerified: true,
   },
 ];
+
