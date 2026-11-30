@@ -28,6 +28,10 @@ import VideoModal from "@/components/VideoModal";
 import ProjectCard from "@/components/ProjectCard";
 import ServiceCard from "@/components/ServiceCard";
 import PricingSection from "@/components/PricingSection";
+import HeroSection from "@/components/HeroSection";
+import LogoMarquee from "@/components/LogoMarquee";
+import MetricsCounter from "@/components/MetricsCounter";
+import BentoGrowthEngine from "@/components/BentoGrowthEngine";
 import { servicesData } from "@/data/servicesData";
 import { projectsData } from "@/data/projectsData";
 import { testimonialsData } from "@/data/testimonialsData";
@@ -179,96 +183,14 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#07070d] text-white selection:bg-[#703fed] selection:text-white relative">
       <Navbar />
 
-      {/* SECTION 01 — CINEMATIC HERO */}
-      <section className="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
-        {/* Background Video with Poster Fallback */}
-        <div className="absolute inset-0 z-0 overflow-hidden bg-[#07070d]">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster="/assets/projects/amber-resort/DSC07010.jpg"
-            className="w-full h-full object-cover opacity-35 filter brightness-90 contrast-105"
-          >
-            <source src="/assets/videos/hero-cinematic.mp4" type="video/mp4" />
-          </video>
+      {/* SECTION 01 — CINEMATIC HERO (OVERTAKE & GROWDIO & VIRAL SMA SYNTHESIS) */}
+      <HeroSection />
 
-          {/* Gradients to blend smoothly with dark theme */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07070d] via-[#07070d]/50 to-[#07070d]/80" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#07070d_80%)]" />
+      {/* CONTINUOUS LOGO MARQUEE (GROWDIO STYLE) */}
+      <LogoMarquee />
 
-          {/* Subtle violet ambient orb in center */}
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#703fed]/15 rounded-full blur-[140px] pointer-events-none" />
-        </div>
-
-        {/* Hero Content Container */}
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-12">
-          {/* Small Top Badge */}
-          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md mb-8 shadow-[0_0_20px_rgba(112,63,237,0.2)]">
-            <span className="w-2 h-2 rounded-full bg-[#703fed] animate-pulse" />
-            <span className="text-xs sm:text-sm font-semibold tracking-widest text-[#bfaeff] uppercase font-mono">
-              KODE PRODUCTIONS &bull; THE HOUSE OF CREATIVES
-            </span>
-          </div>
-
-          {/* Main Headline */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight font-heading leading-[1.05] mb-6">
-            WE CREATE BRANDS THAT <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#d3c2ff] to-[#703fed]">
-              MOVE BUSINESSES
-            </span>{" "}
-            FORWARD.
-          </h1>
-
-          {/* Alternative Tagline Pill */}
-          <div className="text-xs sm:text-sm md:text-base font-mono text-[#bfaeff] font-medium tracking-wide uppercase mb-6">
-            Creative Ideas &bull; Powerful Stories &bull; Measurable Growth
-          </div>
-
-          {/* Supporting Paragraph */}
-          <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-zinc-300 font-normal leading-relaxed mb-10">
-            We combine cinematic production, strategic marketing, and performance-driven execution to help hospitality brands, luxury resorts, and businesses attract the right audience, generate quality leads, and increase sales.
-          </p>
-
-          {/* CTA Group */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
-            <a
-              href="#featured-work"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-sm font-bold text-white bg-[#703fed] hover:bg-[#8352ff] rounded-full shadow-[0_0_35px_rgba(112,63,237,0.5)] hover:shadow-[0_0_45px_rgba(112,63,237,0.8)] transition-all duration-300 group"
-            >
-              <span>Explore Our Work</span>
-              <ArrowUpRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setShowreelOpen(true)}
-              className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 text-sm font-bold text-white bg-white/[0.05] hover:bg-white/[0.1] rounded-full border border-white/[0.12] transition-all duration-300 group backdrop-blur-md"
-            >
-              <div className="w-6 h-6 rounded-full bg-[#703fed] flex items-center justify-center mr-2.5 transition-transform group-hover:scale-110">
-                <Play className="w-3 h-3 fill-white text-white ml-0.5" />
-              </div>
-              <span>Watch Showreel</span>
-            </button>
-
-            <a
-              href="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 text-sm font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.04] rounded-full transition-all"
-            >
-              Start a Project
-            </a>
-          </div>
-
-          {/* Scroll Down Indicator */}
-          <div className="mt-16 sm:mt-20 flex flex-col items-center justify-center space-y-2 opacity-70 hover:opacity-100 transition-opacity">
-            <span className="text-[10px] uppercase tracking-widest text-zinc-400 font-mono">
-              Scroll to explore
-            </span>
-            <ChevronDown className="w-4 h-4 text-[#703fed] animate-bounce" />
-          </div>
-        </div>
-      </section>
+      {/* 4-COLUMN HIGH-IMPACT METRICS STRIP (GROWDIO & OVERTAKE STYLE) */}
+      <MetricsCounter />
 
       {/* SECTION 02 — INTRODUCTION / BRAND STATEMENT */}
       <section className="py-24 sm:py-32 relative border-t border-white/[0.06] bg-[#090913]">
@@ -331,6 +253,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* THE VIRAL & GROWTH ENGINE (VIRAL SMA & OVERTAKE HYBRID BENTO) */}
+      <BentoGrowthEngine />
 
       {/* SECTION 03 — FEATURED INDUSTRIES */}
       <section className="py-24 sm:py-32 relative bg-[#07070d] border-t border-white/[0.06]">
