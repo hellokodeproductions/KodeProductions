@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import { TrendingUp, Film, Target, Award } from "lucide-react";
+import RollingNumber from "./RollingNumber";
 
 export default function MetricsCounter() {
   const metrics = [
@@ -54,9 +57,9 @@ export default function MetricsCounter() {
                 </div>
 
                 <div className="space-y-1">
-                  <span className="text-4xl sm:text-5xl font-black font-heading tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-zinc-400">
-                    {item.value}
-                  </span>
+                  <div className="text-4xl sm:text-5xl font-black font-heading tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-zinc-400">
+                    <RollingNumber text={item.value} />
+                  </div>
                   <h4 className="text-sm font-bold text-white font-heading">
                     {item.label}
                   </h4>

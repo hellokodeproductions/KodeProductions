@@ -183,3 +183,294 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+/* ===== REACHWISE / FRAMER BUTTON & INTERACTION ENGINE ===== */
+.rw-btn {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  min-height: 54px;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: 0;
+  color: #ffffff;
+  transition: color 0.35s, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rw-face {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: inherit;
+  padding: 0 10px 0 24px;
+  border-radius: inherit;
+  background: #0f0e1d;
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.rw-fill {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: #703fed;
+  border-radius: inherit;
+  clip-path: circle(0% at 100% 50%);
+  transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.rw-btn:hover .rw-fill,
+.rw-btn:focus-visible .rw-fill {
+  clip-path: circle(150% at 100% 50%);
+}
+
+.rw-lbl {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+}
+
+.rw-roll {
+  display: block;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.rw-l1,
+.rw-l2 {
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.rw-btn:hover .rw-l1,
+.rw-btn:hover .rw-l2,
+.rw-btn:focus-visible .rw-l1,
+.rw-btn:focus-visible .rw-l2 {
+  transform: translateY(-100%);
+}
+
+.rw-arr {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  background: #703fed;
+  color: #ffffff;
+  overflow: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+
+.rw-arr > span {
+  grid-area: 1/1;
+  display: grid;
+  place-items: center;
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.rw-arr svg {
+  width: 15px;
+  height: 15px;
+}
+
+.rw-a2 {
+  transform: translate(-160%, 160%);
+}
+
+.rw-btn:hover .rw-a1,
+.rw-btn:focus-visible .rw-a1 {
+  transform: translate(160%, -160%);
+}
+
+.rw-btn:hover .rw-a2,
+.rw-btn:focus-visible .rw-a2 {
+  transform: none;
+}
+
+.rw-btn:hover .rw-arr,
+.rw-btn:focus-visible .rw-arr {
+  background: #ffffff;
+  color: #07070d;
+}
+
+/* Pink notification dot with expanding ping ring */
+.rw-ping {
+  position: absolute;
+  z-index: 3;
+  right: -3px;
+  top: -4px;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+.rw-ping b {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 999px;
+  background: #ff3e88;
+  color: #ffffff;
+  font: 700 11px/22px var(--font-montserrat), sans-serif;
+  text-align: center;
+  overflow: hidden;
+  transform: scale(0);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 0 2.5px #05050a;
+}
+
+.rw-ping b span {
+  display: block;
+  height: 22px;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1) 0.2s;
+}
+
+.rw-ping-r {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #703fed;
+  opacity: 0;
+}
+
+.rw-btn:hover .rw-ping b,
+.rw-btn:focus-visible .rw-ping b {
+  transform: scale(1);
+  transition-delay: 0.12s;
+}
+
+.rw-btn:hover .rw-ping b span,
+.rw-btn:focus-visible .rw-ping b span {
+  transform: translateY(-100%);
+}
+
+.rw-btn:hover .rw-ping-r,
+.rw-btn:focus-visible .rw-ping-r {
+  animation: rw-pingr 1.2s cubic-bezier(0.2, 0.6, 0.3, 1) 0.25s 2;
+}
+
+@keyframes rw-pingr {
+  0% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+.rw-btn:active {
+  transform: scale(0.97);
+  transition-duration: 0.12s;
+}
+
+/* ===== ROLLING ODOMETER DIGIT STYLES ===== */
+.rwh-roll {
+  display: inline-flex;
+}
+
+.rwh-rd {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  clip-path: inset(0);
+  line-height: 1;
+  vertical-align: top;
+}
+
+.rwh-rd > span {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rwh-rd i {
+  display: block;
+  height: 1em;
+  font-style: normal;
+}
+
+/* ===== FLOATING NOTIFICATION CHIPS ===== */
+.rwh-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  background: rgba(14, 14, 26, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 11px;
+  white-space: nowrap;
+  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(112, 63, 237, 0.2);
+  transform-origin: 50% 100%;
+  animation: floatChip 4s ease-in-out infinite;
+}
+
+.rwh-chip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 6px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: rgba(14, 14, 26, 0.85);
+  transform: translateX(-50%);
+}
+
+.rwh-chip-i {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #703fed;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.rwh-chip-p {
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3e88;
+  box-shadow: 0 0 0 2px #05050a;
+}
+
+@keyframes floatChip {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}

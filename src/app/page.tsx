@@ -32,12 +32,14 @@ import HeroSection from "@/components/HeroSection";
 import LogoMarquee from "@/components/LogoMarquee";
 import MetricsCounter from "@/components/MetricsCounter";
 import BentoGrowthEngine from "@/components/BentoGrowthEngine";
+import DirectBookingCalculator from "@/components/DirectBookingCalculator";
 import { servicesData } from "@/data/servicesData";
 import { projectsData } from "@/data/projectsData";
 import { testimonialsData } from "@/data/testimonialsData";
 
 export default function HomePage() {
   const [showreelOpen, setShowreelOpen] = useState(false);
+  const [projectFilter, setProjectFilter] = useState("All");
 
   const industries = [
     {
@@ -257,6 +259,13 @@ export default function HomePage() {
       {/* THE VIRAL & GROWTH ENGINE (VIRAL SMA & OVERTAKE HYBRID BENTO) */}
       <BentoGrowthEngine />
 
+      {/* DIRECT BOOKING COMMISSION RECOVERY CALCULATOR */}
+      <section className="py-12 relative bg-[#05050a] border-b border-white/[0.06]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <DirectBookingCalculator />
+        </div>
+      </section>
+
       {/* SECTION 03 — FEATURED INDUSTRIES */}
       <section className="py-24 sm:py-32 relative bg-[#07070d] border-t border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -356,7 +365,7 @@ export default function HomePage() {
         className="py-24 sm:py-32 relative bg-[#07070d] border-t border-white/[0.06]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
             <div className="space-y-3 max-w-2xl">
               <span className="text-xs uppercase tracking-widest text-[#703fed] font-mono font-bold">
                 Portfolio Showcase
@@ -370,21 +379,58 @@ export default function HomePage() {
             </div>
             <a
               href="/projects"
-              className="inline-flex items-center px-6 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs sm:text-sm font-semibold text-white border border-white/10 transition-all"
+              className="inline-flex items-center px-6 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs sm:text-sm font-semibold text-white border border-white/10 transition-all self-start md:self-end"
             >
               <span>View All Projects</span>
               <ArrowUpRight className="w-4 h-4 ml-1.5 text-[#703fed]" />
             </a>
           </div>
 
+          {/* Interactive Category Filter Pills */}
+          <div className="flex flex-wrap items-center gap-2.5 mb-12">
+            {[
+              { label: "All Works", value: "All" },
+              { label: "Resorts & Hospitality", value: "Resorts" },
+              { label: "Cafes & Dining", value: "Cafes" },
+              { label: "Property & Estates", value: "Property" },
+            ].map((cat) => {
+              const active = projectFilter === cat.value;
+              return (
+                <button
+                  key={cat.value}
+                  type="button"
+                  onClick={() => setProjectFilter(cat.value)}
+                  className={`px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 font-mono ${
+                    active
+                      ? "bg-[#703fed] text-white shadow-[0_0_20px_rgba(112,63,237,0.45)] border border-[#8352ff]"
+                      : "bg-white/[0.04] text-zinc-400 hover:text-white hover:bg-white/[0.08] border border-white/[0.08]"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-            {projectsData.slice(0, 4).map((proj, idx) => (
-              <ProjectCard
-                key={proj.id}
-                project={proj}
-                layout={idx === 0 ? "featured" : "standard"}
-              />
-            ))}
+            {projectsData
+              .filter((proj) => {
+                if (projectFilter === "All") return true;
+                if (projectFilter === "Resorts")
+                  return proj.category === "Resorts" || proj.category === "Hospitality";
+                if (projectFilter === "Cafes")
+                  return proj.category === "Cafes & Restaurants";
+                if (projectFilter === "Property") return proj.category === "Property";
+                return true;
+              })
+              .slice(0, 4)
+              .map((proj, idx) => (
+                <ProjectCard
+                  key={proj.id}
+                  project={proj}
+                  layout={idx === 0 ? "featured" : "standard"}
+                />
+              ))}
           </div>
         </div>
       </section>

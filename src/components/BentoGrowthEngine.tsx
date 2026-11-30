@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import {
   Film,
@@ -15,8 +15,24 @@ import {
   ArrowUpRight,
   Disc,
 } from "lucide-react";
+import RollingNumber from "./RollingNumber";
 
 export default function BentoGrowthEngine() {
+  const [activeLead, setActiveLead] = useState(0);
+
+  const liveLeads = [
+    { property: "Amber Resort", type: "Private Pool Villa", value: "₹48,000", time: "2m ago" },
+    { property: "Silent Slopes", type: "Eco Luxury Suite", value: "₹36,500", time: "8m ago" },
+    { property: "Terrawoods", type: "Estate Weekend Stay", value: "₹62,000", time: "14m ago" },
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveLead((prev) => (prev + 1) % liveLeads.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [liveLeads.length]);
+
   return (
     <section id="growth-engine" className="py-24 sm:py-32 relative bg-[#05050a] border-b border-white/[0.06] bg-dot-grid">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -152,13 +168,16 @@ export default function BentoGrowthEngine() {
 
           {/* Bento Item 2 & 3: Direct Commercial Math & 4K Cinema Standard */}
           <div className="md:col-span-7 flex flex-col justify-between gap-6 sm:gap-8">
-            {/* Top Right: Direct Booking Revenue Math */}
+            {/* Top Right: Direct Booking Revenue Math with Live Performance Chart */}
             <div className="rounded-[36px] bg-[#0c0c18] border border-white/[0.08] hover:border-[#703fed]/40 transition-all p-7 sm:p-9 space-y-6 glass-specular">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#bfaeff] bg-white/[0.04] px-3 py-1 rounded-full border border-white/10">
                   Commercial Revenue Math
                 </span>
-                <span className="text-xs text-emerald-400 font-mono font-bold">+₹38,00,000 Net Retained</span>
+                <span className="text-xs text-emerald-400 font-mono font-bold flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  +₹38,00,000 Net Retained
+                </span>
               </div>
 
               <div className="space-y-2">
@@ -168,6 +187,52 @@ export default function BentoGrowthEngine() {
                 <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
                   Every booking through Booking.com or MakeMyTrip costs you 18% to 25% in commissions and robs you of direct guest relationship data.
                 </p>
+              </div>
+
+              {/* LIVE SVG PERFORMANCE GROWTH CHART (REACHWISE BENCHMARK) */}
+              <div className="relative rounded-2xl p-4 bg-black/40 border border-white/[0.06] overflow-hidden space-y-3">
+                <div className="flex items-center justify-between text-xs font-mono">
+                  <span className="text-zinc-400">Direct Inquiries Growth &bull; 12 Months</span>
+                  <span className="text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                    +212% YoY
+                  </span>
+                </div>
+
+                <div className="relative h-28 w-full">
+                  <svg className="w-full h-full" viewBox="0 0 400 120" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#703fed" stopOpacity="0.45" />
+                        <stop offset="100%" stopColor="#703fed" stopOpacity="0.0" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="0" x2="400" y1="30" y2="30" stroke="rgba(255,255,255,0.05)" strokeDasharray="4 4" />
+                    <line x1="0" x2="400" y1="65" y2="65" stroke="rgba(255,255,255,0.05)" strokeDasharray="4 4" />
+                    <line x1="0" x2="400" y1="100" y2="100" stroke="rgba(255,255,255,0.05)" strokeDasharray="4 4" />
+                    <path
+                      d="M 0 100 C 60 95, 110 75, 170 80 C 230 85, 270 35, 330 25 C 365 20, 385 15, 400 10 L 400 120 L 0 120 Z"
+                      fill="url(#chartGrad)"
+                    />
+                    <path
+                      d="M 0 100 C 60 95, 110 75, 170 80 C 230 85, 270 35, 330 25 C 365 20, 385 15, 400 10"
+                      fill="none"
+                      stroke="#703fed"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="400" cy="10" r="3.5" fill="#ffffff" />
+                    <circle cx="400" cy="10" r="7" fill="#703fed" opacity="0.6" className="animate-ping" />
+                  </svg>
+                </div>
+
+                {/* Real-time lead ticker notification badge */}
+                <div className="pt-1 flex items-center justify-between text-[11px] font-mono border-t border-white/[0.06]">
+                  <div className="flex items-center space-x-2 text-emerald-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>Live Booking: {liveLeads[activeLead].property} &bull; {liveLeads[activeLead].type}</span>
+                  </div>
+                  <span className="font-bold text-white">{liveLeads[activeLead].value}</span>
+                </div>
               </div>
 
               {/* Side-by-Side Visual Comparison Cards */}

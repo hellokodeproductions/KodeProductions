@@ -2,13 +2,18 @@
 
 import React, { useState } from "react";
 import {
-  ArrowUpRight,
   Play,
   Volume2,
   ChevronDown,
   Sparkles,
+  Heart,
+  Star,
+  TrendingUp,
+  CheckCircle2,
 } from "lucide-react";
 import VideoModal from "./VideoModal";
+import PingButton from "./PingButton";
+import RollingNumber from "./RollingNumber";
 
 export default function HeroSection() {
   const [showreelOpen, setShowreelOpen] = useState(false);
@@ -20,14 +25,19 @@ export default function HeroSection() {
       <div className="absolute top-2/3 right-10 w-[500px] h-[500px] bg-[#1e1e35]/20 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7">
-        {/* Floating Status Pill (Growdio & Overtake Benchmark) */}
+        {/* Floating Status Pill with Live Rolling Guests Reached Metric */}
         <div className="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] backdrop-blur-xl shadow-[0_0_25px_rgba(112,63,237,0.25),inset_0_1px_0_0_rgba(255,255,255,0.15)]">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 shadow-[0_0_8px_#10b981]" />
           </span>
-          <span className="text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-[#d3c2ff] uppercase font-mono">
-            KODE PRODUCTIONS &bull; THE HOUSE OF CREATIVES
+          <span className="text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-[#d3c2ff] uppercase font-mono flex items-center gap-1.5">
+            <span>KODE PRODUCTIONS</span>
+            <span className="text-zinc-500">&bull;</span>
+            <span className="text-emerald-400 font-bold flex items-center">
+              <RollingNumber text="1,482,900" />+
+            </span>
+            <span>GUESTS REACHED</span>
           </span>
         </div>
 
@@ -50,23 +60,20 @@ export default function HeroSection() {
           We bring together cinema-grade production, luxury visual storytelling, and high-margin direct booking funnels for premier resorts, boutique cafes, and lifestyle brands.
         </p>
 
-        {/* 2 Focused High-Impact CTAs (Growdio & Overtake Standard) */}
+        {/* THE PING BUTTONS (REACHWISE / FRAMER ARCHITECTURE) */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 pt-2">
-          <a
+          {/* Primary Ping Button with rolling label and +1 pink notification dot */}
+          <PingButton
             href="/#featured-work"
-            className="w-full sm:w-auto relative group inline-flex items-center justify-center px-8 py-4 text-sm font-bold text-white bg-[#703fed] hover:bg-[#8352ff] rounded-full overflow-hidden shadow-[0_0_35px_rgba(112,63,237,0.5)] hover:shadow-[0_0_50px_rgba(112,63,237,0.8)] transition-all duration-300"
-          >
-            <span className="relative z-10 flex items-center">
-              <span>Explore Selected Work</span>
-              <ArrowUpRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
-            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-          </a>
+            label="Explore Selected Work"
+            variant="solid"
+          />
 
+          {/* Secondary Showreel Button */}
           <button
             type="button"
             onClick={() => setShowreelOpen(true)}
-            className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 text-sm font-bold text-white bg-white/[0.05] hover:bg-white/[0.1] rounded-full border border-white/[0.12] transition-all duration-300 group backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)]"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 text-sm font-bold text-white bg-white/[0.05] hover:bg-white/[0.1] rounded-full border border-white/[0.12] transition-all duration-300 group backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] min-h-[54px]"
           >
             <div className="w-6 h-6 rounded-full bg-[#703fed] flex items-center justify-center mr-2.5 transition-transform group-hover:scale-110 shadow-[0_0_12px_rgba(112,63,237,0.6)]">
               <Play className="w-3 h-3 fill-white text-white ml-0.5" />
@@ -75,10 +82,41 @@ export default function HeroSection() {
           </button>
         </div>
 
-        {/* HARDWARE CINEMA MONITOR BEZEL (OVERTAKE & PREDICTABLE PAPAYA BENCHMARK) */}
+        {/* HARDWARE CINEMA MONITOR BEZEL WITH ORBITING REACH CHIPS */}
         <div className="pt-8 max-w-5xl mx-auto relative group">
           {/* Ambient Video Glow Dispersion */}
           <div className="absolute -inset-2 bg-gradient-to-r from-[#703fed]/35 via-[#bfaeff]/25 to-[#703fed]/35 rounded-[44px] blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+          {/* FLOATING REACHWISE NOTIFICATION CHIPS AROUND THE BEZEL */}
+          <div className="hidden lg:block absolute -top-4 -left-6 z-30 pointer-events-none">
+            <span className="rwh-chip">
+              <i className="rwh-chip-p" />
+              <b className="rwh-chip-i">
+                <Heart className="w-3 h-3 fill-rose-400 text-rose-400" />
+              </b>
+              <span className="font-mono">1.4M views on Amber reel</span>
+            </span>
+          </div>
+
+          <div className="hidden lg:block absolute -top-4 -right-6 z-30 pointer-events-none">
+            <span className="rwh-chip" style={{ animationDelay: "1.5s" }}>
+              <i className="rwh-chip-p" />
+              <b className="rwh-chip-i">
+                <Star className="w-3 h-3 fill-amber-300 text-amber-300" />
+              </b>
+              <span className="font-mono">New 5-star resort review</span>
+            </span>
+          </div>
+
+          <div className="hidden lg:block absolute -bottom-5 -right-4 z-30 pointer-events-none">
+            <span className="rwh-chip" style={{ animationDelay: "0.8s" }}>
+              <i className="rwh-chip-p" />
+              <b className="rwh-chip-i">
+                <TrendingUp className="w-3 h-3 text-emerald-300" />
+              </b>
+              <span className="font-mono">+340% WhatsApp direct surge</span>
+            </span>
+          </div>
 
           {/* Outer Hardware Chassis Frame */}
           <div className="relative rounded-[32px] sm:rounded-[40px] p-2.5 sm:p-3.5 bg-gradient-to-b from-[#1a1932] via-[#0d0d1a] to-[#07070e] border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.9),0_0_60px_rgba(112,63,237,0.25)]">
