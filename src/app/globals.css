@@ -1,5 +1,6 @@
-@import "tailwindcss" source(none);
+@import "tailwindcss";
 @source "../";
+@source "../../src";
 
 @theme {
   --font-magnetik: var(--font-magnetik), system-ui, -apple-system, sans-serif;
