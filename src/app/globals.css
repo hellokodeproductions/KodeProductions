@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./rw-extra.css";
 @source "../";
 @source "../../src";
 
@@ -23,6 +24,19 @@
   --background: #07070d;
   --foreground: #ffffff;
   color-scheme: dark;
+
+  /* REACHWISE DESIGN TOKENS */
+  --rw-night: #07070d;
+  --rw-ink: #0d0e10;
+  --rw-bone: #0a0a14;
+  --rw-cloud: #ffffff;
+  --rw-mut: #8b8b9a;
+  --rw-fog: rgba(255, 255, 255, 0.08);
+  --rw-brass: #d4ff3a;
+  --rw-pink: #ff3e88;
+  --rw-pine: #141126;
+  --rw-violet: #703fed;
+  --rw-font-dw: 800;
 }
 
 html {

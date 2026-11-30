@@ -30,7 +30,13 @@ import ServiceCard from "@/components/ServiceCard";
 import PricingSection from "@/components/PricingSection";
 import HeroSection from "@/components/HeroSection";
 import RwHero from "@/components/RwHero";
+import RwIntro from "@/components/RwIntro";
 import RwClients from "@/components/RwClients";
+import RwFunnel from "@/components/RwFunnel";
+import RwNumbers from "@/components/RwNumbers";
+import RwPricing from "@/components/RwPricing";
+import RwFaq from "@/components/RwFaq";
+import RwCta from "@/components/RwCta";
 import LogoMarquee from "@/components/LogoMarquee";
 import MetricsCounter from "@/components/MetricsCounter";
 import BentoGrowthEngine from "@/components/BentoGrowthEngine";
@@ -203,10 +209,10 @@ export default function HomePage() {
       {/* CONTINUOUS LOGO MARQUEE (GROWDIO STYLE) */}
       <LogoMarquee />
 
-      {/* 4-COLUMN HIGH-IMPACT METRICS STRIP (GROWDIO & OVERTAKE STYLE) */}
-      <MetricsCounter />
+      {/* (01) THE KODE ADVANTAGE / EDITORIAL INTRO */}
+      <RwIntro />
 
-      {/* THE RADAR: INTERACTIVE SONAR CLIENT SCOPE (REACHWISE BENCHMARK) */}
+      {/* (02) THE RADAR: INTERACTIVE SONAR CLIENT SCOPE (REACHWISE BENCHMARK) */}
       <RwClients
         eyebrow="(02) CLIENT RADAR"
         heading="40+ luxury resorts & brands|*on our radar*."
@@ -219,67 +225,11 @@ export default function HomePage() {
         readout="Last ping"
       />
 
-      {/* SECTION 02 — INTRODUCTION / BRAND STATEMENT */}
-      <section className="py-24 sm:py-32 relative border-t border-white/[0.06] bg-[#090913]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4 mb-16">
-            <span className="text-xs uppercase tracking-widest text-[#703fed] font-mono font-bold">
-              Brand Positioning &bull; The KODE Standard
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight font-heading leading-tight text-white">
-              More Than Just Creative. <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#bfaeff] to-[#703fed]">
-                Built for Business Growth.
-              </span>
-            </h2>
-            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed pt-2">
-              At KODE Productions, we believe great creative work should do more than capture attention. We bring together production, branding, digital marketing, and performance strategy to help businesses build stronger identities, connect with the right audiences, and turn attention into measurable business opportunities.
-            </p>
-            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-              From cinematic resort storytelling to high-return paid lead campaigns, we create systems that move businesses forward.
-            </p>
-          </div>
+      {/* (03) HOW WE WORK: THE DIRECT CONVERSION FUNNEL */}
+      <RwFunnel />
 
-          {/* Three Animated Pillars */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {pillars.map((pillar) => {
-              const IconComp = pillar.icon;
-              return (
-                <div
-                  key={pillar.number}
-                  className="luxury-card group relative p-8 sm:p-9 rounded-[32px] flex flex-col justify-between space-y-6"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-3xl font-black text-white/20 group-hover:text-[#703fed] transition-colors">
-                        {pillar.number}
-                      </span>
-                      <div className="w-12 h-12 rounded-2xl bg-[#703fed]/15 border border-[#703fed]/30 flex items-center justify-center text-[#bfaeff] group-hover:scale-110 transition-transform">
-                        <IconComp className="w-6 h-6" />
-                      </div>
-                    </div>
-                    <div className="space-y-1">
-                      <h3 className="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-xs uppercase tracking-[0.2em] text-[#bfaeff] font-mono">
-                        {pillar.subtitle}
-                      </p>
-                    </div>
-                    <p className="text-sm text-zinc-300 leading-relaxed">
-                      {pillar.description}
-                    </p>
-                  </div>
-                  <div className="pt-6 border-t border-white/[0.06] flex items-center text-xs font-semibold text-[#703fed] group-hover:text-white transition-colors">
-                    <span>Explore pillar</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* (04) THE NUMBERS: TELEMETRY PERFORMANCE DASHBOARD */}
+      <RwNumbers />
 
       {/* THE VIRAL & GROWTH ENGINE (VIRAL SMA & OVERTAKE HYBRID BENTO) */}
       <BentoGrowthEngine />
@@ -720,83 +670,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* PRICING & PACKAGES PREVIEW SECTION */}
-      <section className="py-24 sm:py-32 relative bg-[#090913] border-t border-white/[0.06]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <PricingSection initialCategoryId="property-production" showTabs={true} />
-        </div>
-      </section>
+      {/* (05) REACHWISE TRANSPARENT PRICING & PACKAGES */}
+      <RwPricing />
 
-      {/* SECTION 10 — FINAL CTA */}
-      <section className="py-24 sm:py-32 relative overflow-hidden bg-gradient-to-b from-[#0e0e1f] via-[#120f2e] to-[#07070d] border-t border-white/[0.08]">
-        {/* Subtle large K mark watermark */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] opacity-[0.06] pointer-events-none select-none">
-          <Image
-            src="/assets/brand/kode-symbol.svg"
-            alt=""
-            fill
-            className="object-contain"
-          />
-        </div>
+      {/* (06) REACHWISE FREQUENTLY ASKED QUESTIONS */}
+      <RwFaq />
 
-        {/* Violet Ambient Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-64 bg-[#703fed]/25 blur-[120px] pointer-events-none" />
-
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-8">
-          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.1] backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-[#703fed] animate-ping" />
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#bfaeff]">
-              Now Booking Production Dates
-            </span>
-          </div>
-
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-black font-heading tracking-tight text-white leading-tight">
-            Have a Brand to Build? <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#d3c2ff] to-[#703fed]">
-              Let&apos;s Make It Happen.
-            </span>
-          </h2>
-
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-zinc-300 leading-relaxed">
-            Whether you&apos;re launching a luxury resort, growing a hospitality business, or building your next big creative idea, KODE is ready to bring it to life.
-          </p>
-
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-9 py-4 rounded-full bg-[#703fed] hover:bg-[#8352ff] text-white font-bold text-sm transition-all shadow-[0_0_35px_rgba(112,63,237,0.5)] hover:shadow-[0_0_50px_rgba(112,63,237,0.8)]"
-            >
-              <span>Start a Project</span>
-              <ArrowUpRight className="w-4 h-4 ml-2" />
-            </a>
-
-            <a
-              href="https://wa.me/919746304568?text=Hello%20KODE%20Productions!%20I%20would%20like%20to%20discuss%20a%20new%20project."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-white font-bold text-sm border border-emerald-500/30 transition-all shadow-[0_0_25px_rgba(16,185,129,0.2)]"
-            >
-              <MessageCircle className="w-4 h-4 mr-2 text-emerald-400" />
-              <span>Direct WhatsApp Channel</span>
-            </a>
-          </div>
-
-          <div className="pt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-400 font-mono">
-            <span className="flex items-center">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#703fed] mr-1.5" />
-              Free Initial Creative Consultation
-            </span>
-            <span className="flex items-center">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#703fed] mr-1.5" />
-              Resort & Hospitality Specialists
-            </span>
-            <span className="flex items-center">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#703fed] mr-1.5" />
-              End-to-End Production & Ads
-            </span>
-          </div>
-        </div>
-      </section>
+      {/* (07) REACHWISE FINAL CONVERSION CTA & AUDIT FORM */}
+      <RwCta />
 
       {/* Floating Elements */}
       <FloatingWhatsApp />
