@@ -2,37 +2,37 @@ import React from "react";
 
 export default function LogoMarquee() {
   const clients = [
-    { name: "Amber Resort", location: "Wayanad", tag: "Resort & Villas" },
-    { name: "Silent Slopes", location: "Western Ghats", tag: "Eco Luxury Retreat" },
-    { name: "Terrawoods Living", location: "Kerala", tag: "Luxury Real Estate" },
-    { name: "Allison Resort", location: "Kerala", tag: "Hospitality Group" },
-    { name: "Sukoon Artisanal Cafe", location: "Calicut", tag: "Specialty Bistro" },
-    { name: "M Tree Equipments", location: "Kerala", tag: "Commercial & Industrial" },
+    { name: "AMBER RESORT", location: "Wayanad", tag: "Luxury Resort & Spa" },
+    { name: "SILENT SLOPES", location: "Western Ghats", tag: "Eco Luxury Retreat" },
+    { name: "TERRAWOODS", location: "Kerala", tag: "Private Living Estate" },
+    { name: "ALLISON RESORTS", location: "South India", tag: "Hospitality Group" },
+    { name: "SUKOON CAFE", location: "Calicut", tag: "Artisanal Specialty Bistro" },
+    { name: "M TREE", location: "Kerala", tag: "Commercial Infrastructure" },
   ];
 
   const duplicated = [...clients, ...clients, ...clients];
 
   return (
-    <section className="py-12 relative overflow-hidden border-y border-white/[0.06] bg-[#07070d]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 text-center">
-        <p className="text-[11px] uppercase tracking-widest font-mono text-zinc-400 font-semibold">
+    <section className="py-14 relative overflow-hidden border-y border-white/[0.06] bg-[#07070d]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-7 text-center">
+        <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-mono text-zinc-400 font-semibold">
           Trusted by Premier Resorts, Luxury Retreats & Growing Hospitality Brands
         </p>
       </div>
 
       <div className="relative w-full overflow-hidden mask-radial-edges">
-        <div className="animate-marquee flex items-center space-x-6 sm:space-x-10">
+        <div className="animate-marquee flex items-center space-x-12 sm:space-x-16">
           {duplicated.map((client, idx) => (
             <div
               key={idx}
-              className="flex items-center space-x-3 px-6 py-3 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-[#703fed]/40 transition-colors shrink-0 group"
+              className="flex items-center space-x-4 opacity-40 hover:opacity-100 transition-all duration-300 shrink-0 cursor-default group"
             >
-              <span className="w-2 h-2 rounded-full bg-[#703fed] opacity-60 group-hover:opacity-100 group-hover:scale-125 transition-all" />
+              <div className="w-1.5 h-1.5 rounded-full bg-[#703fed] opacity-60 group-hover:opacity-100 group-hover:scale-125 transition-all" />
               <div>
-                <p className="text-sm font-bold text-zinc-300 group-hover:text-white transition-colors font-heading">
+                <p className="text-base sm:text-lg font-black tracking-wider text-white font-heading group-hover:text-[#d3c2ff] transition-colors">
                   {client.name}
                 </p>
-                <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
+                <p className="text-[9px] sm:text-[10px] font-mono text-zinc-500 uppercase tracking-[0.18em]">
                   {client.location} &bull; {client.tag}
                 </p>
               </div>

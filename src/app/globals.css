@@ -108,6 +108,62 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.glass-specular {
+  background: rgba(14, 14, 24, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.15), 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+}
+
+.luxury-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(22, 20, 38, 0.5) 0%, rgba(10, 10, 18, 0.7) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-card:hover {
+  border-color: rgba(112, 63, 237, 0.5);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2), 0 15px 45px -10px rgba(112, 63, 237, 0.25);
+  transform: translateY(-2px);
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-mesh-glow {
+  background: radial-gradient(circle at 50% 0%, rgba(112, 63, 237, 0.22) 0%, rgba(30, 30, 53, 0.15) 45%, transparent 75%);
+}
+
+@keyframes bounceBar {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+
+.animate-equalizer-1 { animation: bounceBar 0.9s ease-in-out infinite alternate; }
+.animate-equalizer-2 { animation: bounceBar 0.7s ease-in-out 0.2s infinite alternate; }
+.animate-equalizer-3 { animation: bounceBar 1.1s ease-in-out 0.4s infinite alternate; }
+.animate-equalizer-4 { animation: bounceBar 0.8s ease-in-out 0.1s infinite alternate; }
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.animate-shimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  animation: shimmer 3s infinite;
+}
+
 .glow-violet {
   box-shadow: 0 0 50px -10px rgba(112, 63, 237, 0.4);
 }

@@ -220,22 +220,22 @@ export default function HomePage() {
               return (
                 <div
                   key={pillar.number}
-                  className="group relative p-8 rounded-3xl bg-[#0f0f1e]/80 border border-white/[0.08] hover:border-[#703fed]/50 transition-all duration-300 hover:shadow-[0_15px_40px_rgba(112,63,237,0.2)] flex flex-col justify-between"
+                  className="luxury-card group relative p-8 sm:p-9 rounded-[32px] flex flex-col justify-between space-y-6"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-2xl font-black text-white/20 group-hover:text-[#703fed] transition-colors">
+                      <span className="font-mono text-3xl font-black text-white/20 group-hover:text-[#703fed] transition-colors">
                         {pillar.number}
                       </span>
-                      <div className="w-10 h-10 rounded-2xl bg-[#703fed]/15 border border-[#703fed]/30 flex items-center justify-center text-[#bfaeff]">
-                        <IconComp className="w-5 h-5" />
+                      <div className="w-12 h-12 rounded-2xl bg-[#703fed]/15 border border-[#703fed]/30 flex items-center justify-center text-[#bfaeff] group-hover:scale-110 transition-transform">
+                        <IconComp className="w-6 h-6" />
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <h3 className="text-2xl font-black text-white font-heading tracking-wide">
+                      <h3 className="text-2xl sm:text-3xl font-black text-white font-heading tracking-wide">
                         {pillar.title}
                       </h3>
-                      <p className="text-xs uppercase tracking-wider text-[#bfaeff] font-mono">
+                      <p className="text-xs uppercase tracking-[0.2em] text-[#bfaeff] font-mono">
                         {pillar.subtitle}
                       </p>
                     </div>
@@ -243,7 +243,7 @@ export default function HomePage() {
                       {pillar.description}
                     </p>
                   </div>
-                  <div className="pt-6 border-t border-white/[0.06] mt-6 flex items-center text-xs font-semibold text-[#703fed] group-hover:text-white transition-colors">
+                  <div className="pt-6 border-t border-white/[0.06] flex items-center text-xs font-semibold text-[#703fed] group-hover:text-white transition-colors">
                     <span>Explore pillar</span>
                     <ArrowUpRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
@@ -417,31 +417,65 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-            {whyKodePoints.map((item) => {
-              const IconComp = item.icon;
-              return (
-                <div
-                  key={item.number}
-                  className="rounded-3xl p-6 bg-[#0f0f1e]/70 border border-white/[0.08] hover:border-[#703fed]/50 transition-all flex flex-col justify-between space-y-4 hover:shadow-[0_10px_30px_rgba(112,63,237,0.15)] group"
-                >
-                  <div className="space-y-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#703fed]/15 border border-[#703fed]/30 flex items-center justify-center text-[#bfaeff]">
-                      <IconComp className="w-5 h-5" />
+          {/* Asymmetric 3+2 Bento Grid for the 5 Advantages */}
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {whyKodePoints.slice(0, 3).map((item) => {
+                const IconComp = item.icon;
+                return (
+                  <div
+                    key={item.number}
+                    className="luxury-card rounded-3xl p-7 flex flex-col justify-between space-y-5 group"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="w-11 h-11 rounded-2xl bg-[#703fed]/15 border border-[#703fed]/30 flex items-center justify-center text-[#bfaeff] group-hover:scale-110 transition-transform">
+                          <IconComp className="w-5 h-5" />
+                        </div>
+                        <span className="text-xs font-mono text-zinc-500 font-bold">
+                          {item.number}
+                        </span>
+                      </div>
+                      <h3 className="text-xl font-bold text-white font-heading group-hover:text-[#bfaeff] transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                        {item.description}
+                      </p>
                     </div>
-                    <span className="text-xs font-mono text-zinc-500 font-bold">
-                      {item.number}
-                    </span>
-                    <h3 className="text-base font-bold text-white font-heading group-hover:text-[#bfaeff] transition-colors">
-                      {item.title}
-                    </h3>
                   </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {whyKodePoints.slice(3, 5).map((item) => {
+                const IconComp = item.icon;
+                return (
+                  <div
+                    key={item.number}
+                    className="luxury-card rounded-3xl p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 group"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center space-x-3">
+                        <span className="text-xs font-mono text-[#bfaeff] font-bold">
+                          {item.number}
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-bold text-white font-heading group-hover:text-[#bfaeff] transition-colors">
+                          {item.title}
+                        </h3>
+                      </div>
+                      <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-lg">
+                        {item.description}
+                      </p>
+                    </div>
+                    <div className="w-14 h-14 rounded-2xl bg-[#703fed]/15 border border-[#703fed]/30 flex items-center justify-center text-[#bfaeff] shrink-0 group-hover:scale-110 transition-transform">
+                      <IconComp className="w-7 h-7" />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -586,32 +620,28 @@ export default function HomePage() {
             {testimonialsData.map((review) => (
               <div
                 key={review.id}
-                className="p-8 rounded-3xl bg-[#0e0e1a]/70 border border-white/[0.08] flex flex-col justify-between space-y-6 hover:border-[#703fed]/40 transition-all hover:shadow-[0_10px_30px_rgba(112,63,237,0.15)]"
+                className="luxury-card rounded-[32px] p-8 sm:p-9 flex flex-col justify-between space-y-6 group"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center space-x-1 text-[#bfaeff]">
-                    {[...Array(review.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#703fed] text-[#703fed]" />
-                    ))}
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#bfaeff] bg-white/[0.04] px-3 py-1 rounded-full border border-white/10">
+                      Verified Client
+                    </span>
+                    <span className="text-2xl text-[#703fed]/40 font-heading font-black">&ldquo;</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed italic">
+                  <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
                     &ldquo;{review.quote}&rdquo;
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between">
+                <div className="pt-6 border-t border-white/[0.06] flex items-center justify-between">
                   <div>
-                    <h4 className="text-sm font-bold text-white font-heading">
+                    <h4 className="text-base font-bold text-white font-heading">
                       {review.company}
                     </h4>
-                    <p className="text-xs text-zinc-500">{review.role}</p>
-                    <p className="text-[11px] text-[#bfaeff] font-mono">{review.location}</p>
+                    <p className="text-xs text-zinc-400">{review.role}</p>
+                    <p className="text-[11px] text-[#bfaeff] font-mono pt-0.5">{review.location}</p>
                   </div>
-                  {review.isVerified && (
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                      Verified Client
-                    </span>
-                  )}
                 </div>
               </div>
             ))}
@@ -673,10 +703,10 @@ export default function HomePage() {
               href="https://wa.me/919746304568?text=Hello%20KODE%20Productions!%20I%20would%20like%20to%20discuss%20a%20new%20project."
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-black font-bold text-sm transition-all shadow-[0_4px_20px_rgba(37,211,102,0.3)]"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-white font-bold text-sm border border-emerald-500/30 transition-all shadow-[0_0_25px_rgba(16,185,129,0.2)]"
             >
-              <MessageCircle className="w-4 h-4 mr-2" />
-              <span>Direct WhatsApp Chat</span>
+              <MessageCircle className="w-4 h-4 mr-2 text-emerald-400" />
+              <span>Direct WhatsApp Channel</span>
             </a>
           </div>
 

@@ -17,7 +17,7 @@ export default function ProjectCard({ project, layout = "standard" }: ProjectCar
   return (
     <>
       <div
-        className={`group relative rounded-3xl overflow-hidden bg-[#0c0c17] border border-white/[0.08] hover:border-[#703fed]/50 transition-all duration-500 flex flex-col justify-between ${
+        className={`luxury-card group relative rounded-[32px] overflow-hidden flex flex-col justify-between ${
           layout === "featured" ? "lg:col-span-2" : ""
         }`}
       >

@@ -5,61 +5,62 @@ export default function MetricsCounter() {
   const metrics = [
     {
       value: "100+",
-      label: "Commercial Shoots",
-      description: "Resorts, villas, cafes, and luxury properties documented in 4K.",
+      label: "Commercial Productions",
+      description: "Resorts, villas, and cafes documented in cinema 4K.",
       icon: Film,
-      accent: "#703fed",
+      badge: "Cinema 4K",
     },
     {
       value: "3.8x",
-      label: "Direct Inquiries Surge",
-      description: "Average increase in direct WhatsApp & phone booking inquiries.",
+      label: "Direct Booking Surge",
+      description: "Average increase in verified direct guest inquiries.",
       icon: TrendingUp,
-      accent: "#bfaeff",
+      badge: "Verified ROI",
     },
     {
       value: "22% → 3%",
-      label: "Acquisition Cost Shift",
-      description: "From 22% OTA commissions to high-margin direct ad funnels.",
+      label: "OTA Commission Drop",
+      description: "Shifted guest acquisition into high-margin direct funnels.",
       icon: Target,
-      accent: "#703fed",
+      badge: "Direct Math",
     },
     {
       value: "99.4%",
-      label: "On-Time Master Delivery",
-      description: "Color-graded films, social reels, and high-res RAW galleries.",
+      label: "Master Delivery Rate",
+      description: "Color-graded films, social reels, and RAW galleries on schedule.",
       icon: Award,
-      accent: "#bfaeff",
+      badge: "On-Time",
     },
   ];
 
   return (
-    <section className="py-16 relative bg-[#090913] border-b border-white/[0.06]">
+    <section className="py-20 relative bg-[#06060c] border-b border-white/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {metrics.map((item, idx) => {
             const IconComp = item.icon;
             return (
               <div
                 key={idx}
-                className={`flex flex-col justify-between space-y-3 ${
-                  idx !== 0 ? "pt-6 sm:pt-0 sm:pl-8" : ""
-                }`}
+                className="relative rounded-3xl p-6 sm:p-7 glass-specular group hover:border-[#703fed]/40 transition-all duration-300 flex flex-col justify-between space-y-4"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-white">
-                    {item.value}
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#bfaeff] bg-[#703fed]/15 px-2.5 py-1 rounded-full border border-[#703fed]/25">
+                    {item.badge}
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-[#bfaeff]">
+                  <div className="w-8 h-8 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-[#bfaeff] group-hover:scale-110 transition-transform">
                     <IconComp className="w-4 h-4" />
                   </div>
                 </div>
 
-                <div>
-                  <h4 className="text-sm font-bold text-zinc-200 font-heading">
+                <div className="space-y-1">
+                  <span className="text-4xl sm:text-5xl font-black font-heading tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-zinc-400">
+                    {item.value}
+                  </span>
+                  <h4 className="text-sm font-bold text-white font-heading">
                     {item.label}
                   </h4>
-                  <p className="text-xs text-zinc-400 leading-relaxed mt-1">
+                  <p className="text-xs text-zinc-400 leading-relaxed pt-1">
                     {item.description}
                   </p>
                 </div>

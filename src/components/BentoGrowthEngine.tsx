@@ -10,30 +10,31 @@ import {
   Eye,
   Heart,
   Share2,
-  CheckCircle2,
+  Bookmark,
   Zap,
   ArrowUpRight,
+  Disc,
 } from "lucide-react";
 
 export default function BentoGrowthEngine() {
   return (
-    <section className="py-24 sm:py-32 relative bg-[#07070d] border-b border-white/[0.06]">
+    <section id="growth-engine" className="py-24 sm:py-32 relative bg-[#05050a] border-b border-white/[0.06] bg-dot-grid">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <span className="text-xs uppercase tracking-widest text-[#703fed] font-mono font-bold flex items-center">
-              <Zap className="w-3.5 h-3.5 mr-1.5" />
-              THE VIRAL & GROWTH ENGINE
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#d3c2ff] font-mono font-bold flex items-center">
+              <Zap className="w-3.5 h-3.5 mr-1.5 text-[#703fed]" />
+              THE VIRAL & DIRECT GROWTH ENGINE
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black font-heading text-white tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-black font-heading text-white tracking-[-0.03em]">
               Short-Form Done Right. <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#bfaeff] to-[#703fed]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#d3c2ff] to-[#703fed]">
                 Same Budget. Different Math.
               </span>
             </h2>
             <p className="text-sm sm:text-base text-zinc-400">
-              How our integrated production and paid media systems turn casual scrollers into verified, high-paying bookings.
+              How our integrated cinema production and paid lead funnels convert passive social scrollers into high-margin direct guests.
             </p>
           </div>
 
@@ -41,155 +42,202 @@ export default function BentoGrowthEngine() {
             href="/services"
             className="inline-flex items-center text-xs sm:text-sm font-semibold text-[#bfaeff] hover:text-white transition-colors"
           >
-            <span>Explore full creative architecture</span>
+            <span>Explore creative architecture</span>
             <ArrowUpRight className="w-4 h-4 ml-1.5" />
           </a>
         </div>
 
         {/* Asymmetric Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-          {/* Bento Item 1: Vertical 9:16 Reel Phone Frame (Viral SMA style) */}
-          <div className="md:col-span-5 rounded-3xl bg-gradient-to-b from-[#15122b] to-[#0c0c17] border border-[#703fed]/40 p-6 sm:p-8 flex flex-col justify-between space-y-6 relative overflow-hidden group shadow-[0_15px_40px_rgba(112,63,237,0.15)]">
+          {/* Bento Item 1: Refined iPhone 16 Pro Vertical Reel (Viral SMA Style) */}
+          <div className="md:col-span-5 rounded-[36px] bg-gradient-to-b from-[#131126] to-[#090913] border border-[#703fed]/35 p-6 sm:p-8 flex flex-col justify-between space-y-6 relative overflow-hidden shadow-[0_20px_50px_rgba(112,63,237,0.18)]">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#bfaeff] bg-[#703fed]/20 px-3 py-1 rounded-full border border-[#703fed]/30">
-                  Short-Form Video Engine
+                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#bfaeff] bg-[#703fed]/20 px-3 py-1 rounded-full border border-[#703fed]/30">
+                  Mobile First &bull; 9:16 Feed
                 </span>
                 <span className="text-xs text-emerald-400 font-mono font-medium flex items-center">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping mr-1.5" />
-                  High Retention
+                  Viral Engine
                 </span>
               </div>
               <h3 className="text-2xl font-bold font-heading text-white">
-                Vertical Reels Engineered for Virality
+                Vertical Reels Engineered for Conversion
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                We shoot specifically for 9:16 mobile feeds with 1-second sensory hooks, rhythm cuts, and trending sound curation.
+                Shot specifically for 9:16 mobile viewports with 1-second sensory hooks, cinematic sound design, and direct booking CTA overlays.
               </p>
             </div>
 
-            {/* Simulated Phone Frame */}
-            <div className="relative mx-auto w-full max-w-[280px] aspect-[9/15] rounded-[36px] overflow-hidden border-4 border-zinc-800 bg-black shadow-2xl">
+            {/* REALISTIC SMARTPHONE FRAME */}
+            <div className="relative mx-auto w-full max-w-[270px] aspect-[9/16] rounded-[44px] overflow-hidden border-2 border-zinc-700/80 bg-black shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_30px_rgba(112,63,237,0.25)]">
               <video
                 autoPlay
                 loop
                 muted
                 playsInline
                 poster="/assets/projects/amber-resort/DSC07010.jpg"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover filter brightness-[0.97]"
               >
                 <source src="/assets/videos/hero-cinematic.mp4" type="video/mp4" />
               </video>
 
-              {/* Overlay Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none" />
+              {/* Realistic Vignette */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/40 pointer-events-none" />
 
-              {/* Phone Dynamic Notch */}
-              <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-20 h-4 bg-zinc-900 rounded-full" />
+              {/* DYNAMIC ISLAND CUTOUT */}
+              <div className="absolute top-3 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full border border-white/10 flex items-center justify-end pr-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-zinc-800" />
+              </div>
 
-              {/* Floating Social Proof Metrics on Reel */}
-              <div className="absolute bottom-4 left-4 right-4 space-y-2 z-10 text-white">
-                <div className="flex items-center justify-between text-[11px] font-mono bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
-                  <span className="flex items-center text-amber-300">
-                    <Eye className="w-3 h-3 mr-1" />
-                    1.2M Views
-                  </span>
-                  <span className="flex items-center text-rose-400">
-                    <Heart className="w-3 h-3 mr-1" />
-                    84.2K Likes
-                  </span>
-                  <span className="flex items-center text-[#bfaeff]">
-                    <Share2 className="w-3 h-3 mr-1" />
-                    14K Shares
-                  </span>
+              {/* TOP VIRAL FLOATING BADGE */}
+              <div className="absolute top-10 left-3 right-3 z-10 flex justify-between items-center text-[10px] font-mono">
+                <div className="flex items-center space-x-1 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-amber-300 border border-amber-500/20 shadow-lg">
+                  <Zap className="w-3 h-3 fill-amber-300 text-amber-300" />
+                  <span className="font-bold">1.4M Organic Views</span>
                 </div>
-                <p className="text-xs font-bold font-heading line-clamp-1">
-                  Amber Resort — Morning Mist Villa Suite
+                <span className="px-2 py-0.5 rounded-full bg-[#703fed]/40 text-[#d3c2ff] border border-[#703fed]/50 text-[9px]">
+                  REEL
+                </span>
+              </div>
+
+              {/* RIGHT ACTION COLUMN */}
+              <div className="absolute right-3 bottom-14 z-10 flex flex-col items-center space-y-3.5 text-white">
+                <div className="flex flex-col items-center">
+                  <div className="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-rose-400">
+                    <Heart className="w-4 h-4 fill-rose-500" />
+                  </div>
+                  <span className="text-[9px] font-mono mt-0.5 font-bold">84.2K</span>
+                </div>
+
+                <div className="flex flex-col items-center">
+                  <div className="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-zinc-200">
+                    <Bookmark className="w-4 h-4 fill-amber-400 text-amber-400" />
+                  </div>
+                  <span className="text-[9px] font-mono mt-0.5 font-bold">28.6K</span>
+                </div>
+
+                <div className="flex flex-col items-center">
+                  <div className="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-zinc-200">
+                    <Share2 className="w-4 h-4" />
+                  </div>
+                  <span className="text-[9px] font-mono mt-0.5 font-bold">14.1K</span>
+                </div>
+
+                <div className="w-7 h-7 rounded-full bg-black/70 border border-white/20 flex items-center justify-center animate-spin">
+                  <Disc className="w-4 h-4 text-[#bfaeff]" />
+                </div>
+              </div>
+
+              {/* BOTTOM POST CAPTION & AUDIO */}
+              <div className="absolute bottom-3 left-3 right-14 z-10 text-white space-y-1">
+                <div className="flex items-center space-x-1">
+                  <span className="text-xs font-bold font-heading">@kodeproductions</span>
+                  <span className="w-3 h-3 rounded-full bg-[#703fed] text-[8px] flex items-center justify-center font-bold">✓</span>
+                </div>
+                <p className="text-[10px] text-zinc-200 line-clamp-2 leading-tight">
+                  Morning mist over the private pool villa at Amber Resort Wayanad 🌿 Book direct for zero commission.
                 </p>
-                <p className="text-[10px] text-zinc-300">@kodeproductions &bull; Original Reel</p>
+                <div className="flex items-center space-x-1 text-[9px] font-mono text-[#bfaeff]">
+                  <span>♫ Original Audio — KODE Productions</span>
+                </div>
               </div>
             </div>
 
             <div className="pt-2 flex items-center justify-between text-xs text-zinc-400 font-mono">
-              <span>Average Watch Time: 88%</span>
-              <span className="text-[#bfaeff]">+340% Inquiries</span>
+              <span>Avg Watch Time: 88%</span>
+              <span className="text-[#bfaeff] font-bold">+340% WhatsApp Inquiries</span>
             </div>
           </div>
 
-          {/* Bento Item 2 & 3 Right Column */}
+          {/* Bento Item 2 & 3: Direct Commercial Math & 4K Cinema Standard */}
           <div className="md:col-span-7 flex flex-col justify-between gap-6 sm:gap-8">
-            {/* Top Right: Direct Booking Math (Overtake Style) */}
-            <div className="rounded-3xl bg-[#0f0f1e]/80 border border-white/[0.08] hover:border-[#703fed]/40 transition-all p-6 sm:p-8 space-y-5">
+            {/* Top Right: Direct Booking Revenue Math */}
+            <div className="rounded-[36px] bg-[#0c0c18] border border-white/[0.08] hover:border-[#703fed]/40 transition-all p-7 sm:p-9 space-y-6 glass-specular">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-400">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#bfaeff] bg-white/[0.04] px-3 py-1 rounded-full border border-white/10">
                   Commercial Revenue Math
                 </span>
-                <span className="text-xs text-[#bfaeff] font-mono">Direct vs OTA</span>
+                <span className="text-xs text-emerald-400 font-mono font-bold">+₹38,00,000 Net Retained</span>
               </div>
 
-              <h3 className="text-2xl font-bold font-heading text-white">
-                Stop Surrendering 22% of Your Revenue to OTAs
-              </h3>
+              <div className="space-y-2">
+                <h3 className="text-2xl sm:text-3xl font-bold font-heading text-white">
+                  Stop Surrendering 22% of Your Revenue to OTAs
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                  Every booking through Booking.com or MakeMyTrip costs you 18% to 25% in commissions and robs you of direct guest relationship data.
+                </p>
+              </div>
 
-              {/* Visual Comparison Bar */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 space-y-1.5">
-                  <p className="text-xs font-mono uppercase text-rose-400 font-bold">
-                    Standard Booking.com / OTA
-                  </p>
-                  <p className="text-2xl font-black font-heading text-white">18% – 25%</p>
-                  <p className="text-[11px] text-zinc-400 leading-snug">
-                    Paid on every booking. Zero guest data retention. No retargeting rights.
+              {/* Side-by-Side Visual Comparison Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                {/* OTA Trap */}
+                <div className="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[11px] font-mono uppercase text-zinc-400 font-bold">
+                      Standard OTA Trap
+                    </p>
+                    <span className="text-xs text-rose-400 font-mono">Commission</span>
+                  </div>
+                  <p className="text-3xl font-black font-heading text-zinc-300">18% – 25%</p>
+                  <p className="text-[11px] text-zinc-500 leading-relaxed">
+                    Paid on every booking. Zero guest data retention. Competing against your neighbors on the same page.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#703fed]/20 border border-[#703fed]/50 space-y-1.5 shadow-[0_0_20px_rgba(112,63,237,0.2)]">
-                  <p className="text-xs font-mono uppercase text-[#bfaeff] font-bold">
-                    KODE Direct Acquisition Funnel
-                  </p>
-                  <p className="text-2xl font-black font-heading text-white">3.4% Cost/Lead</p>
-                  <p className="text-[11px] text-zinc-300 leading-snug">
-                    Direct WhatsApp inquiries. 100% guest ownership. Repeat loyalty bookings.
+                {/* KODE Direct Engine */}
+                <div className="p-5 rounded-2xl bg-gradient-to-b from-[#181533] to-[#0f0e20] border border-[#703fed]/50 space-y-2 shadow-[0_0_25px_rgba(112,63,237,0.2)]">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[11px] font-mono uppercase text-[#d3c2ff] font-bold">
+                      KODE Direct Engine
+                    </p>
+                    <span className="text-xs text-emerald-400 font-mono">Blended CAC</span>
+                  </div>
+                  <p className="text-3xl font-black font-heading text-white">3.4% Cost/Lead</p>
+                  <p className="text-[11px] text-zinc-300 leading-relaxed">
+                    Direct WhatsApp & phone bookings. 100% owned guest CRM. Repeat guests with zero commissions.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Bottom Right: 4K Cinema Production Quality */}
-            <div className="rounded-3xl bg-[#0e0e1a]/80 border border-white/[0.08] hover:border-white/[0.2] transition-all p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+            {/* Bottom Right: 4K Cinema Production Standard */}
+            <div className="rounded-[36px] bg-[#0c0c18] border border-white/[0.08] hover:border-white/[0.2] transition-all p-7 sm:p-9 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center glass-specular">
               <div className="sm:col-span-7 space-y-3">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#703fed]">
-                  Production Standard
+                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#703fed]">
+                  Hardware Specification
                 </span>
-                <h4 className="text-xl font-bold font-heading text-white">
-                  Cinema Glass & DaVinci Resolve Mastery
+                <h4 className="text-xl sm:text-2xl font-bold font-heading text-white">
+                  Cinema Glass & DaVinci Color Science
                 </h4>
                 <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                  We don&apos;t use shaky mobile cameras. We deploy prime cinema sensors, high-altitude licensed 4K drones, stabilized gimbals, and studio color science.
+                  We deploy cinema-line sensors, licensed high-altitude 4K drones, stabilized anamorphic glass, and calibrated studio color science.
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
-                  <span className="text-[10px] font-mono px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">
-                    4K/6K Cinema Rig
+                  <span className="text-[10px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] text-[#d3c2ff] border border-white/[0.08]">
+                    Sony FX Cinema Line
                   </span>
-                  <span className="text-[10px] font-mono px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">
+                  <span className="text-[10px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] text-[#d3c2ff] border border-white/[0.08]">
                     DJI 4K Drone
                   </span>
-                  <span className="text-[10px] font-mono px-2.5 py-1 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">
-                    Film Color LUTs
+                  <span className="text-[10px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] text-[#d3c2ff] border border-white/[0.08]">
+                    DaVinci Resolve Studio
                   </span>
                 </div>
               </div>
 
-              <div className="sm:col-span-5 relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10">
+              <div className="sm:col-span-5 relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 shadow-lg">
                 <Image
                   src="/assets/projects/amber-resort/DSC07015.jpg"
                   alt="KODE Cinema Camera Setup"
                   fill
+                  sizes="(max-width: 768px) 100vw, 30vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
                   <span className="text-[10px] font-mono text-zinc-300">
-                    Wayanad Amber Shoot
+                    Wayanad Amber Shoot &bull; 4K DCI
                   </span>
                 </div>
               </div>

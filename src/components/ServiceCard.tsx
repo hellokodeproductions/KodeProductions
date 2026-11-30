@@ -9,7 +9,7 @@ interface ServiceCardProps {
 
 export default function ServiceCard({ service }: ServiceCardProps) {
   return (
-    <div className="group relative rounded-3xl overflow-hidden bg-[#0c0c18] border border-white/[0.08] hover:border-[#703fed]/60 transition-all duration-500 flex flex-col justify-between hover:shadow-[0_15px_50px_rgba(112,63,237,0.2)]">
+    <div className="luxury-card group relative rounded-[32px] overflow-hidden flex flex-col justify-between">
       {/* Background Image / Ambient Header */}
       <div className="relative h-48 w-full overflow-hidden bg-[#07070d]">
         <Image

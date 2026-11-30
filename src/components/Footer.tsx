@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -6,6 +8,7 @@ import {
   Phone,
   MapPin,
   MessageCircle,
+  Clock,
 } from "lucide-react";
 import {
   InstagramIcon,
@@ -15,175 +18,121 @@ import {
 } from "./SocialIcons";
 
 export default function Footer() {
-  return (
-    <footer className="relative bg-[#05050a] text-white pt-20 pb-12 overflow-hidden border-t border-white/[0.08]">
-      {/* Background K Symbol Watermark */}
-      <div className="absolute -right-16 -bottom-20 w-[450px] h-[450px] opacity-[0.03] pointer-events-none select-none">
-        <Image
-          src="/assets/brand/kode-symbol.svg"
-          alt=""
-          fill
-          className="object-contain"
-        />
-      </div>
+  const [time, setTime] = useState("");
 
-      {/* Violet Ambient Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-[#703fed]/10 blur-[100px] pointer-events-none" />
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      const options: Intl.DateTimeFormatOptions = {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      };
+      setTime(new Intl.DateTimeFormat("en-US", options).format(now));
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 30000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <footer className="relative bg-[#040408] text-white pt-24 pb-12 overflow-hidden border-t border-white/[0.08]">
+      {/* Background Volumetric Glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-48 bg-[#703fed]/10 blur-[130px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-16 border-b border-white/[0.08]">
+        {/* TOP STATUS BAR (OVERTAKE & GROWDIO STANDARD) */}
+        <div className="pb-12 mb-12 border-b border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex items-center space-x-3">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 shadow-[0_0_8px_#10b981]" />
+            </span>
+            <span className="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#d3c2ff]">
+              STUDIO STATUS: ACCEPTING Q1/Q2 2026 COMMISSIONS
+            </span>
+          </div>
+
+          <div className="flex items-center space-x-2 text-xs font-mono text-zinc-400">
+            <Clock className="w-3.5 h-3.5 text-[#703fed]" />
+            <span>KERALA, INDIA &bull; {time || "11:30 AM"} IST (UTC+5:30)</span>
+          </div>
+        </div>
+
+        {/* MAIN COLUMNS */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-16 border-b border-white/[0.08]">
           {/* Brand Col */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="lg:col-span-5 space-y-6">
             <a href="/" className="inline-block">
-              <div className="relative w-44 h-11">
+              <div className="relative w-44 h-10">
                 <Image
                   src="/assets/brand/kode-logo-white.svg"
-                  alt="KODE Productions — The House of Creatives"
+                  alt="KODE Productions"
                   fill
+                  sizes="180px"
                   className="object-contain object-left"
                 />
               </div>
             </a>
-            <p className="text-sm font-semibold text-[#bfaeff] tracking-wide">
-              THE HOUSE OF CREATIVES.
+            <p className="text-xs font-mono font-bold tracking-[0.2em] text-[#bfaeff] uppercase">
+              The House of Creatives
             </p>
             <p className="text-sm text-zinc-400 max-w-sm leading-relaxed">
-              We bring creative production and performance marketing together under one roof. Helping resorts, hospitality brands, and businesses turn visual storytelling into measurable growth.
+              We combine cinematic visual production, luxury resort storytelling, and performance marketing to help brands attract customers, build desire, and accelerate direct bookings.
             </p>
-            <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06] max-w-sm">
-              <p className="text-xs uppercase tracking-wider text-zinc-500 font-mono mb-1">
-                Our Philosophy
+            <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] max-w-sm">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-mono mb-1">
+                The KODE Standard
               </p>
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-white font-heading">
                 We create. We connect. We convert.
               </p>
             </div>
           </div>
 
-          {/* Explore Links */}
-          <div className="space-y-4">
-            <h4 className="text-xs uppercase tracking-widest text-[#703fed] font-mono font-bold">
-              Explore
+          {/* Quick Links */}
+          <div className="lg:col-span-2 space-y-4">
+            <h4 className="text-[11px] uppercase tracking-[0.2em] text-[#703fed] font-mono font-bold">
+              Navigation
             </h4>
-            <ul className="space-y-2.5 text-sm text-zinc-400">
-              <li>
-                <a href="/" className="hover:text-white transition-colors">
-                  Home
-                </a>
-              </li>
-              <li>
-                <a href="/about" className="hover:text-white transition-colors">
-                  About KODE
-                </a>
-              </li>
-              <li>
-                <a href="/services" className="hover:text-white transition-colors">
-                  All Services
-                </a>
-              </li>
-              <li>
-                <a href="/projects" className="hover:text-white transition-colors">
-                  Selected Work / Portfolio
-                </a>
-              </li>
-              <li>
-                <a href="/pricing" className="hover:text-white transition-colors">
-                  Pricing & Packages
-                </a>
-              </li>
-              <li>
-                <a href="/blog" className="hover:text-white transition-colors">
-                  Insights & Journal
-                </a>
-              </li>
-              <li>
-                <a href="/contact" className="hover:text-white transition-colors">
-                  Contact & Inquiries
-                </a>
-              </li>
+            <ul className="space-y-2.5 text-sm text-zinc-400 font-medium">
+              <li><a href="/#featured-work" className="hover:text-white transition-colors">Selected Work</a></li>
+              <li><a href="/services" className="hover:text-white transition-colors">All Services</a></li>
+              <li><a href="/#growth-engine" className="hover:text-white transition-colors">Growth Engine</a></li>
+              <li><a href="/about" className="hover:text-white transition-colors">About KODE</a></li>
+              <li><a href="/pricing" className="hover:text-white transition-colors">Pricing Suites</a></li>
+              <li><a href="/blog" className="hover:text-white transition-colors">Journal & Insights</a></li>
+              <li><a href="/contact" className="hover:text-white transition-colors">Start a Project</a></li>
             </ul>
           </div>
 
-          {/* Services Links */}
-          <div className="space-y-4">
-            <h4 className="text-xs uppercase tracking-widest text-[#703fed] font-mono font-bold">
-              Services
+          {/* Specialized Services */}
+          <div className="lg:col-span-2 space-y-4">
+            <h4 className="text-[11px] uppercase tracking-[0.2em] text-[#703fed] font-mono font-bold">
+              Specializations
             </h4>
             <ul className="space-y-2.5 text-sm text-zinc-400">
-              <li>
-                <a
-                  href="/services/resort-hospitality-production"
-                  className="hover:text-white transition-colors flex items-center group"
-                >
-                  <span>Stay Stories (Resorts)</span>
-                  <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity text-[#703fed]" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/services/performance-marketing"
-                  className="hover:text-white transition-colors flex items-center group"
-                >
-                  <span>Growth Engine (Ads)</span>
-                  <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity text-[#703fed]" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/services/social-media-marketing"
-                  className="hover:text-white transition-colors flex items-center group"
-                >
-                  <span>Social Presence (Reels)</span>
-                  <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity text-[#703fed]" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/services/website-development"
-                  className="hover:text-white transition-colors flex items-center group"
-                >
-                  <span>Digital Experiences (Web)</span>
-                  <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity text-[#703fed]" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/services/branding-creative-strategy"
-                  className="hover:text-white transition-colors flex items-center group"
-                >
-                  <span>Visual Identity (Branding)</span>
-                  <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity text-[#703fed]" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/services/photography-videography"
-                  className="hover:text-white transition-colors flex items-center group"
-                >
-                  <span>Production House</span>
-                  <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity text-[#703fed]" />
-                </a>
-              </li>
+              <li><a href="/services/resort-hospitality-production" className="hover:text-white transition-colors">Resort Photography</a></li>
+              <li><a href="/services/resort-photography-videography" className="hover:text-white transition-colors">Cinematic 4K Films</a></li>
+              <li><a href="/services/cafe-photography-production" className="hover:text-white transition-colors">Cafe Production</a></li>
+              <li><a href="/services/lead-generation-services" className="hover:text-white transition-colors">Direct Ad Funnels</a></li>
+              <li><a href="/services/website-development" className="hover:text-white transition-colors">Luxury Web Platforms</a></li>
+              <li><a href="/services/branding-creative-strategy" className="hover:text-white transition-colors">Brand Architecture</a></li>
             </ul>
           </div>
 
-          {/* Contact & Connect */}
-          <div className="space-y-4">
-            <h4 className="text-xs uppercase tracking-widest text-[#703fed] font-mono font-bold">
+          {/* Contact Details */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-[11px] uppercase tracking-[0.2em] text-[#703fed] font-mono font-bold">
               Direct Contact
             </h4>
             <div className="space-y-3 text-sm text-zinc-300">
-              <a
-                href="mailto:hello@kodeproductions.in"
-                className="flex items-center space-x-2.5 hover:text-white transition-colors"
-              >
+              <a href="mailto:hello@kodeproductions.in" className="flex items-center space-x-2.5 hover:text-white transition-colors">
                 <Mail className="w-4 h-4 text-[#703fed] shrink-0" />
                 <span className="truncate">hello@kodeproductions.in</span>
               </a>
-              <a
-                href="tel:+919746304568"
-                className="flex items-center space-x-2.5 hover:text-white transition-colors"
-              >
+              <a href="tel:+919746304568" className="flex items-center space-x-2.5 hover:text-white transition-colors">
                 <Phone className="w-4 h-4 text-[#703fed] shrink-0" />
                 <span>+91 9746 304 568</span>
               </a>
@@ -194,74 +143,42 @@ export default function Footer() {
             </div>
 
             <div className="pt-3">
-              <p className="text-xs uppercase tracking-widest text-zinc-500 font-mono mb-2">
-                Connect
+              <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-mono mb-2">
+                Social Channels
               </p>
               <div className="flex items-center space-x-2">
-                <a
-                  href="https://instagram.com/kodeproductions"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all"
-                  aria-label="Instagram"
-                >
+                <a href="https://instagram.com/kodeproductions" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all" aria-label="Instagram">
                   <InstagramIcon className="w-4 h-4" />
                 </a>
-                <a
-                  href="https://wa.me/919746304568"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all"
-                  aria-label="WhatsApp"
-                >
+                <a href="https://wa.me/919746304568" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all" aria-label="WhatsApp">
                   <MessageCircle className="w-4 h-4" />
                 </a>
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all"
-                  aria-label="LinkedIn"
-                >
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all" aria-label="LinkedIn">
                   <LinkedinIcon className="w-4 h-4" />
                 </a>
-                <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all"
-                  aria-label="YouTube"
-                >
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all" aria-label="YouTube">
                   <YoutubeIcon className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all"
-                  aria-label="Facebook"
-                >
-                  <FacebookIcon className="w-4 h-4" />
                 </a>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Copyright & Legal */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 space-y-4 sm:space-y-0">
-          <div className="flex items-center space-x-2">
-            <span>© 2026 KODE Productions. All Rights Reserved.</span>
-          </div>
+        {/* GIANT EDITORIAL WATERMARK (PREDICTABLE PAPAYA & OVERTAKE BENCHMARK) */}
+        <div className="pt-12 pb-6 overflow-hidden select-none pointer-events-none">
+          <p className="text-[12vw] font-black font-heading leading-none tracking-[-0.04em] text-white/[0.03] text-center uppercase whitespace-nowrap">
+            KODE PRODUCTIONS
+          </p>
+        </div>
+
+        {/* Copyright & Legal */}
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 space-y-4 sm:space-y-0">
+          <p>&copy; 2026 KODE Productions. All Rights Reserved.</p>
           <div className="flex items-center space-x-6">
-            <a href="/privacy" className="hover:text-zinc-300 transition-colors">
-              Privacy Policy
-            </a>
-            <a href="/terms" className="hover:text-zinc-300 transition-colors">
-              Terms & Conditions
-            </a>
+            <a href="/privacy" className="hover:text-zinc-300 transition-colors">Privacy Policy</a>
+            <a href="/terms" className="hover:text-zinc-300 transition-colors">Terms & Conditions</a>
             <span className="text-zinc-600">|</span>
-            <span className="text-[#703fed]">The House of Creatives</span>
+            <span className="text-[#bfaeff] font-mono">The House of Creatives</span>
           </div>
         </div>
       </div>
