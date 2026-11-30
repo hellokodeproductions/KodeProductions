@@ -49,7 +49,13 @@ export default function Navbar() {
   return (
     <>
       {/* Floating Island Navigation (Growdio & Overtake Style) */}
-      <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 flex justify-center px-4 sm:px-6 pt-4 pointer-events-none">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 flex justify-center px-4 sm:px-6 pt-4 pointer-events-none ${
+          pathname === "/" && !scrolled
+            ? "opacity-0 -translate-y-4 pointer-events-none"
+            : "opacity-100 translate-y-0"
+        }`}
+      >
         <div
           className={`pointer-events-auto w-full max-w-5xl transition-all duration-500 rounded-full border ${
             scrolled

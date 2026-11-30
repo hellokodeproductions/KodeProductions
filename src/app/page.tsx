@@ -29,6 +29,8 @@ import ProjectCard from "@/components/ProjectCard";
 import ServiceCard from "@/components/ServiceCard";
 import PricingSection from "@/components/PricingSection";
 import HeroSection from "@/components/HeroSection";
+import RwHero from "@/components/RwHero";
+import RwClients from "@/components/RwClients";
 import LogoMarquee from "@/components/LogoMarquee";
 import MetricsCounter from "@/components/MetricsCounter";
 import BentoGrowthEngine from "@/components/BentoGrowthEngine";
@@ -185,14 +187,37 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#07070d] text-white selection:bg-[#703fed] selection:text-white relative">
       <Navbar />
 
-      {/* SECTION 01 — CINEMATIC HERO (OVERTAKE & GROWDIO & VIRAL SMA SYNTHESIS) */}
-      <HeroSection />
+      {/* THE REACH: INTERACTIVE WEBGL SIGNAL HERO (REACHWISE / FRAMER ARCHITECTURE) */}
+      <RwHero
+        heading="Get seen by|the *right crowd.*"
+        subCopy="KODE Productions is a creative production and marketing agency. We run resort storytelling, cinematic films, and direct performance funnels that bring high-value guests straight to your door."
+        eyebrow="Now booking Q1/Q2 2026 · Limited production slots"
+        primary="Book a strategy call"
+        primaryLink="/contact"
+        secondary="Explore Selected Work"
+        secondaryLink="/#featured-work"
+        counterLabel="Guests reached for clients this month"
+        counterStart={1482900}
+      />
 
       {/* CONTINUOUS LOGO MARQUEE (GROWDIO STYLE) */}
       <LogoMarquee />
 
       {/* 4-COLUMN HIGH-IMPACT METRICS STRIP (GROWDIO & OVERTAKE STYLE) */}
       <MetricsCounter />
+
+      {/* THE RADAR: INTERACTIVE SONAR CLIENT SCOPE (REACHWISE BENCHMARK) */}
+      <RwClients
+        eyebrow="(02) CLIENT RADAR"
+        heading="40+ luxury resorts & brands|*on our radar*."
+        line="From luxury pool villas in Wayanad to artisanal cafes and high-net-worth real estate groups. Every one of them partnered with KODE to command attention and capture direct bookings."
+        clientsCount="40+"
+        ratingLine="★ 4.9 · 140+ verified client reviews"
+        clients="Amber Resort, Silent Slopes, Terrawoods, Cafe Mocha, Grand Pavilion, Lumina Studios, Vythiri Woods, Rainforest Villa, Zest Dining, Pepper Trail"
+        badges="+340%;+1.4M views;6.8× ROAS;+212%;₹48k/booking;92 leads;+180%;4.2×;+94%;+120k"
+        rings="Wayanad;Kerala;South India;National"
+        readout="Last ping"
+      />
 
       {/* SECTION 02 — INTRODUCTION / BRAND STATEMENT */}
       <section className="py-24 sm:py-32 relative border-t border-white/[0.06] bg-[#090913]">
