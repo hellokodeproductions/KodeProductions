@@ -24,15 +24,15 @@ interface CaseStudy {
 
 const caseStudies: CaseStudy[] = [
   {
-    id: "amber-resort",
-    client: "Amber Resort & Private Pool Villas",
+    id: "amber-woods-resort",
+    client: "Amber Woods Resort & Private Pool Villas",
     location: "Wayanad, Kerala",
     year: "2025",
     category: "LUXURY HOSPITALITY",
     headline: 'From 12% to 64% Direct Bookings with Cinema Storytelling',
     subhead: "Recovering ₹34L in direct reservations without paying OTA commissions.",
     description:
-      "Amber Resort was trapped in the 22% OTA commission trap with low-margin occupancy. We produced cinema 4K anamorphic films, twilight villa drone sweeps, and launched a direct WhatsApp reservation funnel targeting Bangalore luxury travelers.",
+      "Amber Woods Resort was trapped in the 22% OTA commission trap with low-margin occupancy. We produced cinema 4K anamorphic films, twilight villa drone sweeps, and launched a direct WhatsApp reservation funnel targeting Bangalore luxury travelers.",
     channels: ["Cinema 4K", "Drone Survey", "Direct Funnel", "Meta Ads"],
     metrics: [
       { label: "Direct Bookings", value: "+340%" },
@@ -40,11 +40,11 @@ const caseStudies: CaseStudy[] = [
       { label: "Avg Booking Value", value: "₹48,000" },
       { label: "Commission Saved", value: "₹34L" },
     ],
-    beforeImage: "/assets/projects/amber-resort/DSC07034.jpg",
-    afterImage: "/assets/projects/amber-resort/DSC07010.jpg",
+    beforeImage: "/placeholders/resort-photo-3.svg",
+    afterImage: "/placeholders/resort-cover.svg",
     beforeLabel: "BEFORE KODE: Standard OTA snapshot (12% direct)",
     afterLabel: "AFTER KODE: 4K Anamorphic Cinema (64% direct)",
-    href: "/projects/amber-resort-wayanad",
+    href: "/projects/amber-woods-resort",
   },
   {
     id: "silent-slopes",
@@ -63,8 +63,8 @@ const caseStudies: CaseStudy[] = [
       { label: "Weekend Occupancy", value: "98%" },
       { label: "ROAS Surge", value: "5.4×" },
     ],
-    beforeImage: "/assets/projects/silent-slopes/DSC07138.jpg",
-    afterImage: "/assets/projects/silent-slopes/DSC07110.jpg",
+    beforeImage: "/placeholders/resort-photo-4.svg",
+    afterImage: "/placeholders/resort-photo-2.svg",
     beforeLabel: "BEFORE KODE: Overlooked hidden retreat",
     afterLabel: "AFTER KODE: 1.4M Viral Views & Sold-Out",
     href: "/projects/silent-slopes-resort",
@@ -86,8 +86,8 @@ const caseStudies: CaseStudy[] = [
       { label: "Avg Guest Stay", value: "3.2 Nights" },
       { label: "Verified Inquiries", value: "94" },
     ],
-    beforeImage: "/assets/projects/property/terrawoods-2.jpg",
-    afterImage: "/assets/projects/property/terrawoods-1.jpg",
+    beforeImage: "/placeholders/property-photo-1.svg",
+    afterImage: "/placeholders/property-cover.svg",
     beforeLabel: "BEFORE KODE: Zero digital footprint",
     afterLabel: "AFTER KODE: ₹38L Direct HNW Bookings",
     href: "/projects/terrawoods-estate",
@@ -109,8 +109,8 @@ const caseStudies: CaseStudy[] = [
       { label: "Weekend Wait Time", value: "45m" },
       { label: "Avg Table Spend", value: "+42%" },
     ],
-    beforeImage: "/assets/projects/cafes/DSC07044.jpg",
-    afterImage: "/assets/projects/cafes/cafe-ambience.jpg",
+    beforeImage: "/placeholders/cafe-photo-2.svg",
+    afterImage: "/placeholders/cafe-cover.svg",
     beforeLabel: "BEFORE KODE: Low weekday footfall",
     afterLabel: "AFTER KODE: +340% Footfall & 850k Reach",
     href: "/pricing#cafe-production",
@@ -118,7 +118,7 @@ const caseStudies: CaseStudy[] = [
 ];
 
 export default function RwCaseStudies() {
-  const [activeTab, setActiveTab] = useState("amber-resort");
+  const [activeTab, setActiveTab] = useState("amber-woods-resort");
   const [sliderPos, setSliderPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);

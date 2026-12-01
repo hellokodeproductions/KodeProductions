@@ -46,7 +46,7 @@ export default function ProjectsPage() {
             { k: "ROAS", v: "6.8×" },
             { k: "Avg Stay", v: "₹48k" },
           ]}
-          chartPop="New inquiry · Amber Resort"
+          chartPop="New inquiry · Amber Woods Resort"
         />
 
         <RwWorkGrid />

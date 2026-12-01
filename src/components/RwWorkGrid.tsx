@@ -14,35 +14,45 @@ interface RwWorkGridProps {
 }
 
 const SCOPE_HIGHLIGHTS: Record<string, { label: string; before: string; after: string }> = {
-  "amber-resort-wayanad": {
-    label: "PRODUCTION DELIVERABLES",
-    before: "3 Reels",
-    after: "90+ Photos",
+  "amber-woods-resort": {
+    label: "PROPERTY MEDIA SUITE",
+    before: "6 Photos",
+    after: "3 Films",
   },
   "silent-slopes-resort": {
     label: "AERIAL & ARCHITECTURAL",
-    before: "4K Suite",
-    after: "Villa & Drone",
-  },
-  "terrawoods-estate": {
-    label: "ESTATE VISUAL SUITE",
-    before: "Multi-Bracket",
-    after: "4K & Brochure",
-  },
-  "sukoon-cafe-bistro": {
-    label: "CULINARY CAMPAIGN",
-    before: "120fps Macro",
-    after: "Local Reels",
+    before: "6 Photos",
+    after: "3 Films",
   },
   "allison-resort": {
     label: "HOSPITALITY LIBRARY",
-    before: "Stills",
-    after: "Direct & OTA",
+    before: "5 Photos",
+    after: "2 Films",
+  },
+  "sukoon-cafe-bistro": {
+    label: "CULINARY CAMPAIGN",
+    before: "5 Photos",
+    after: "3 Reels",
+  },
+  "kora-roastery-cafe": {
+    label: "ROASTERY & BAR VISUALS",
+    before: "5 Photos",
+    after: "2 Films",
+  },
+  "vythiri-botanical-cafe": {
+    label: "BOTANICAL BRUNCH SUITE",
+    before: "5 Photos",
+    after: "2 Films",
+  },
+  "terrawoods-estate": {
+    label: "ESTATE VISUAL SUITE",
+    before: "5 Photos",
+    after: "2 Films",
   },
   "m-tree-equipments": {
     label: "INDUSTRIAL PRODUCTION",
-    before: "Strobe Rig",
-    after: "Brand Film",
+    before: "4 Photos",
+    after: "2 Films",
   },
 };
 

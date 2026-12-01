@@ -235,14 +235,14 @@ function MiniStage({
         <div className="flex items-center justify-between px-1">
           <div className="flex items-center gap-1.5">
             <span className="w-4 h-4 rounded-full bg-gradient-to-tr from-[#703fed] to-[#ff3e88]" />
-            <span className="font-mono text-[10px] font-bold">@amber.wayanad</span>
+            <span className="font-mono text-[10px] font-bold">@amberwoods.wayanad</span>
           </div>
           <span className="text-[10px] text-[#68687a]">•••</span>
         </div>
         <div className="relative h-28 rounded-xl overflow-hidden bg-[#141126]">
           <Image
-            src="/assets/projects/amber-resort/amber-01.jpg"
-            alt="Amber Resort Reel preview"
+            src="/placeholders/resort-photo-1.svg"
+            alt="Amber Woods Resort Reel preview"
             fill
             sizes="240px"
             className="object-cover transition-transform duration-700 group-hover:scale-105"

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" width="900" height="1125">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#FFFFFF" fill-opacity="0.08"/>
+    </pattern>
+    <radialGradient id="gl" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#703FED" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0E0D1B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="#0E0D1B"/>
+  <rect width="100%" height="100%" fill="url(#g)"/>
+  <rect width="100%" height="100%" fill="url(#gl)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" fill="none">
+    <path d="M40 76 L40 40 L76 40"/>
+    <path d="M824 40 L860 40 L860 76"/>
+    <path d="M40 1049 L40 1085 L76 1085"/>
+    <path d="M824 1085 L860 1085 L860 1049"/>
+  </g>
+  <rect x="300" y="452.5" width="300" height="190" rx="18" fill="none" stroke="#8C5FF8" stroke-opacity="0.4" stroke-width="1.5"/>
+       <path d="M320,612.5 L400,532.5 L460,582.5 L525,512.5 L580,612.5 Z" fill="#703FED" fill-opacity="0.24" stroke="#BFAEFF" stroke-opacity="0.65" stroke-width="1.5"/>
+       <circle cx="375" cy="507.5" r="18" fill="#FF3E88" fill-opacity="0.7"/>
+  <g transform="translate(450, 700.5)" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <rect x="-155" y="-22" width="310" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="0" y="-2" fill="#BFAEFF" font-size="13" font-weight="700" letter-spacing="1.6">SANITY · SERVICE PREVIEW</text>
+  </g>
+  <text x="450" y="1081" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" fill="#FFFFFF" fill-opacity="0.88" font-size="24" font-weight="700">Service Live Visual</text>
+  <text x="56" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#FFFFFF" fill-opacity="0.45" font-size="14" letter-spacing="2">KODE · SANITY PLACEHOLDER (4:5)</text>
+</svg>

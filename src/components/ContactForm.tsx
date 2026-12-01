@@ -261,7 +261,7 @@ export default function ContactForm({
           </label>
           <input
             type="text"
-            placeholder="e.g. Amber Resort & Spa"
+            placeholder="e.g. Amber Woods Resort & Spa"
             value={formData.brandName}
             onChange={(e) => setFormData({ ...formData, brandName: e.target.value })}
             className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-[#703fed] focus:ring-1 focus:ring-[#703fed] transition-all"

@@ -730,7 +730,7 @@ export default function RwContact({
                         name="brandName"
                         type="text"
                         autoComplete="organization"
-                        placeholder="e.g. Amber Resort & Spa"
+                        placeholder="e.g. Amber Woods Resort & Spa"
                         value={formData.brandName}
                         onChange={handleFieldChange("brandName")}
                         className="w-full min-h-[52px] px-4 py-3 rounded-2xl bg-[#ECECEB] text-[#0D0E10] text-[15px] placeholder:text-[#68687a] border border-black/10 hover:border-black/25 transition-all focus:outline-none focus:bg-white focus:border-[#0D0E10] focus:ring-4 focus:ring-[#703fed]/20"

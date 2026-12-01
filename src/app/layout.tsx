@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     siteName: "KODE Productions",
     images: [
       {
-        url: "/assets/brand/brand-page-3.jpg",
+        url: "/placeholders/og-cover.svg",
         width: 1200,
         height: 630,
         alt: "KODE Productions — The House of Creatives",

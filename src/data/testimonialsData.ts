@@ -12,11 +12,11 @@ export interface TestimonialItem {
 
 export const testimonialsData: TestimonialItem[] = [
   {
-    id: "amber-resort-review",
+    id: "amber-woods-review",
     name: "Management Team",
     role: "Property Owner & Managing Director",
-    company: "Amber Resort",
-    property: "Amber Resort — Wayanad",
+    company: "Amber Woods Resort",
+    property: "Amber Woods Resort — Wayanad",
     quote:
       "KODE Productions delivered visual work that exceeded our highest expectations. Their drone shots and golden hour room lighting completely transformed how guests perceive our resort. Inquiries through our direct channels saw an immediate uptick following the release.",
     rating: 5,

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 declare global {
   interface Window {
@@ -12,24 +12,6 @@ declare global {
       ) => void;
     };
   }
-}
-
-function getRouteLabel(path: string): string {
-  const clean = path.split("?")[0].split("#")[0].replace(/\/+$/, "") || "/";
-  if (clean === "/") return "HOME";
-  if (clean.startsWith("/about")) return "ABOUT STUDIO";
-  if (clean.startsWith("/services/")) return "SERVICE DETAIL";
-  if (clean.startsWith("/services")) return "SERVICES";
-  if (clean.startsWith("/projects/")) return "CASE STUDY";
-  if (clean.startsWith("/projects")) return "PROJECTS";
-  if (clean.startsWith("/contact")) return "CONTACT DESK";
-  if (clean.startsWith("/team/")) return "CREATIVE LEAD";
-  if (clean.startsWith("/pricing")) return "PRICING";
-  if (clean.startsWith("/privacy")) return "PRIVACY POLICY";
-  if (clean.startsWith("/terms")) return "TERMS OF SERVICE";
-  if (clean.startsWith("/cookies")) return "COOKIE POLICY";
-  if (clean.startsWith("/blog")) return "JOURNAL";
-  return clean.replace(/^\//, "").toUpperCase();
 }
 
 function isScrollableAncestor(el: HTMLElement | null): boolean {
@@ -54,25 +36,43 @@ export default function SiteMotionProvider({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const router = useRouter();
 
-  const [curtainPhase, setCurtainPhase] = useState<
-    "idle" | "entering" | "holding" | "exiting"
+  // Lightweight top hairline route bar ("navigating" -> "finishing" -> "idle")
+  const [navBarState, setNavBarState] = useState<
+    "idle" | "navigating" | "finishing"
   >("idle");
-  const [targetRoute, setTargetRoute] = useState("HOME");
-  const [typedChars, setTypedChars] = useState(0);
 
   const progressBarRef = useRef<HTMLDivElement>(null);
-  const navTimerRef = useRef<number | null>(null);
-  const exitTimerRef = useRef<number | null>(null);
-  const resetTimerRef = useRef<number | null>(null);
+  const finishTimerRef = useRef<number | null>(null);
+  const hideTimerRef = useRef<number | null>(null);
   const prevPathRef = useRef<string>(pathname);
   const revealedSetRef = useRef<WeakSet<Element>>(new WeakSet());
 
-  // 1. Global kinetic heading & scroll-reveal observer ("get type" + section card glide)
-  function runKineticReveal() {
+  // 1. Subtle <main> arrival glide + kinetic scroll-triggered heading & block reveals
+  function runPageEntranceAndReveals(isRouteChange: boolean) {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    if (isRouteChange) {
+      const mainEl = document.querySelector<HTMLElement>("main");
+      if (mainEl) {
+        try {
+          mainEl.animate(
+            [
+              { opacity: 0.25, transform: "translate3d(0, 14px, 0)" },
+              { opacity: 1, transform: "translate3d(0, 0, 0)" },
+            ],
+            {
+              duration: 420,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "none",
+            }
+          );
+        } catch {
+          // Ignore if WAAPI is unavailable
+        }
+      }
+    }
 
     const elements = Array.from(
       document.querySelectorAll<HTMLElement>(
@@ -98,7 +98,7 @@ export default function SiteMotionProvider({
             el.tagName === "H1" ||
             el.tagName === "H2" ||
             el.tagName === "H3";
-          const delay = Math.min(waveIdx * 60, 260);
+          const delay = Math.min(waveIdx * 55, 240);
           waveIdx++;
 
           try {
@@ -107,9 +107,9 @@ export default function SiteMotionProvider({
                 [
                   {
                     opacity: 0.12,
-                    transform: "translate3d(0, 30px, 0) scale(0.985)",
+                    transform: "translate3d(0, 26px, 0) scale(0.988)",
                     clipPath: "inset(0 0 100% 0)",
-                    filter: "blur(3px)",
+                    filter: "blur(2.5px)",
                   },
                   {
                     opacity: 1,
@@ -119,7 +119,7 @@ export default function SiteMotionProvider({
                   },
                 ],
                 {
-                  duration: 680,
+                  duration: 620,
                   delay,
                   easing: "cubic-bezier(0.2, 0.85, 0.15, 1)",
                   fill: "backwards",
@@ -129,8 +129,8 @@ export default function SiteMotionProvider({
               el.animate(
                 [
                   {
-                    opacity: 0.2,
-                    transform: "translate3d(0, 24px, 0) scale(0.985)",
+                    opacity: 0.22,
+                    transform: "translate3d(0, 20px, 0) scale(0.988)",
                   },
                   {
                     opacity: 1,
@@ -138,7 +138,7 @@ export default function SiteMotionProvider({
                   },
                 ],
                 {
-                  duration: 580,
+                  duration: 540,
                   delay,
                   easing: "cubic-bezier(0.22, 1, 0.36, 1)",
                   fill: "backwards",
@@ -163,13 +163,13 @@ export default function SiteMotionProvider({
   }
 
   useEffect(() => {
-    const cleanup = runKineticReveal();
+    const cleanup = runPageEntranceAndReveals(false);
     return () => {
       if (cleanup) cleanup();
     };
   }, [pathname]);
 
-  // 2. Smooth inertia wheel scrolling + live scroll progress bar + __ltLenis helper
+  // 2. Smooth inertia wheel scrolling + top scroll progress signal + __ltLenis helper
   useEffect(() => {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -252,7 +252,6 @@ export default function SiteMotionProvider({
         targetY = window.scrollY;
         lastSetY = window.scrollY;
       } else if (Math.abs(window.scrollY - lastSetY) > 6) {
-        // External scroll (scrollbar drag, keyboard PageDown, or test harness window.scrollTo)
         currentY = window.scrollY;
         targetY = window.scrollY;
         lastSetY = window.scrollY;
@@ -317,7 +316,7 @@ export default function SiteMotionProvider({
     };
   }, [pathname]);
 
-  // 3. Complete curtain sweep-out when route swaps cleanly
+  // 3. Complete hairline route indicator + smooth arrival motion on route switch
   useEffect(() => {
     if (prevPathRef.current === pathname) return;
     prevPathRef.current = pathname;
@@ -325,40 +324,19 @@ export default function SiteMotionProvider({
     revealedSetRef.current = new WeakSet();
     window.scrollTo(0, 0);
 
-    if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
-    if (resetTimerRef.current) window.clearTimeout(resetTimerRef.current);
+    if (finishTimerRef.current) window.clearTimeout(finishTimerRef.current);
+    if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
 
-    exitTimerRef.current = window.setTimeout(() => {
-      setCurtainPhase("exiting");
-      runKineticReveal();
-      resetTimerRef.current = window.setTimeout(() => {
-        setCurtainPhase("idle");
-      }, 420);
-    }, 150);
+    setNavBarState("finishing");
+    runPageEntranceAndReveals(true);
+
+    hideTimerRef.current = window.setTimeout(() => {
+      setNavBarState("idle");
+    }, 360);
   }, [pathname]);
 
-  // 4. Typewriter readout inside transition curtain
+  // 4. Non-blocking link interception: smooth hash scrolling + lightweight top hairline progress
   useEffect(() => {
-    if (curtainPhase === "idle") {
-      setTypedChars(0);
-      return;
-    }
-    const labelText = `LOADING · ${targetRoute}`;
-    let count = 0;
-    const iv = window.setInterval(() => {
-      count++;
-      setTypedChars(count);
-      if (count >= labelText.length) window.clearInterval(iv);
-    }, 16);
-    return () => window.clearInterval(iv);
-  }, [curtainPhase, targetRoute]);
-
-  // 5. Intercept internal route links & hash anchors site-wide
-  useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
     const handleLinkClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -405,99 +383,52 @@ export default function SiteMotionProvider({
         return;
       }
 
-      if (reducedMotion) return;
+      // Let Next.js navigate immediately with zero fullscreen curtain blocking —
+      // just pulse the thin top progress line cleanly until the route lands.
+      if (finishTimerRef.current) window.clearTimeout(finishTimerRef.current);
+      if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
+      setNavBarState("navigating");
 
-      e.preventDefault();
-      if (navTimerRef.current) window.clearTimeout(navTimerRef.current);
-      if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
-      if (resetTimerRef.current) window.clearTimeout(resetTimerRef.current);
-
-      setTargetRoute(getRouteLabel(rawHref));
-      setCurtainPhase("entering");
-
-      // Double rAF -> navigate right as shutter closes
-      navTimerRef.current = window.setTimeout(() => {
-        setCurtainPhase("holding");
-        router.push(rawHref);
-        exitTimerRef.current = window.setTimeout(() => {
-          setCurtainPhase((cur) => (cur === "holding" ? "exiting" : cur));
-          resetTimerRef.current = window.setTimeout(() => {
-            setCurtainPhase((cur) => (cur === "exiting" ? "idle" : cur));
-          }, 420);
-        }, 1100);
-      }, 260);
+      finishTimerRef.current = window.setTimeout(() => {
+        setNavBarState((cur) => (cur === "navigating" ? "finishing" : cur));
+        hideTimerRef.current = window.setTimeout(() => {
+          setNavBarState((cur) => (cur === "finishing" ? "idle" : cur));
+        }, 320);
+      }, 1500);
     };
 
     document.addEventListener("click", handleLinkClick, { capture: true });
     return () => {
       document.removeEventListener("click", handleLinkClick, { capture: true });
-      if (navTimerRef.current) window.clearTimeout(navTimerRef.current);
+      if (finishTimerRef.current) window.clearTimeout(finishTimerRef.current);
+      if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
     };
-  }, [pathname, router]);
-
-  const labelString = `LOADING · ${targetRoute}`;
-  const visibleLabel = labelString.slice(0, typedChars || labelString.length);
-
-  const curtainClass =
-    curtainPhase === "idle"
-      ? "translate-y-full opacity-0 pointer-events-none transition-none"
-      : curtainPhase === "exiting"
-      ? "-translate-y-full opacity-100 pointer-events-none transition-transform duration-[420ms] ease-[cubic-bezier(0.7,0,0.2,1)]"
-      : "translate-y-0 opacity-100 pointer-events-auto transition-transform duration-[260ms] ease-[cubic-bezier(0.7,0,0.2,1)]";
+  }, [pathname]);
 
   return (
     <>
-      {/* Top KODE Violet Scroll Progress Signal Bar */}
+      {/* Top KODE Violet Scroll Progress Signal Bar + Non-blocking Route Bar */}
       <div
         aria-hidden="true"
-        className="fixed top-0 left-0 right-0 z-[100] h-[2.5px] pointer-events-none bg-transparent"
+        className="fixed top-0 left-0 right-0 z-[100] h-[2.5px] pointer-events-none bg-transparent overflow-hidden"
       >
         <div
           ref={progressBarRef}
-          className="h-full w-full origin-left bg-gradient-to-r from-[#703fed] via-[#8c5ff8] to-[#bfaeff] shadow-[0_0_12px_rgba(112,63,237,0.8)]"
-          style={{ transform: "scaleX(0)" }}
+          className="h-full w-full origin-left bg-gradient-to-r from-[#703fed] via-[#8c5ff8] to-[#bfaeff] shadow-[0_0_12px_rgba(112,63,237,0.8)] transition-opacity duration-200"
+          style={{
+            transform: "scaleX(0)",
+            opacity: navBarState === "idle" ? 1 : 0,
+          }}
         />
-      </div>
-
-      {/* Global KODE Route Loading & Cinema-Shutter Curtain */}
-      <div
-        aria-live="polite"
-        aria-hidden={curtainPhase === "idle"}
-        aria-label={curtainPhase !== "idle" ? `Loading ${targetRoute}` : undefined}
-        className={`fixed inset-0 z-[120] bg-[#07070d] text-white flex flex-col items-center justify-center overflow-hidden ${curtainClass}`}
-      >
-        {/* Ambient radial glow */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full bg-[#703fed]/25 blur-[120px]"
+          className={`absolute inset-y-0 left-0 bg-gradient-to-r from-[#703fed] via-[#ff3e88] to-[#bfaeff] shadow-[0_0_16px_rgba(140,95,248,0.95)] transition-all ease-out ${
+            navBarState === "navigating"
+              ? "w-[74%] opacity-100 duration-500"
+              : navBarState === "finishing"
+              ? "w-full opacity-0 duration-300"
+              : "w-0 opacity-0 duration-0"
+          }`}
         />
-
-        <div className="relative z-10 flex flex-col items-center gap-5 px-6 text-center">
-          <div className="relative flex items-center justify-center w-14 h-14">
-            <span className="absolute inset-0 rounded-full border border-[#703fed]/50 animate-ping [animation-duration:1.4s]" />
-            <span className="relative w-10 h-10 rounded-2xl bg-[#703fed] flex items-center justify-center shadow-[0_0_28px_rgba(112,63,237,0.85)]">
-              <span className="w-3 h-3 rounded-full bg-white animate-pulse" />
-            </span>
-          </div>
-
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.12] font-mono text-xs uppercase tracking-[0.18em] text-[#bfaeff]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ff3e88]" />
-            <span>{visibleLabel}</span>
-            <span className="inline-block w-1.5 h-3.5 bg-[#8c5ff8] animate-pulse" />
-          </div>
-
-          <div className="w-56 h-1 rounded-full bg-white/[0.1] overflow-hidden">
-            <div
-              className={`h-full bg-gradient-to-r from-[#703fed] via-[#8c5ff8] to-[#bfaeff] transition-all duration-300 ${
-                curtainPhase === "entering"
-                  ? "w-1/2"
-                  : curtainPhase === "holding"
-                  ? "w-[88%]"
-                  : "w-full"
-              }`}
-            />
-          </div>
-        </div>
       </div>
 
       {children}

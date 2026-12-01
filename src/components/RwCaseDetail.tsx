@@ -7,14 +7,17 @@ import {
   ArrowUpRight,
   Check,
   Expand,
+  Film,
   MapPin,
   MessageCircle,
+  Play,
   Sparkles,
   Star,
   X,
 } from "lucide-react";
-import type { ProjectItem } from "@/data/projectsData";
+import type { ProjectItem, ProjectVideoItem } from "@/data/projectsData";
 import type { TestimonialItem } from "@/data/testimonialsData";
+import VideoModal from "@/components/VideoModal";
 
 export interface CaseMetricSpec {
   metricLabel: string;
@@ -122,6 +125,7 @@ export default function RwCaseDetail({
   const [stripDrawn, setStripDrawn] = useState(false);
   const [activeBlock, setActiveBlock] = useState(0);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  const [activeVideo, setActiveVideo] = useState<ProjectVideoItem | null>(null);
 
   const engineRef = useRef({
     mode: "scroll" as "scroll" | "manual",
@@ -426,7 +430,8 @@ export default function RwCaseDetail({
   const railChapters = [
     "The Challenge",
     "Execution & Direction",
-    "Production Stills",
+    "Property Photos",
+    "Property Videos",
     "Impact & Outcomes",
   ];
 
@@ -803,22 +808,22 @@ export default function RwCaseDetail({
                 </ol>
               </article>
 
-              {/* 03 Production Stills Gallery */}
+              {/* 03 Property Photos Gallery */}
               <article className="rwcs-blk space-y-6">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div className="space-y-2">
                     <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#68687A]">
-                      (03) VISUAL ARTIFACTS
+                      (03) PROPERTY PHOTOS
                     </p>
                     <h2 className="text-3xl sm:text-5xl font-black font-heading tracking-tight text-[#0D0E10]">
-                      Production{" "}
+                      Property{" "}
                       <span className="inline-block bg-[#703fed] text-white px-2.5 py-0.5 rounded-[0.18em]">
-                        Stills.
+                        Photos.
                       </span>
                     </h2>
                   </div>
                   <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#68687A]">
-                    {project.gallery.length} High-Res Frames · Click to inspect
+                    {project.gallery.length} Sanity-Ready Slots · Click to inspect
                   </span>
                 </div>
 
@@ -832,13 +837,13 @@ export default function RwCaseDetail({
                     >
                       <img
                         src={img}
-                        alt={`${project.title} frame ${idx + 1}`}
+                        alt={`${project.title} photo ${idx + 1}`}
                         loading={idx < 3 ? "eager" : "lazy"}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3.5 text-white">
                         <span className="font-mono text-[11px] uppercase tracking-wider">
-                          Frame {String(idx + 1).padStart(2, "0")}
+                          Photo {String(idx + 1).padStart(2, "0")}
                         </span>
                         <span className="w-7 h-7 rounded-full bg-[#703fed] flex items-center justify-center">
                           <Expand className="w-3.5 h-3.5" />
@@ -849,11 +854,76 @@ export default function RwCaseDetail({
                 </div>
               </article>
 
-              {/* 04 Impact & Client Review */}
+              {/* 04 Property Videos */}
+              <article className="rwcs-blk space-y-6">
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <div className="space-y-2">
+                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#68687A]">
+                      (04) PROPERTY VIDEOS
+                    </p>
+                    <h2 className="text-3xl sm:text-5xl font-black font-heading tracking-tight text-[#0D0E10]">
+                      Property{" "}
+                      <span className="inline-block bg-[#703fed] text-white px-2.5 py-0.5 rounded-[0.18em]">
+                        Videos.
+                      </span>
+                    </h2>
+                  </div>
+                  <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#68687A] inline-flex items-center gap-1.5">
+                    <Film className="w-3.5 h-3.5 text-[#703fed]" />
+                    <span>{project.videos.length} Cinema Cuts · Click to play</span>
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                  {project.videos.map((vid, idx) => (
+                    <button
+                      key={vid.id || idx}
+                      type="button"
+                      onClick={() => setActiveVideo(vid)}
+                      className="group relative flex flex-col rounded-2xl overflow-hidden bg-[#0D0E10] text-white border border-black/15 text-left focus:outline-none focus:ring-2 focus:ring-[#703fed] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:-translate-y-1"
+                    >
+                      <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#141126]">
+                        <img
+                          src={vid.posterImage}
+                          alt={vid.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0E10]/90 via-black/15 to-transparent" />
+
+                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 border border-white/15 font-mono text-[10px] uppercase tracking-wider text-zinc-200">
+                          {vid.aspect === "vertical" ? "9:16 Reel" : "16:9 Film"}
+                        </span>
+
+                        <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 border border-white/15 font-mono text-[10px] text-[#bfaeff]">
+                          {vid.duration}
+                        </span>
+
+                        <span className="absolute inset-0 flex items-center justify-center">
+                          <span className="w-12 h-12 rounded-full bg-[#703fed] text-white flex items-center justify-center shadow-[0_10px_28px_rgba(112,63,237,0.65)] transition-transform duration-300 group-hover:scale-110">
+                            <Play className="w-5 h-5 fill-current ml-0.5" />
+                          </span>
+                        </span>
+                      </div>
+
+                      <div className="p-4 space-y-1.5 w-full">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8c5ff8]">
+                          {vid.format}
+                        </p>
+                        <h3 className="text-base font-bold font-heading leading-snug text-white group-hover:text-[#d8cbff] transition-colors">
+                          {vid.title}
+                        </h3>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </article>
+
+              {/* 05 Impact & Client Review */}
               <article className="rwcs-blk space-y-8">
                 <div className="space-y-4">
                   <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#68687A]">
-                    (04) IMPACT &amp; OUTCOMES
+                    (05) IMPACT &amp; OUTCOMES
                   </p>
                   <h2 className="text-3xl sm:text-5xl font-black font-heading tracking-tight text-[#0D0E10]">
                     The{" "}
@@ -1008,6 +1078,16 @@ export default function RwCaseDetail({
           />
         </div>
       )}
+
+      {/* ---------------- VIDEO MODAL FOR PROPERTY VIDEOS ---------------- */}
+      <VideoModal
+        isOpen={Boolean(activeVideo)}
+        onClose={() => setActiveVideo(null)}
+        videoSrc={activeVideo?.videoUrl || ""}
+        title={
+          activeVideo ? `${project.title} — ${activeVideo.title}` : project.title
+        }
+      />
 
       <style jsx>{`
         .rwcs-view {

@@ -20,13 +20,13 @@ interface ReelItem {
 const reels: ReelItem[] = [
   {
     id: "amber-reel-1",
-    client: "Amber Resort",
+    client: "Amber Woods Resort",
     location: "Wayanad",
     title: "Twilight Pool Villa Cinematic Tour",
     views: "1.4M Views",
     roas: "6.8× ROAS",
     audioTrack: "Original Score · 48kHz",
-    image: "/assets/projects/amber-resort/DSC07010.jpg",
+    image: "/placeholders/resort-cover.svg",
     category: "4K CINEMA REEL",
   },
   {
@@ -37,7 +37,7 @@ const reels: ReelItem[] = [
     views: "980k Views",
     roas: "5.4× ROAS",
     audioTrack: "Sensory Audio Mastering",
-    image: "/assets/projects/silent-slopes/DSC07110.jpg",
+    image: "/placeholders/resort-photo-2.svg",
     category: "DRONE CINEMATOGRAPHY",
   },
   {
@@ -48,7 +48,7 @@ const reels: ReelItem[] = [
     views: "850k Views",
     roas: "+340% Footfall",
     audioTrack: "Ambient Cafe Soundscape",
-    image: "/assets/projects/cafes/cafe-ambience.jpg",
+    image: "/placeholders/cafe-cover.svg",
     category: "VIRAL FOOD REEL",
   },
   {
@@ -59,7 +59,7 @@ const reels: ReelItem[] = [
     views: "640k Views",
     roas: "₹38L Revenue",
     audioTrack: "Binaural Nature Audio",
-    image: "/assets/projects/property/terrawoods-1.jpg",
+    image: "/placeholders/property-cover.svg",
     category: "HNW ARCHITECTURE",
   },
 ];

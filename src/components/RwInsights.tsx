@@ -22,7 +22,7 @@ const articles: Article[] = [
     readTime: "5 min read",
     excerpt:
       "Standard phone video leaves money on the table. Discover how cinema optics, twilight drone sweeps, and anamorphic color grading convert luxury scrollers into high-paying direct guests.",
-    image: "/assets/projects/amber-resort/amber-01.jpg",
+    image: "/placeholders/resort-cover.svg",
     date: "Jan 2026",
   },
   {
@@ -32,7 +32,7 @@ const articles: Article[] = [
     readTime: "7 min read",
     excerpt:
       "A breakdown of the true cost of MakeMyTrip and Booking.com commissions, and the exact step-by-step Meta ad and WhatsApp funnel architecture to recapture your margins.",
-    image: "/assets/projects/silent-slopes/DSC07120.jpg",
+    image: "/placeholders/resort-photo-2.svg",
     date: "Feb 2026",
   },
   {
@@ -42,7 +42,7 @@ const articles: Article[] = [
     readTime: "4 min read",
     excerpt:
       "Sensory audio hooks, macro steam shots, and localized geo-fenced Meta campaigns that turn casual local foodies into consistent daily tables.",
-    image: "/assets/projects/cafes/cafe-coffee.jpg",
+    image: "/placeholders/cafe-cover.svg",
     date: "Feb 2026",
   },
 ];

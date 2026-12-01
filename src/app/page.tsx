@@ -46,7 +46,7 @@ export default function HomePage() {
         line="From luxury pool villas in Wayanad to artisanal cafes and high-net-worth real estate groups. Every one of them partnered with KODE to command attention and capture direct bookings."
         clientsCount="40+"
         ratingLine="★ 4.9 · 140+ verified client reviews"
-        clients="Amber Resort, Silent Slopes, Terrawoods, Cafe Mocha, Grand Pavilion, Lumina Studios, Vythiri Woods, Rainforest Villa, Zest Dining, Pepper Trail"
+        clients="Amber Woods Resort, Silent Slopes, Terrawoods, Sukoon Cafe, Kora Roastery, Allison Resort, Vythiri Conservatory, Rainforest Villa, Zest Dining, Pepper Trail"
         badges="+340%;+1.4M views;6.8× ROAS;+212%;₹48k/booking;92 leads;+180%;4.2×;+94%;+120k"
         rings="Wayanad;Kerala;South India;National"
         readout="Last ping"

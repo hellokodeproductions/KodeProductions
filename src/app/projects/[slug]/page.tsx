@@ -34,13 +34,13 @@ export async function generateMetadata({
 }
 
 const PROJECT_METRICS_MAP: Record<string, CaseMetricSpec> = {
-  "amber-resort-wayanad": {
-    metricLabel: "Editorial photos & cinema deliverables",
+  "amber-woods-resort": {
+    metricLabel: "Property photos & cinema deliverables",
     beforeValue: "6",
     afterValue: "90",
     unit: "+",
     growthValue: "15×",
-    chartLabel: "2-day multi-cam shoot · full digital deployment",
+    chartLabel: "2-day multi-cam shoot · photos + 3 films",
   },
   "silent-slopes-resort": {
     metricLabel: "Aerial & villa suite visual assets",
@@ -65,6 +65,22 @@ const PROJECT_METRICS_MAP: Record<string, CaseMetricSpec> = {
     unit: "+",
     growthValue: "9×",
     chartLabel: "Macro culinary shoot · organic reel distribution",
+  },
+  "kora-roastery-cafe": {
+    metricLabel: "Roastery stills & espresso reels",
+    beforeValue: "5",
+    afterValue: "55",
+    unit: "+",
+    growthValue: "11×",
+    chartLabel: "Specialty menu stills · barista motion reels",
+  },
+  "vythiri-botanical-cafe": {
+    metricLabel: "Conservatory stills & brunch films",
+    beforeValue: "4",
+    afterValue: "44",
+    unit: "+",
+    growthValue: "11×",
+    chartLabel: "Glasshouse architecture & destination cafe films",
   },
   "allison-resort": {
     metricLabel: "Hospitality photo & teaser suite",

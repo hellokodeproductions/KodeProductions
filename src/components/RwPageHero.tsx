@@ -80,7 +80,7 @@ export default function RwPageHero({
     { k: "ROAS", v: "6.8×" },
     { k: "Avg Stay", v: "₹48k" },
   ],
-  chartPop = "New inquiry · Amber Resort",
+  chartPop = "New inquiry · Amber Woods Resort",
   chartPoints = [12, 18, 16, 24, 22, 31, 36, 34, 45, 52, 61, 74],
   query = "luxury resort marketing kerala",
   ourTitle = "KODE Productions · Luxury Resort Production & Growth Agency",

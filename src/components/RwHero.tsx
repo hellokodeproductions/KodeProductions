@@ -467,7 +467,7 @@ vec3 c=mix(grey,col*mix(1.,.86,uDim),reach);c=mix(c,uLime,clamp(rim,0.,1.)*.62);
 float vg=smoothstep(.45,1.,s.y)*.55+(1.-smoothstep(0.,.2,s.y))*.28;c*=1.-vg;
 gl_FragColor=vec4(c,1.);}`;
 
-const PHOTO_FALLBACK = "/assets/media/crowd-reach.webp";
+const PHOTO_FALLBACK = "/placeholders/hero-plaza.svg";
 const PHOTO_REMOTE = "https://framerusercontent.com/images/0OweuTthx3Dz38pzze75lZw78M.webp";
 const IMG_AR = 2400 / 1340;
 

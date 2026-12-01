@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#FFFFFF" fill-opacity="0.08"/>
+    </pattern>
+    <radialGradient id="gl" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#703FED" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0E0D1B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="#0E0D1B"/>
+  <rect width="100%" height="100%" fill="url(#g)"/>
+  <rect width="100%" height="100%" fill="url(#gl)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" fill="none">
+    <path d="M40 76 L40 40 L76 40"/>
+    <path d="M1204 40 L1240 40 L1240 76"/>
+    <path d="M40 644 L40 680 L76 680"/>
+    <path d="M1204 680 L1240 680 L1240 644"/>
+  </g>
+  <circle cx="640" cy="342" r="54" fill="#703FED" fill-opacity="0.22" stroke="#8C5FF8" stroke-width="2"/>
+       <polygon points="626,322 662,342 626,362" fill="#FFFFFF"/>
+  <g transform="translate(640, 498)" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <rect x="-155" y="-22" width="310" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="0" y="-2" fill="#BFAEFF" font-size="13" font-weight="700" letter-spacing="1.6">SANITY · 4K VIDEO SLOT</text>
+  </g>
+  <text x="640" y="676" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" fill="#FFFFFF" fill-opacity="0.88" font-size="24" font-weight="700">4K Property Master Film</text>
+  <text x="56" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#FFFFFF" fill-opacity="0.45" font-size="14" letter-spacing="2">KODE · SANITY PLACEHOLDER (16:9)</text>
+</svg>

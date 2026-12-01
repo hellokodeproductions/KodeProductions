@@ -36,9 +36,9 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Muhammed Abdulla",
       role: "Founder & Creative Director",
-      image: "/assets/brand/founder-portrait.jpg",
+      image: "/placeholders/portrait-dummy.svg",
     },
-    coverImage: "/assets/projects/amber-resort/DSC07010.jpg",
+    coverImage: "/placeholders/resort-cover.svg",
     tags: [
       "Resort Marketing Agency in Kerala",
       "Resort Photography in Kerala",
@@ -86,9 +86,9 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Muhammed Abdulla",
       role: "Founder & Creative Director",
-      image: "/assets/brand/founder-portrait.jpg",
+      image: "/placeholders/portrait-dummy.svg",
     },
-    coverImage: "/assets/projects/silent-slopes/DSC07110.jpg",
+    coverImage: "/placeholders/resort-photo-2.svg",
     tags: [
       "Performance Marketing Agency in Kerala",
       "Hospitality Marketing Agency",
@@ -135,9 +135,9 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Muhammed Abdulla",
       role: "Founder & Creative Director",
-      image: "/assets/brand/founder-portrait.jpg",
+      image: "/placeholders/portrait-dummy.svg",
     },
-    coverImage: "/assets/projects/cafes/cafe-ambience.jpg",
+    coverImage: "/placeholders/cafe-cover.svg",
     tags: [
       "Cafe Photography in Kerala",
       "Food Videography",
@@ -179,9 +179,9 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Muhammed Abdulla",
       role: "Founder & Creative Director",
-      image: "/assets/brand/founder-portrait.jpg",
+      image: "/placeholders/portrait-dummy.svg",
     },
-    coverImage: "/assets/projects/property/terrawoods-1.jpg",
+    coverImage: "/placeholders/blog-cover.svg",
     tags: [
       "Property Photography in Kerala",
       "Architectural Filmmaking",

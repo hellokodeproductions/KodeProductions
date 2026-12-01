@@ -55,7 +55,7 @@ export function LocalBusinessSchema() {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: "KODE Productions",
-    image: "https://kodeproductions.in/assets/brand/brand-page-3.jpg",
+    image: "https://kodeproductions.in/placeholders/og-cover.svg",
     "@id": "https://kodeproductions.in/#localbusiness",
     url: "https://kodeproductions.in",
     telephone: "+91-9746-304-568",
