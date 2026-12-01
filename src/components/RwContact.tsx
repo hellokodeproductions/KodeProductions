@@ -1110,7 +1110,7 @@ export default function RwContact({
 
                 <a
                   href="tel:+919746304568"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/[0.14] text-white text-xs font-mono transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/[0.14] text-white text-xs font-mono transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#bfaeff]" />
                   <span>+91 9746 304 568</span>

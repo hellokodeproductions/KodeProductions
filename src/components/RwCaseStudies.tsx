@@ -173,7 +173,7 @@ export default function RwCaseStudies() {
         </div>
 
         {/* Tab Selector Buttons */}
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:overflow-x-auto pb-3 scrollbar-none border-b border-white/[0.08]">
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 lg:overflow-x-auto pb-3 scrollbar-none border-b border-white/[0.08]">
           {caseStudies.map((cs) => {
             const isSelected = cs.id === activeTab;
             return (
@@ -184,7 +184,7 @@ export default function RwCaseStudies() {
                   setActiveTab(cs.id);
                   setSliderPos(50);
                 }}
-                className={`px-5 py-3 rounded-full text-xs sm:text-sm font-mono font-bold transition-all duration-300 whitespace-nowrap flex items-center gap-2 ${
+                className={`min-h-[42px] px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono font-bold transition-all duration-300 text-left sm:whitespace-nowrap max-w-full flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 ${
                   isSelected
                     ? "bg-[#703fed] text-white shadow-[0_0_20px_rgba(112,63,237,0.5)] border border-[#8c5ff8]"
                     : "bg-white/[0.04] text-zinc-400 hover:text-white hover:bg-white/[0.08] border border-white/[0.06]"
@@ -207,7 +207,7 @@ export default function RwCaseStudies() {
             onMouseLeave={() => setIsDragging(false)}
             onMouseMove={handleMouseMove}
             onTouchMove={handleTouchMove}
-            className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-3xl overflow-hidden border border-white/10 select-none cursor-ew-resize shadow-[0_30px_90px_rgba(0,0,0,0.8)]"
+            className="relative w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 select-none touch-pan-y cursor-ew-resize shadow-[0_30px_90px_rgba(0,0,0,0.8)]"
           >
             {/* Background Full Image: AFTER (High-Quality Cinema Grade) */}
             <div className="absolute inset-0">
@@ -224,19 +224,20 @@ export default function RwCaseStudies() {
 
             {/* Foreground Clipped Image: BEFORE (Lower Contrast / Simulated Standard Listing) */}
             <div
-              className="absolute inset-0 overflow-hidden"
-              style={{ width: `${sliderPos}%` }}
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                clipPath: `inset(0 ${100 - sliderPos}% 0 0)`,
+                WebkitClipPath: `inset(0 ${100 - sliderPos}% 0 0)`,
+              }}
             >
-              <div className="relative w-full h-full" style={{ width: containerRef.current?.offsetWidth || "100%" }}>
-                <Image
-                  src={activeCase.beforeImage}
-                  alt={activeCase.beforeLabel}
-                  fill
-                  sizes="(max-width: 1440px) 100vw, 1440px"
-                  className="object-cover filter contrast-[0.85] brightness-[0.9] saturate-[0.8]"
-                />
-                <div className="absolute inset-0 bg-black/40 pointer-events-none" />
-              </div>
+              <Image
+                src={activeCase.beforeImage}
+                alt={activeCase.beforeLabel}
+                fill
+                sizes="(max-width: 1440px) 100vw, 1440px"
+                className="object-cover filter contrast-[0.85] brightness-[0.9] saturate-[0.8]"
+              />
+              <div className="absolute inset-0 bg-black/40 pointer-events-none" />
             </div>
 
             {/* Split Line & Draggable Handle */}
@@ -263,8 +264,8 @@ export default function RwCaseStudies() {
             </div>
 
             {/* Bottom Slider Hint */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-mono uppercase tracking-widest text-zinc-300 pointer-events-none">
-              ◀ Drag slider to compare before vs after ▶
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 w-max max-w-[calc(100%-24px)] px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/10 text-[10px] font-mono uppercase tracking-wider sm:tracking-widest text-zinc-200 whitespace-nowrap truncate pointer-events-none">
+              ◀ Drag slider to compare ▶
             </div>
           </div>
 

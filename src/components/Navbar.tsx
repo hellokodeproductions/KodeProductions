@@ -82,7 +82,7 @@ export default function Navbar() {
                   <Link
                     key={link.label}
                     href={link.href}
-                    className={`px-3.5 py-1.5 text-xs lg:text-sm font-medium rounded-full transition-all duration-200 ${
+                    className={`inline-flex items-center min-h-[38px] px-2.5 lg:px-3.5 py-2 text-xs lg:text-sm font-medium rounded-full transition-all duration-200 whitespace-nowrap ${
                       isActive
                         ? "text-white bg-[#703fed]/30 border border-[#703fed]/50 shadow-[0_0_15px_rgba(112,63,237,0.3)]"
                         : "text-zinc-300 hover:text-white hover:bg-white/[0.08]"
@@ -95,10 +95,10 @@ export default function Navbar() {
             </nav>
 
             {/* Action Cluster */}
-            <div className="hidden sm:flex items-center space-x-3">
+            <div className="hidden md:flex items-center space-x-3">
               <Link
                 href="/contact"
-                className="relative group inline-flex items-center justify-center px-5 py-2 text-xs font-bold text-white bg-[#703fed] hover:bg-[#8352ff] rounded-full overflow-hidden shadow-[0_0_25px_rgba(112,63,237,0.45)] hover:shadow-[0_0_35px_rgba(112,63,237,0.7)] transition-all duration-300"
+                className="relative group inline-flex items-center justify-center min-h-[40px] px-4 lg:px-5 py-2 text-xs font-bold text-white bg-[#703fed] hover:bg-[#8352ff] rounded-full overflow-hidden whitespace-nowrap shadow-[0_0_25px_rgba(112,63,237,0.45)] hover:shadow-[0_0_35px_rgba(112,63,237,0.7)] transition-all duration-300"
               >
                 <span className="relative z-10 flex items-center">
                   Start a Project
@@ -112,14 +112,14 @@ export default function Navbar() {
             <div className="flex md:hidden items-center space-x-2">
               <Link
                 href="/contact"
-                className="px-3 py-1.5 text-[11px] font-bold text-white bg-[#703fed] rounded-full"
+                className="inline-flex items-center justify-center min-h-[40px] px-3.5 py-2 text-xs font-bold text-white bg-[#703fed] rounded-full whitespace-nowrap"
               >
                 Let&apos;s Talk
               </Link>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-1.5 text-zinc-300 hover:text-white rounded-lg bg-white/[0.05] border border-white/[0.08]"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 text-zinc-300 hover:text-white rounded-full bg-white/[0.05] border border-white/[0.08]"
                 aria-label="Toggle navigation menu"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -131,7 +131,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed inset-0 z-40 bg-[#07070d]/98 backdrop-blur-2xl transition-all duration-300 md:hidden flex flex-col justify-between pt-24 pb-8 px-6 ${
+        className={`fixed inset-0 z-40 bg-[#07070d]/98 backdrop-blur-2xl transition-all duration-300 md:hidden flex flex-col justify-between pt-24 pb-8 px-6 overflow-y-auto ${
           mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >

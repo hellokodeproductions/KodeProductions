@@ -58,8 +58,8 @@ export default function RwIntro({
     return () => ro.disconnect();
   }, []);
 
-  const phone = width < 810;
-  const tab = width >= 810 && width < 1100;
+  const phone = width < 640;
+  const tab = width >= 640 && width < 1024;
   const N = phone ? 600 : tab ? 900 : 1200;
   const share = Math.max(2, Math.round(buyersShare || 12));
 
@@ -72,9 +72,9 @@ export default function RwIntro({
       ]
     : tab
     ? [
-        [0.36, 0.52],
-        [0.6, 0.4],
-        [0.84, 0.56],
+        [0.46, 0.5],
+        [0.64, 0.34],
+        [0.76, 0.64],
       ]
     : [
         [0.42, 0.52],
@@ -404,7 +404,7 @@ export default function RwIntro({
               <span>{eyebrow}</span>
             </span>
 
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-black font-heading tracking-tight text-[#0d0e10] leading-[1.08]">
+            <h2 className="text-[34px] sm:text-5xl lg:text-6xl xl:text-7xl font-black font-heading tracking-tight text-[#0d0e10] leading-[1.08]">
               {parts.map((p, i) => {
                 if (p.includes("*")) {
                   const segments = p.split(/(\*[^*]+\*)/g);

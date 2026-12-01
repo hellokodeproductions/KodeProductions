@@ -37,7 +37,7 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="relative bg-[#040408] text-white pt-24 pb-24 sm:pb-12 overflow-hidden border-t border-white/[0.08]">
+    <footer className="relative bg-[#040408] text-white pt-20 sm:pt-24 pb-28 lg:pb-14 overflow-hidden border-t border-white/[0.08]">
       {/* Background Volumetric Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-48 bg-[#703fed]/10 blur-[130px] pointer-events-none" />
 
@@ -54,7 +54,7 @@ export default function Footer() {
             </span>
             <a
               href="/contact"
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#703fed]/20 hover:bg-[#703fed]/35 border border-[#703fed]/40 text-[11px] font-mono font-bold uppercase tracking-wider text-white transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-full bg-[#703fed]/20 hover:bg-[#703fed]/35 border border-[#703fed]/40 text-[11px] font-mono font-bold uppercase tracking-wider text-white transition-colors"
             >
               <span>Check availability</span>
               <ArrowUpRight className="w-3 h-3" />
@@ -154,17 +154,17 @@ export default function Footer() {
               <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-mono mb-2">
                 Social Channels
               </p>
-              <div className="flex items-center space-x-2">
-                <a href="https://instagram.com/kodeproductions" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all" aria-label="Instagram">
+              <div className="flex items-center space-x-2.5">
+                <a href="https://instagram.com/kodeproductions" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all" aria-label="Instagram">
                   <InstagramIcon className="w-4 h-4" />
                 </a>
-                <a href="https://wa.me/919746304568" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all" aria-label="WhatsApp">
+                <a href="https://wa.me/919746304568" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all" aria-label="WhatsApp">
                   <MessageCircle className="w-4 h-4" />
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all" aria-label="LinkedIn">
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all" aria-label="LinkedIn">
                   <LinkedinIcon className="w-4 h-4" />
                 </a>
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all" aria-label="YouTube">
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#703fed]/30 hover:border-[#703fed]/50 transition-all" aria-label="YouTube">
                   <YoutubeIcon className="w-4 h-4" />
                 </a>
               </div>

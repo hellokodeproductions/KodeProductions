@@ -74,7 +74,7 @@ export default function RwCta({
               <span>{eyebrow}</span>
             </span>
 
-            <h2 className="text-5xl sm:text-7xl md:text-8xl font-black font-heading tracking-tight text-white leading-[0.92]">
+            <h2 className="text-[36px] sm:text-5xl lg:text-6xl xl:text-7xl font-black font-heading tracking-tight text-white leading-[1.04]">
               {parts.map((p, i) => {
                 if (p.includes("*")) {
                   const segments = p.split(/(\*[^*]+\*)/g);
@@ -86,7 +86,7 @@ export default function RwCta({
                           return (
                             <span
                               key={si}
-                              className="inline-block bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white font-black px-3 py-1 rounded-[0.2em] ml-1 leading-none shadow-[0_0_25px_rgba(112,63,237,0.45)]"
+                              className="inline box-decoration-clone bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white font-black px-2.5 sm:px-3 py-0.5 rounded-[0.18em] ml-1 shadow-[0_0_25px_rgba(112,63,237,0.45)]"
                             >
                               {word}
                             </span>
@@ -128,9 +128,9 @@ export default function RwCta({
               <div className="space-y-3">
                 <form
                   onSubmit={handleSubmit}
-                  className="flex flex-col sm:flex-row items-center gap-3 p-2.5 rounded-3xl sm:rounded-full bg-white/[0.06] border border-white/[0.14] backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] max-w-3xl"
+                  className="flex flex-col md:flex-row items-center gap-3 p-2.5 rounded-3xl md:rounded-full bg-white/[0.06] border border-white/[0.14] backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] max-w-3xl"
                 >
-                  <div className="flex items-center gap-3 px-5 py-3.5 w-full sm:w-auto sm:flex-1 rounded-full bg-white/[0.04] focus-within:ring-2 focus-within:ring-[#703fed]">
+                  <div className="flex items-center gap-3 px-5 py-3.5 w-full md:w-auto md:flex-1 rounded-full bg-white/[0.04] focus-within:ring-2 focus-within:ring-[#703fed]">
                     <Mail className="w-5 h-5 text-zinc-400 shrink-0" />
                     <input
                       type="email"
@@ -142,7 +142,7 @@ export default function RwCta({
                     />
                   </div>
 
-                  <div className="flex items-center px-4 py-3.5 w-full sm:w-auto sm:w-48 rounded-full bg-white/[0.04] focus-within:ring-2 focus-within:ring-[#703fed]">
+                  <div className="flex items-center px-4 py-3.5 w-full md:w-44 rounded-full bg-white/[0.04] focus-within:ring-2 focus-within:ring-[#703fed]">
                     <select
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
@@ -158,7 +158,7 @@ export default function RwCta({
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#703fed] hover:bg-[#8352ff] text-white font-mono text-xs font-black uppercase tracking-wider transition-all duration-300 shadow-[0_0_25px_rgba(112,63,237,0.5)] hover:shadow-[0_0_40px_rgba(112,63,237,0.8)] flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-50"
+                    className="w-full md:w-auto px-6 lg:px-8 py-4 rounded-full bg-[#703fed] hover:bg-[#8352ff] text-white font-mono text-xs font-black uppercase tracking-wider transition-all duration-300 shadow-[0_0_25px_rgba(112,63,237,0.5)] hover:shadow-[0_0_40px_rgba(112,63,237,0.8)] flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-50"
                   >
                     {loading ? (
                       <>

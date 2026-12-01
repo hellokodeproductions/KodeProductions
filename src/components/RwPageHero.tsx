@@ -113,8 +113,8 @@ export default function RwPageHero({
     return () => ro.disconnect();
   }, []);
 
-  const phone = w < 810;
-  const tab = w >= 810 && w < 1100;
+  const phone = w < 640;
+  const tab = w >= 640 && w < 1024;
   const dark = ground === "dark";
 
   // Subtle 3D tilt following pointer on desktop
@@ -224,7 +224,7 @@ export default function RwPageHero({
               return (
                 <span
                   key={si}
-                  className="inline-block bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white px-3 py-0.5 rounded-[0.18em] leading-[1.02] shadow-[0_0_24px_rgba(112,63,237,0.38)]"
+                  className="inline box-decoration-clone bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white px-2.5 sm:px-3 py-0.5 rounded-[0.18em] leading-[1.08] shadow-[0_0_24px_rgba(112,63,237,0.38)]"
                 >
                   {word}
                 </span>
@@ -278,7 +278,7 @@ export default function RwPageHero({
             </div>
 
             <h1
-              className={`text-5xl sm:text-6xl lg:text-7xl xl:text-[88px] font-black font-heading tracking-[-0.045em] leading-[0.96] ${
+              className={`text-[38px] sm:text-6xl lg:text-7xl xl:text-[84px] font-black font-heading tracking-[-0.045em] leading-[1.02] ${
                 dark ? "text-white" : "text-[#0d0e10]"
               }`}
             >
@@ -569,7 +569,7 @@ export default function RwPageHero({
                     </div>
                     {chartPop && (
                       <div
-                        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white text-[#0d0e10] font-mono text-xs shadow-lg border border-black/10 absolute -left-4 -top-4 transition-all ${
+                        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white text-[#0d0e10] font-mono text-xs shadow-lg border border-black/10 absolute left-3 sm:-left-4 -top-3 sm:-top-4 max-w-[calc(100%-24px)] transition-all ${
                           pop ? "opacity-100 scale-100" : "opacity-0 scale-90"
                         }`}
                       >

@@ -28,7 +28,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
           <li className="flex items-center">
             <a
               href="/"
-              className="flex items-center hover:text-white transition-colors"
+              className="flex items-center py-1.5 hover:text-white transition-colors"
               aria-label="Home"
             >
               <Home className="w-3.5 h-3.5 mr-1 text-[#703fed]" />
@@ -44,7 +44,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
                 {item.href && !isLast ? (
                   <a
                     href={item.href}
-                    className="hover:text-white transition-colors"
+                    className="py-1.5 hover:text-white transition-colors"
                   >
                     {item.label}
                   </a>

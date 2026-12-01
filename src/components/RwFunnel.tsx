@@ -134,11 +134,11 @@ export default function RwFunnel({
                           {s.num}
                         </span>
                         <div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <h3 className="text-base sm:text-lg font-bold font-heading text-[#0d0e10]">
                               {s.title}
                             </h3>
-                            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-black/5 text-[#555560]">
+                            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-black/5 text-[#555560] whitespace-nowrap shrink-0">
                               {s.time}
                             </span>
                           </div>
@@ -167,28 +167,31 @@ export default function RwFunnel({
 
           {/* Right Column: Geometric Tapering Funnel Visualization (Framer Signature) */}
           <div className="lg:col-span-6 lg:sticky lg:top-28">
-            <div className="rounded-[32px] bg-white border border-black/10 p-8 sm:p-10 shadow-[0_25px_60px_rgba(0,0,0,0.08)] space-y-4">
+            <div className="rounded-[28px] sm:rounded-[32px] bg-white border border-black/10 p-5 sm:p-8 lg:p-10 shadow-[0_25px_60px_rgba(0,0,0,0.08)] space-y-4">
               {steps.map((st, i) => {
-                const widths = ["100%", "82%", "64%", "48%"];
-                const width = widths[i];
+                const widthClasses = [
+                  "w-full",
+                  "w-[94%] sm:w-[82%]",
+                  "w-[88%] sm:w-[64%]",
+                  "w-[82%] sm:w-[48%]",
+                ];
                 const isCurrent = activeStep === i;
 
                 return (
                   <div
                     key={st.num}
                     onClick={() => setActiveStep(i)}
-                    className="cursor-pointer transition-all duration-500 mx-auto"
-                    style={{ width }}
+                    className={`cursor-pointer transition-all duration-500 mx-auto ${widthClasses[i]}`}
                   >
                     <div
-                      className={`relative rounded-2xl p-6 transition-all duration-400 border flex flex-col items-center justify-center space-y-2 ${
+                      className={`relative rounded-2xl p-4 sm:p-6 transition-all duration-400 border flex flex-col items-center justify-center space-y-2 ${
                         isCurrent
                           ? "bg-[#16161b] text-white border-black shadow-[0_15px_35px_rgba(0,0,0,0.2)]"
                           : "bg-[#f5f5f4] text-[#0d0e10] border-black/5 hover:border-black/20"
                       }`}
                     >
                       {/* Top Pill */}
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                         <span className={`text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded ${
                           isCurrent ? "bg-white/10 text-[#bfaeff]" : "bg-black/5 text-[#555560]"
                         }`}>

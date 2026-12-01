@@ -71,7 +71,7 @@ export default function RwInsights() {
             </p>
             <a
               href="/blog"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0d0e10] hover:bg-[#703fed] text-white font-mono text-xs font-bold uppercase transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2.5 rounded-full bg-[#0d0e10] hover:bg-[#703fed] text-white font-mono text-xs font-bold uppercase transition-colors"
             >
               <span>Explore All Articles</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

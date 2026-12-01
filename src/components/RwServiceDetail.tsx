@@ -847,18 +847,18 @@ export default function RwServiceDetail({
             </p>
             <ul className="flex flex-wrap gap-2.5">
               {otherServices.map((other) => (
-                <li key={other.slug}>
+                <li key={other.slug} className="max-w-full">
                   <Link
                     href={`/services/${other.slug}`}
-                    className="group inline-flex items-center gap-3.5 pl-4 pr-2.5 py-2.5 rounded-full bg-white/[0.06] hover:bg-[#703fed] border border-white/[0.14] hover:border-[#703fed] text-white transition-all duration-300"
+                    className="group inline-flex items-center gap-2.5 sm:gap-3.5 max-w-full pl-3.5 sm:pl-4 pr-2 sm:pr-2.5 py-2 sm:py-2.5 rounded-full bg-white/[0.06] hover:bg-[#703fed] border border-white/[0.14] hover:border-[#703fed] text-white transition-all duration-300"
                   >
-                    <span className="font-mono text-xs text-[#bfaeff] group-hover:text-white">
+                    <span className="font-mono text-xs text-[#bfaeff] group-hover:text-white shrink-0">
                       {other.code}
                     </span>
-                    <b className="font-heading text-base sm:text-lg tracking-tight font-bold">
+                    <b className="font-heading text-sm sm:text-lg tracking-tight font-bold truncate">
                       {other.title}
                     </b>
-                    <span className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-[#0D0E10] text-white flex items-center justify-center transition-all group-hover:-rotate-45">
+                    <span className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-[#0D0E10] text-white flex items-center justify-center shrink-0 transition-all group-hover:-rotate-45">
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
                   </Link>
@@ -911,6 +911,8 @@ export default function RwServiceDetail({
           z-index: 4;
           left: 16px;
           top: 16px;
+          max-width: calc(100% - 114px);
+          overflow: hidden;
           display: inline-flex;
           align-items: center;
           gap: 8px;
@@ -925,6 +927,7 @@ export default function RwServiceDetail({
         }
         .rwsd-live i {
           position: relative;
+          flex: none;
           width: 8px;
           height: 8px;
           border-radius: 50%;
@@ -933,6 +936,9 @@ export default function RwServiceDetail({
         .rwsd-live em {
           font-style: normal;
           color: #454652;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
         .rwsd-live em::before {
           content: "· ";
@@ -989,9 +995,10 @@ export default function RwServiceDetail({
         }
         .rwsd-pcap {
           display: flex;
+          flex-wrap: wrap;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          gap: 10px 12px;
           padding: 0 6px;
           font-size: 11px;
           letter-spacing: 0.08em;
@@ -1556,6 +1563,10 @@ export default function RwServiceDetail({
         .rwsd-chrome span {
           margin-left: 8px;
           flex: 1;
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
           padding: 3px 10px;
           border-radius: 999px;
           background: #ececeb;

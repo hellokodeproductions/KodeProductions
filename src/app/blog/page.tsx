@@ -29,7 +29,7 @@ export default function BlogListingPage() {
   const featuredPost = blogPosts[0];
 
   return (
-    <div className="min-h-screen bg-[#07070d] text-white selection:bg-[#703fed] selection:text-white">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#07070d] text-white selection:bg-[#703fed] selection:text-white">
       <Navbar />
 
       {/* Hero */}
@@ -135,22 +135,21 @@ export default function BlogListingPage() {
 
       {/* Category Filter Pills */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
-        <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-4 no-scrollbar">
-          <div className="flex items-center space-x-2 p-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
-                  selectedCategory === cat
-                    ? "bg-[#703fed] text-white shadow-[0_0_15px_rgba(112,63,237,0.5)]"
-                    : "text-zinc-400 hover:text-white hover:bg-white/[0.05]"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-wrap items-center justify-center gap-2 p-2 rounded-3xl lg:rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md w-full lg:w-max mx-auto">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`min-h-[42px] px-4 py-2.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+                selectedCategory === cat
+                  ? "bg-[#703fed] text-white shadow-[0_0_15px_rgba(112,63,237,0.5)]"
+                  : "text-zinc-400 hover:text-white hover:bg-white/[0.05]"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
         </div>
       </section>
 

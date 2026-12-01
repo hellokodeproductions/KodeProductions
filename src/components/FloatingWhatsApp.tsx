@@ -7,10 +7,10 @@ export default function FloatingWhatsApp() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
       {/* Popover Bubble */}
       {isOpen && (
-        <div className="mb-3 w-72 sm:w-80 rounded-2xl bg-[#121224]/95 backdrop-blur-xl border border-white/[0.12] p-5 shadow-[0_20px_50px_rgba(0,0,0,0.6)] animate-in fade-in slide-in-from-bottom-3 duration-200">
+        <div className="mb-3 w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-2xl bg-[#121224]/95 backdrop-blur-xl border border-white/[0.12] p-5 shadow-[0_20px_50px_rgba(0,0,0,0.6)] animate-in fade-in slide-in-from-bottom-3 duration-200">
           <div className="flex items-start justify-between pb-3 border-b border-white/[0.08]">
             <div className="flex items-center space-x-3">
               <div className="relative w-9 h-9 rounded-full bg-[#703fed] flex items-center justify-center text-white font-bold text-sm shadow-[0_0_15px_rgba(112,63,237,0.5)]">
@@ -24,7 +24,7 @@ export default function FloatingWhatsApp() {
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="text-zinc-400 hover:text-white p-1 rounded-lg"
+              className="text-zinc-400 hover:text-white min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg"
               aria-label="Close chat bubble"
             >
               <X className="w-4 h-4" />

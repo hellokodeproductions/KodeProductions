@@ -482,7 +482,7 @@ function MiniStage({
         <span className="font-heading text-lg font-black text-white">KODE Identity</span>
       </div>
 
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {activePalette.map((s) => (
           <div
             key={s.label}
@@ -569,9 +569,9 @@ function ServiceGridCard({ card, index }: { card: ChannelCardData; index: number
       {/* Top Interactive Mini-UI Stage */}
       <div className={`relative rounded-2xl p-4 sm:p-5 overflow-hidden border border-black/[0.06] ${stageBgClass}`}>
         {/* Status Pill & Index Badge */}
-        <div className="flex items-center justify-between mb-4 relative z-10">
+        <div className="flex items-center justify-between gap-2 mb-4 relative z-10">
           <span
-            className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider ${
+            className={`inline-flex items-center gap-2 max-w-[calc(100%-38px)] px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider ${
               card.stageVariant === "violet"
                 ? "bg-white text-[#0d0e10]"
                 : card.stageVariant === "ink"
@@ -579,8 +579,8 @@ function ServiceGridCard({ card, index }: { card: ChannelCardData; index: number
                 : "bg-white text-[#0d0e10] border border-black/10"
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ff3e88] animate-ping" />
-            <span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#ff3e88] animate-ping shrink-0" />
+            <span className="truncate">
               {inView ? "Live" : "Signal"} · {card.title}
             </span>
           </span>

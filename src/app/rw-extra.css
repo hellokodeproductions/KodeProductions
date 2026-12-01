@@ -291,7 +291,7 @@
 .rwin-tag{display:inline-block;padding:5px 10px;border-radius:999px;background:var(--rw-brass);color:#ffffff;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .rwin-cnt{font-size:12px;letter-spacing:.02em;white-space:nowrap;color:color-mix(in srgb,var(--rw-cloud) 88%,var(--rw-night))} .rwin-num{color:var(--rw-cloud);font-weight:600;font-variant-numeric:tabular-nums}
 /* tablet */
-.rwin.is-tab .rwin-top{grid-template-columns:1fr;gap:28px;align-items:start} .rwin.is-tab .rwin-panel{height:440px} .rwin.is-tab .rwin-ratio{width:34%} .rwin.is-tab .rwin-ratio-n{font-size:64px}
+.rwin.is-tab .rwin-top{grid-template-columns:1fr;gap:28px;align-items:start} .rwin.is-tab .rwin-panel{height:440px} .rwin.is-tab .rwin-ratio{width:30%} .rwin.is-tab .rwin-ratio-n{font-size:60px}
 /* phone: a taller screen, counter on top, clusters stacked down the left with labels to their right */
 .rwin.is-ph{padding:72px 0 72px} .rwin.is-ph .rwin-top{grid-template-columns:1fr;gap:26px;margin-bottom:36px} .rwin.is-ph .rwin-lead{gap:18px} .rwin.is-ph .rwin-sub{font-size:16px} .rwin.is-ph .rwin-facts{gap:8px 14px}
 .rwin.is-ph .rwin-panel{height:auto;display:flex;flex-direction:column} .rwin.is-ph .rwin-field{position:relative;inset:auto;height:360px;flex:none}

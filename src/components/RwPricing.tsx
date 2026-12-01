@@ -134,7 +134,7 @@ export default function RwPricing({
               <button
                 type="button"
                 onClick={() => setBillingQuarterly(false)}
-                className={`px-5 py-2 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 ${
+                className={`min-h-[42px] px-4 sm:px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 ${
                   !billingQuarterly
                     ? "bg-[#703fed] text-white shadow-[0_0_15px_rgba(112,63,237,0.5)]"
                     : "text-zinc-400 hover:text-white"
@@ -146,7 +146,7 @@ export default function RwPricing({
               <button
                 type="button"
                 onClick={() => setBillingQuarterly(true)}
-                className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 ${
+                className={`min-h-[42px] flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 ${
                   billingQuarterly
                     ? "bg-[#703fed] text-white shadow-[0_0_15px_rgba(112,63,237,0.5)]"
                     : "text-zinc-400 hover:text-white"
@@ -162,7 +162,7 @@ export default function RwPricing({
         </div>
 
         {/* 3 Tiered Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 xl:gap-8 items-stretch">
           {plans.map((plan) => {
             const isFeatured = plan.featured;
             const price = billingQuarterly ? plan.quarterlyPrice : plan.monthlyPrice;
@@ -170,9 +170,9 @@ export default function RwPricing({
             return (
               <div
                 key={plan.num}
-                className={`relative rounded-[32px] p-8 sm:p-10 flex flex-col justify-between space-y-8 transition-all duration-500 ${
+                className={`relative rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 xl:p-10 flex flex-col justify-between space-y-8 transition-all duration-500 ${
                   isFeatured
-                    ? "bg-gradient-to-b from-[#181133] via-[#100b24] to-[#07070d] border-2 border-[#703fed] shadow-[0_25px_70px_rgba(112,63,237,0.25)] scale-[1.02] z-10"
+                    ? "bg-gradient-to-b from-[#181133] via-[#100b24] to-[#07070d] border-2 border-[#703fed] shadow-[0_25px_70px_rgba(112,63,237,0.25)] lg:scale-[1.02] z-10"
                     : "bg-[#0b0a16] border border-white/[0.08] hover:border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
                 }`}
               >
@@ -186,7 +186,7 @@ export default function RwPricing({
 
                 <div className="space-y-6">
                   {/* Top Header */}
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-sm font-bold text-white/30">
                       {plan.num}
                     </span>
@@ -205,8 +205,8 @@ export default function RwPricing({
                   </div>
 
                   {/* Price */}
-                  <div className="pt-2 flex items-baseline gap-2">
-                    <span className="text-4xl sm:text-5xl font-black font-heading text-white tracking-tight">
+                  <div className="pt-2 flex flex-wrap items-baseline gap-2">
+                    <span className="text-3xl sm:text-4xl xl:text-5xl font-black font-heading text-white tracking-tight">
                       {price}
                     </span>
                     <span className="text-xs font-mono text-zinc-500 uppercase">

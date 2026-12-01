@@ -1113,12 +1113,25 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   margin-left: auto;
 }
 
+.rwh.is-tab .rwh-in {
+  padding: 112px 32px 156px;
+}
+
 .rwh.is-tab .rwh-h1 {
-  font-size: clamp(60px, 9vw, 92px);
+  font-size: clamp(48px, 7.6vw, 84px);
+}
+
+.rwh.is-tab .rwh-btns {
+  justify-content: center;
+}
+
+.rwh.is-tab .rwh-btns .rw-btn {
+  width: auto;
 }
 
 .rwh.is-tab .rwh-strip {
   grid-template-columns: 1fr 1fr;
+  padding: 0 32px 32px;
 }
 
 .rwh.is-tab .rwh-tags {
@@ -1135,7 +1148,7 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 
 .rwh.is-ph .rwh-nav {
   position: relative;
-  padding: 14px calc(56px + 9px) 0;
+  padding: 14px 20px 0;
   gap: 12px;
 }
 
@@ -1164,7 +1177,7 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 }
 
 .rwh.is-ph .rwh-h1 {
-  font-size: clamp(40px, 11.5vw, 56px);
+  font-size: clamp(38px, 10.5vw, 52px);
 }
 
 .rwh.is-ph .rwh-sub {
@@ -1181,11 +1194,15 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   width: 100%;
 }
 
+.rwh.is-ph .rwh-btns .rw-face {
+  justify-content: space-between;
+}
+
 .rwh.is-ph .rwh-strip {
   position: relative;
   grid-template-columns: 1fr;
   gap: 16px;
-  padding: 0 20px 88px;
+  padding: 0 20px 104px;
 }
 
 .rwh.is-ph .rwh-tags {
@@ -1301,6 +1318,7 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 
 .rwcl-read {
   color: rgba(255, 255, 255, 0.6);
+  align-items: flex-start !important;
 }
 
 .rwcl-read-l {
@@ -1651,7 +1669,12 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 /* Tablet */
 .rwcl.is-tab .rwcl-in {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: 32px;
+  padding: 0 32px;
+  gap: 36px;
+}
+
+.rwcl.is-tab .rwcl-deg {
+  display: none;
 }
 
 .rwcl.is-tab .rwcl-scope {

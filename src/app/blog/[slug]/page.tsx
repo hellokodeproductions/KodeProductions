@@ -72,7 +72,7 @@ export default async function BlogPostPage({
   )}`;
 
   return (
-    <div className="min-h-screen bg-[#07070d] text-white selection:bg-[#703fed] selection:text-white">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#07070d] text-white selection:bg-[#703fed] selection:text-white">
       <Navbar />
 
       <BlogPostSchema
@@ -120,9 +120,9 @@ export default async function BlogPostPage({
             </p>
 
             {/* Author Card */}
-            <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
+            <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center space-x-3">
-                <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-[#703fed]">
+                <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-[#703fed] shrink-0">
                   <Image
                     src={post.author.image}
                     alt={post.author.name}
@@ -145,7 +145,7 @@ export default async function BlogPostPage({
                   href={whatsappShareUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-[#25D366]/20 text-[#25D366] hover:bg-[#25D366] hover:text-black transition-colors"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2.5 rounded-full bg-[#25D366]/20 text-[#25D366] hover:bg-[#25D366] hover:text-black transition-colors"
                   aria-label="Share on WhatsApp"
                 >
                   <MessageCircle className="w-4 h-4" />
@@ -154,7 +154,7 @@ export default async function BlogPostPage({
                   href={linkedInShareUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-white/[0.05] text-zinc-300 hover:text-white hover:bg-[#703fed] transition-colors"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2.5 rounded-full bg-white/[0.05] text-zinc-300 hover:text-white hover:bg-[#703fed] transition-colors"
                   aria-label="Share on LinkedIn"
                 >
                   <Share2 className="w-4 h-4" />
@@ -238,10 +238,10 @@ export default async function BlogPostPage({
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
                 href="/contact"
-                className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#703fed] hover:bg-[#8352ff] text-white font-bold text-xs sm:text-sm shadow-[0_0_20px_rgba(112,63,237,0.5)] transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#703fed] hover:bg-[#8352ff] text-white font-bold text-xs sm:text-sm shadow-[0_0_20px_rgba(112,63,237,0.5)] transition-all"
               >
                 Start a Project Discussion
-                <ArrowUpRight className="inline-block w-4 h-4 ml-1.5" />
+                <ArrowUpRight className="w-4 h-4 ml-1.5 shrink-0" />
               </a>
               <a
                 href="https://wa.me/919746304568?text=Hello%20KODE%20Productions!%20I%20read%20your%20article%20and%20would%20like%20to%20discuss%20a%20campaign."

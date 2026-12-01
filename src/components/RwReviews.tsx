@@ -111,10 +111,10 @@ export default function RwReviews() {
           {reviews.map((rev) => (
             <div
               key={rev.id}
-              className="group p-8 rounded-3xl bg-[#0c0c18] border border-white/10 hover:border-[#703fed]/60 transition-all duration-500 flex flex-col justify-between space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+              className="group p-6 sm:p-8 rounded-3xl bg-[#0c0c18] border border-white/10 hover:border-[#703fed]/60 transition-all duration-500 flex flex-col justify-between space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
             >
               {/* Top Row: Metric & Stars */}
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <span className="text-2xl sm:text-3xl font-black font-heading text-white tracking-tight">
                     {rev.metric}
@@ -136,9 +136,9 @@ export default function RwReviews() {
               </p>
 
               {/* Author Footer */}
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="relative w-11 h-11 rounded-full overflow-hidden border border-white/20">
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="relative w-11 h-11 rounded-full overflow-hidden border border-white/20 shrink-0">
                     <Image
                       src={rev.avatar}
                       alt={rev.author}
@@ -147,8 +147,8 @@ export default function RwReviews() {
                       className="object-cover"
                     />
                   </div>
-                  <div>
-                    <h4 className="font-heading font-bold text-sm text-white">
+                  <div className="min-w-0">
+                    <h4 className="font-heading font-bold text-sm text-white truncate">
                       {rev.author}
                     </h4>
                     <p className="text-xs text-zinc-400">

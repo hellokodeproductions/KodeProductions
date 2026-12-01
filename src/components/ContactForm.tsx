@@ -215,16 +215,16 @@ export default function ContactForm({
       className="rounded-3xl bg-[#0f0f1c]/80 backdrop-blur-xl border border-white/[0.08] p-6 sm:p-10 space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
     >
       {formData.packageSelection && (
-        <div className="p-3.5 rounded-xl bg-[#703fed]/15 border border-[#703fed]/40 flex items-center justify-between animate-fadeIn">
-          <div className="flex items-center space-x-2">
-            <span className="w-2 h-2 rounded-full bg-[#703fed] animate-ping" />
+        <div className="p-3.5 rounded-xl bg-[#703fed]/15 border border-[#703fed]/40 flex flex-wrap items-center justify-between gap-3 animate-fadeIn">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-[#703fed] animate-ping shrink-0" />
             <span className="text-xs text-zinc-300 font-mono">Selected Package:</span>
-            <span className="text-xs font-bold text-white uppercase tracking-wider">{formData.packageSelection}</span>
+            <span className="text-xs font-bold text-white uppercase tracking-wider break-words">{formData.packageSelection}</span>
           </div>
           <button
             type="button"
             onClick={() => setFormData((prev) => ({ ...prev, packageSelection: "" }))}
-            className="text-[11px] text-zinc-400 hover:text-white underline cursor-pointer"
+            className="text-[11px] text-zinc-400 hover:text-white underline cursor-pointer shrink-0 py-1 px-2"
           >
             Change
           </button>

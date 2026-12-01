@@ -563,8 +563,8 @@ export default function RwHero({
 
   useMagnet(root, live);
 
-  const phone = w < 810;
-  const tab = w >= 810 && w < 1100;
+  const phone = w < 640;
+  const tab = w >= 640 && w < 1024;
 
   const CH = String(chips)
     .split(";")

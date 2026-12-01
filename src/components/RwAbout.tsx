@@ -149,10 +149,12 @@ export default function RwAbout() {
                 <span>About KODE Productions</span>
               </div>
 
-              <h1 className="text-5xl sm:text-7xl lg:text-[84px] font-black font-heading tracking-[-0.045em] leading-[0.94] text-[#0D0E10]">
+              <h1 className="text-[36px] sm:text-6xl lg:text-[78px] font-black font-heading tracking-[-0.045em] leading-[1.12] text-[#0D0E10]">
                 <span className="block">We put hospitality</span>
-                <span className="inline-block bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white px-3.5 py-1 rounded-[0.16em] leading-[1.02] shadow-[0_0_28px_rgba(112,63,237,0.38)] mt-1">
-                  in front of guests.
+                <span className="block mt-1.5">
+                  <span className="inline box-decoration-clone bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white px-2.5 sm:px-3.5 py-0.5 rounded-[0.16em] leading-[1.1] shadow-[0_0_28px_rgba(112,63,237,0.38)]">
+                    in front of guests.
+                  </span>
                 </span>
               </h1>
             </div>
@@ -204,8 +206,8 @@ export default function RwAbout() {
           </div>
 
           {/* 3 Staggered Parallax Studio & Production Photos */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 mt-14 sm:mt-20 items-start">
-            <figure className={`md:col-span-5 relative m-0 group transition-all duration-700 ${heroOn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 mt-14 sm:mt-20 items-start">
+            <figure className={`lg:col-span-5 relative m-0 group transition-all duration-700 ${heroOn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
               <div className={`relative w-full ${studioPhotos[0].aspect} ${studioPhotos[0].rounded} overflow-hidden bg-zinc-200 border border-black/10 shadow-xl`}>
                 <Image
                   src={studioPhotos[0].src}
@@ -216,16 +218,16 @@ export default function RwAbout() {
                   priority
                 />
               </div>
-              <figcaption className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white text-[#0D0E10] font-mono text-[11px] font-semibold shadow-xl border border-black/10 absolute bottom-4 left-4">
-                <span className="w-6 h-6 rounded-full bg-[#703fed] text-white flex items-center justify-center text-xs font-bold">
+              <figcaption className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white text-[#0D0E10] font-mono text-[11px] font-semibold shadow-xl border border-black/10 absolute bottom-4 left-4 max-w-[calc(100%-32px)]">
+                <span className="w-6 h-6 rounded-full bg-[#703fed] text-white flex items-center justify-center text-xs font-bold shrink-0">
                   {studioPhotos[0].badge}
                 </span>
-                <span>{studioPhotos[0].caption}</span>
-                <span className="w-2 h-2 rounded-full bg-[#ff3e88]" />
+                <span className="truncate">{studioPhotos[0].caption}</span>
+                <span className="w-2 h-2 rounded-full bg-[#ff3e88] shrink-0" />
               </figcaption>
             </figure>
 
-            <figure className={`md:col-span-4 relative m-0 ${studioPhotos[1].offset} group transition-all duration-700 delay-150 ${heroOn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+            <figure className={`lg:col-span-4 lg:mt-14 relative m-0 group transition-all duration-700 delay-150 ${heroOn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
               <div className={`relative w-full ${studioPhotos[1].aspect} ${studioPhotos[1].rounded} overflow-hidden bg-zinc-200 border border-black/10 shadow-xl`}>
                 <Image
                   src={studioPhotos[1].src}
@@ -235,16 +237,16 @@ export default function RwAbout() {
                   className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <figcaption className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white text-[#0D0E10] font-mono text-[11px] font-semibold shadow-xl border border-black/10 absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                <span className="w-6 h-6 rounded-full bg-[#703fed] text-white flex items-center justify-center text-xs font-bold">
+              <figcaption className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white text-[#0D0E10] font-mono text-[11px] font-semibold shadow-xl border border-black/10 absolute bottom-4 left-1/2 -translate-x-1/2 max-w-[calc(100%-24px)]">
+                <span className="w-6 h-6 rounded-full bg-[#703fed] text-white flex items-center justify-center text-xs font-bold shrink-0">
                   {studioPhotos[1].badge}
                 </span>
-                <span>{studioPhotos[1].caption}</span>
-                <span className="w-2 h-2 rounded-full bg-[#ff3e88]" />
+                <span className="truncate">{studioPhotos[1].caption}</span>
+                <span className="w-2 h-2 rounded-full bg-[#ff3e88] shrink-0" />
               </figcaption>
             </figure>
 
-            <figure className={`md:col-span-3 relative m-0 ${studioPhotos[2].offset} group transition-all duration-700 delay-300 ${heroOn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+            <figure className={`sm:col-span-2 lg:col-span-3 lg:mt-28 relative m-0 group transition-all duration-700 delay-300 ${heroOn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
               <div className={`relative w-full ${studioPhotos[2].aspect} ${studioPhotos[2].rounded} overflow-hidden bg-zinc-200 border border-black/10 shadow-xl`}>
                 <Image
                   src={studioPhotos[2].src}
@@ -532,8 +534,8 @@ export default function RwAbout() {
             href="/contact"
             className="grid grid-cols-1 lg:grid-cols-[auto_1fr_auto] items-center gap-4 lg:gap-8 p-5 sm:p-4 sm:pl-8 rounded-[24px] lg:rounded-full bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white shadow-[0_20px_50px_-15px_rgba(112,63,237,0.65)] hover:brightness-110 transition-all group"
           >
-            <span className="inline-flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.14em] whitespace-nowrap">
-              <span className="w-2 h-2 rounded-full bg-[#ff3e88] animate-pulse" />
+            <span className="inline-flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.12em] flex-wrap">
+              <span className="w-2 h-2 rounded-full bg-[#ff3e88] animate-pulse shrink-0" />
               <span>THE HOUSE OF CREATIVES · KERALA</span>
             </span>
 

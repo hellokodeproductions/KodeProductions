@@ -69,14 +69,14 @@ export default function VideoModal({
                   setMuted(!muted);
                 }
               }}
-              className="p-2 text-zinc-400 hover:text-white rounded-lg bg-white/[0.05] border border-white/[0.08]"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-zinc-400 hover:text-white rounded-lg bg-white/[0.05] border border-white/[0.08]"
               aria-label={muted ? "Unmute video" : "Mute video"}
             >
               {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
             </button>
             <button
               onClick={onClose}
-              className="p-2 text-zinc-400 hover:text-white rounded-lg bg-white/[0.05] border border-white/[0.08]"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-zinc-400 hover:text-white rounded-lg bg-white/[0.05] border border-white/[0.08]"
               aria-label="Close video player"
             >
               <X className="w-4 h-4" />

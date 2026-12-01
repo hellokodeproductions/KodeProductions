@@ -291,7 +291,7 @@ export default function RwWorkGrid({
                 type="button"
                 aria-pressed={selectedCategory === ""}
                 onClick={() => setSelectedCategory("")}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 min-h-[42px] px-4 py-2.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   selectedCategory === ""
                     ? "bg-white text-[#0d0e10] shadow-md"
                     : "bg-white/[0.04] border border-white/12 text-zinc-300 hover:bg-white/[0.08] hover:text-white"
@@ -318,7 +318,7 @@ export default function RwWorkGrid({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-2 min-h-[42px] px-4 py-2.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                       active
                         ? "bg-white text-[#0d0e10] shadow-md"
                         : "bg-white/[0.04] border border-white/12 text-zinc-300 hover:bg-white/[0.08] hover:text-white"
@@ -346,16 +346,15 @@ export default function RwWorkGrid({
           </p>
         </div>
 
-        {/* Staggered Asymmetric Two-Column Case Grid */}
+        {/* Chronological Grid on Mobile/Tablet + Staggered Asymmetric Two-Column Case Grid on Desktop */}
         {shown.length === 0 ? (
           <p className="text-center font-mono text-sm text-zinc-400 py-16">
             No projects found in this category.
           </p>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-start">
-            {/* Left Column */}
-            <div className="space-y-16 sm:space-y-24">
-              {leftCol.map(({ project, idx }) => (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:hidden gap-10">
+              {shown.map((project, idx) => (
                 <WorkCaseCard
                   key={project.id}
                   project={project}
@@ -365,20 +364,34 @@ export default function RwWorkGrid({
                 />
               ))}
             </div>
+            <div className="hidden lg:grid grid-cols-2 gap-14 items-start">
+              {/* Left Column */}
+              <div className="space-y-24">
+                {leftCol.map(({ project, idx }) => (
+                  <WorkCaseCard
+                    key={project.id}
+                    project={project}
+                    index={idx}
+                    columnIndex={0}
+                    viewLabel={viewLabel}
+                  />
+                ))}
+              </div>
 
-            {/* Right Column (Staggered Lower Offset) */}
-            <div className="space-y-16 sm:space-y-24 lg:pt-24">
-              {rightCol.map(({ project, idx }) => (
-                <WorkCaseCard
-                  key={project.id}
-                  project={project}
-                  index={idx}
-                  columnIndex={1}
-                  viewLabel={viewLabel}
-                />
-              ))}
+              {/* Right Column (Staggered Lower Offset) */}
+              <div className="space-y-24 pt-24">
+                {rightCol.map(({ project, idx }) => (
+                  <WorkCaseCard
+                    key={project.id}
+                    project={project}
+                    index={idx}
+                    columnIndex={1}
+                    viewLabel={viewLabel}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
+          </>
         )}
       </div>
     </section>

@@ -147,10 +147,10 @@ export default function RwTeam({
 
         {/* 6-Card Staggered Signal Ring Strip */}
         <div className="relative">
-          {/* Traveling KODE Violet Signal Ring (Desktop) */}
+          {/* Traveling KODE Violet Signal Ring (Desktop XL) */}
           <div
             aria-hidden
-            className="hidden lg:block absolute z-20 w-[300px] aspect-square rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 transition-all duration-500 ease-out"
+            className="hidden xl:block absolute z-20 w-[300px] aspect-square rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 transition-all duration-500 ease-out"
             style={{
               left: `${hoveredIdx !== null ? ((hoveredIdx + 0.5) / teamMembers.length) * 100 : ringPos.x}%`,
               top: `${ringPos.y}%`,
@@ -159,7 +159,7 @@ export default function RwTeam({
             }}
           />
 
-          <ul className="flex lg:grid lg:grid-cols-6 md:grid md:grid-cols-3 gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-8 lg:pb-14 -mx-4 px-4 lg:mx-0 lg:px-0 list-none m-0 no-scrollbar">
+          <ul className="flex md:grid md:grid-cols-3 xl:grid-cols-6 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-8 lg:pb-14 -mx-4 px-4 md:mx-0 md:px-0 list-none m-0 no-scrollbar">
             {teamMembers.map((member, idx) => {
               const isLit = idx < litCount || hoveredIdx === idx;
               const isEven = idx % 2 === 1;
@@ -168,8 +168,8 @@ export default function RwTeam({
                   key={member.id}
                   onMouseEnter={() => setHoveredIdx(idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
-                  className={`group relative shrink-0 w-[70vw] sm:w-[44vw] md:w-auto snap-start flex flex-col gap-3.5 ${
-                    isEven ? "lg:mt-12" : ""
+                  className={`group relative shrink-0 w-[72vw] sm:w-[44vw] md:w-auto snap-start flex flex-col gap-3.5 ${
+                    isEven ? "xl:mt-12" : ""
                   }`}
                 >
                   {/* Portrait Frame */}
@@ -210,7 +210,7 @@ export default function RwTeam({
                     <button
                       type="button"
                       onClick={() => setSelectedMember(member)}
-                      className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0D0E10] hover:bg-[#703fed] text-white font-mono text-[10px] font-bold uppercase tracking-wider whitespace-nowrap opacity-100 lg:opacity-0 lg:translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg cursor-pointer"
+                      className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 rounded-full bg-[#0D0E10] hover:bg-[#703fed] text-white font-mono text-[10px] font-bold uppercase tracking-wider whitespace-nowrap opacity-100 lg:opacity-0 lg:translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg cursor-pointer"
                     >
                       <span>View profile</span>
                       <ArrowUpRight className="w-3 h-3" />
@@ -245,19 +245,19 @@ export default function RwTeam({
           onClick={() => setSelectedMember(null)}
         >
           <div
-            className="relative w-full max-w-2xl rounded-[28px] bg-[#0D0E10] text-white border border-white/15 p-6 sm:p-8 shadow-2xl grid grid-cols-1 sm:grid-cols-12 gap-6 items-center"
+            className="relative w-full max-w-2xl max-h-[90svh] overflow-y-auto rounded-[28px] bg-[#0D0E10] text-white border border-white/15 p-6 sm:p-8 shadow-2xl grid grid-cols-1 sm:grid-cols-12 gap-6 items-center"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelectedMember(null)}
               aria-label="Close profile preview"
-              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-[#703fed] text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-[#703fed] text-white flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="sm:col-span-5 relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10">
+            <div className="sm:col-span-5 relative aspect-[4/3] sm:aspect-[3/4] max-h-56 sm:max-h-none rounded-2xl overflow-hidden border border-white/10">
               <Image
                 src={selectedMember.image}
                 alt={selectedMember.name}

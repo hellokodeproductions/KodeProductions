@@ -29,25 +29,24 @@ export default function PricingSection({
     <div className="w-full space-y-12">
       {/* Category Tabs */}
       {showTabs && (
-        <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-4 no-scrollbar">
-          <div className="flex items-center space-x-2 p-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md">
-            {pricingCategories.map((cat) => {
-              const isActive = cat.id === activeCategoryId;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveCategoryId(cat.id)}
-                  className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
-                    isActive
-                      ? "bg-[#703fed] text-white shadow-[0_0_20px_rgba(112,63,237,0.5)]"
-                      : "text-zinc-400 hover:text-white hover:bg-white/[0.05]"
-                  }`}
-                >
-                  {cat.title}
-                </button>
-              );
-            })}
-          </div>
+        <div className="flex flex-wrap items-center justify-center gap-2 p-2 rounded-3xl lg:rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md w-full lg:w-max mx-auto">
+          {pricingCategories.map((cat) => {
+            const isActive = cat.id === activeCategoryId;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveCategoryId(cat.id)}
+                className={`min-h-[42px] px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+                  isActive
+                    ? "bg-[#703fed] text-white shadow-[0_0_20px_rgba(112,63,237,0.5)]"
+                    : "text-zinc-400 hover:text-white hover:bg-white/[0.05]"
+                }`}
+              >
+                {cat.title}
+              </button>
+            );
+          })}
         </div>
       )}
 

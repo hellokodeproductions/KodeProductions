@@ -139,9 +139,9 @@ export default function RwServices() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#703fed] animate-ping" />
               (02) WHAT WE DELIVER
             </div>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black font-heading tracking-tight leading-[1.02] text-[#0d0e10]">
+            <h2 className="text-[32px] sm:text-5xl lg:text-6xl font-black font-heading tracking-tight leading-[1.08] text-[#0d0e10]">
               Creative production &amp; growth channels{" "}
-              <span className="inline-block bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white px-3 py-0.5 rounded-[0.2em] shadow-[0_0_25px_rgba(112,63,237,0.4)]">
+              <span className="inline box-decoration-clone bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white px-2.5 sm:px-3 py-0.5 rounded-[0.18em] shadow-[0_0_25px_rgba(112,63,237,0.4)]">
                 engineered for resorts.
               </span>
             </h2>
@@ -214,7 +214,7 @@ export default function RwServices() {
                         {srv.description}
                       </p>
 
-                      <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div className="pt-2 grid grid-cols-1 xl:grid-cols-2 gap-2.5">
                         {srv.deliverables.map((item, idx) => (
                           <div key={idx} className="flex items-center gap-2 text-xs text-zinc-200">
                             <span className="w-4 h-4 rounded-full bg-[#703fed]/30 border border-[#703fed]/50 flex items-center justify-center shrink-0">
@@ -227,7 +227,7 @@ export default function RwServices() {
                     </div>
 
                     {/* Bottom Action Strip */}
-                    <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                    <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <span className="text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-[#703fed]/20 text-[#d3c2ff] border border-[#703fed]/30">
                           {srv.turnaround}
@@ -313,7 +313,7 @@ export default function RwServices() {
                       </span>
                       <a
                         href={srv.href}
-                        className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#703fed] text-white font-mono text-xs font-bold"
+                        className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-[#703fed] text-white font-mono text-xs font-bold"
                       >
                         <span>Explore</span>
                         <ArrowUpRight className="w-3 h-3" />

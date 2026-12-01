@@ -417,7 +417,7 @@ export default function RwLegal({
                       <Link
                         href={page.href}
                         aria-current={isCurrent ? "page" : undefined}
-                        className={`block px-4 py-2 rounded-full transition-all ${
+                        className={`inline-flex items-center min-h-[38px] px-4 py-2 rounded-full transition-all ${
                           isCurrent
                             ? "bg-[#0D0E10] text-white shadow-sm"
                             : "text-[#68687a] hover:text-[#0D0E10] hover:bg-black/[0.05]"
@@ -534,7 +534,7 @@ export default function RwLegal({
                           <a
                             href={`#${item.id}`}
                             onClick={(e) => scrollToHeading(e, item.id)}
-                            className={`flex items-baseline gap-2.5 py-1.5 px-2 rounded-lg text-sm ${
+                            className={`flex items-baseline gap-2.5 min-h-[40px] py-2.5 px-2.5 rounded-lg text-sm ${
                               isCur
                                 ? "bg-[#703fed]/12 text-[#0D0E10] font-semibold"
                                 : "text-[#454652]"

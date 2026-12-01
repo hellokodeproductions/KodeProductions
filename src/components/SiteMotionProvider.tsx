@@ -464,7 +464,7 @@ export default function SiteMotionProvider({
         aria-live="polite"
         aria-hidden={curtainPhase === "idle"}
         aria-label={curtainPhase !== "idle" ? `Loading ${targetRoute}` : undefined}
-        className={`fixed inset-0 z-[120] bg-[#07070d] text-white flex flex-col items-center justify-center ${curtainClass}`}
+        className={`fixed inset-0 z-[120] bg-[#07070d] text-white flex flex-col items-center justify-center overflow-hidden ${curtainClass}`}
       >
         {/* Ambient radial glow */}
         <div

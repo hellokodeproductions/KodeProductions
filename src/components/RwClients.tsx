@@ -243,8 +243,8 @@ export default function RwClients({
   const rd = useRef<HTMLSpanElement>(null);
   const { w } = useSize(root);
 
-  const phone = w < 810;
-  const tab = w >= 810 && w < 1100;
+  const phone = w < 640;
+  const tab = w >= 640 && w < 1024;
   const on = useOn(root, live, rm);
 
   const head = String(heading).replace("{n}", clientsCount);
@@ -390,7 +390,7 @@ export default function RwClients({
             className="rw-hd is-on"
             style={{
               fontFamily: "'Funnel Display', 'Magnetik', sans-serif",
-              fontSize: phone ? "clamp(36px, 9.5vw, 46px)" : "clamp(42px, 4.8vw, 68px)",
+              fontSize: phone ? "clamp(32px, 9vw, 44px)" : tab ? "clamp(38px, 5.2vw, 52px)" : "clamp(46px, 4.8vw, 68px)",
               lineHeight: 1.15,
               fontWeight: 800,
             }}

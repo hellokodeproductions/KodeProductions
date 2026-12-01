@@ -970,7 +970,7 @@ export default function RwCaseDetail({
                   </div>
                 </div>
 
-                <div className="sm:col-span-5 relative min-h-[220px] overflow-hidden bg-[#11101d]">
+                <div className="sm:col-span-5 relative h-56 sm:h-auto min-h-[220px] overflow-hidden bg-[#11101d]">
                   <img
                     src={nextProject.coverImage}
                     alt={nextProject.title}
@@ -1162,6 +1162,9 @@ export default function RwCaseDetail({
           display: inline-flex;
           align-items: center;
           gap: 8px;
+          max-width: 58%;
+          overflow: hidden;
+          text-overflow: ellipsis;
           padding: 7px 14px;
           border-radius: 999px;
           background: #ffffff;
@@ -1172,6 +1175,9 @@ export default function RwCaseDetail({
         .rwcs-ml {
           display: inline-flex;
           align-items: center;
+          max-width: 40%;
+          overflow: hidden;
+          text-overflow: ellipsis;
           padding: 7px 14px;
           border-radius: 999px;
           text-transform: uppercase;

@@ -62,7 +62,7 @@ export default function RwNumbers({
                 <span>{eyebrow}</span>
               </span>
 
-              <h2 className="text-4xl sm:text-6xl md:text-7xl font-black font-heading tracking-tight text-white leading-[0.98]">
+              <h2 className="text-[34px] sm:text-5xl lg:text-6xl xl:text-7xl font-black font-heading tracking-tight text-white leading-[1.02]">
                 {parts.map((p, i) => {
                   if (p.includes("*")) {
                     const segments = p.split(/(\*[^*]+\*)/g);
@@ -105,7 +105,7 @@ export default function RwNumbers({
           <div className="rounded-3xl bg-[#080612] border border-white/10 p-6 sm:p-8 shadow-[0_30px_90px_rgba(0,0,0,0.8)] space-y-8">
             {/* Console Control Bar */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span className="text-xs font-mono font-bold tracking-widest text-zinc-400 uppercase">
                   TELEMETRY:
                 </span>
@@ -126,7 +126,7 @@ export default function RwNumbers({
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all duration-200 ${
+                    className={`min-h-[38px] px-3.5 py-2 rounded-full text-xs font-mono font-bold transition-all duration-200 ${
                       activeTab === tab.id
                         ? "bg-[#703fed] text-white shadow-[0_0_15px_rgba(112,63,237,0.5)]"
                         : "text-zinc-400 hover:text-white"
@@ -137,26 +137,24 @@ export default function RwNumbers({
                 ))}
               </div>
 
-              <span className="text-xs font-mono text-zinc-500 hidden lg:inline">
+              <span className="text-xs font-mono text-zinc-500 hidden xl:inline">
                 Timeframe: Last 12 Months
               </span>
             </div>
 
             {/* Metrics 4-Card Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {cards.map((c, i) => (
                 <div
                   key={c.num}
-                  className={`p-6 rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-[#703fed]/50 transition-all duration-300 flex flex-col justify-between space-y-6 ${
-                    i < 3 ? "lg:border-r lg:border-white/[0.08]" : ""
-                  }`}
+                  className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-[#703fed]/50 transition-all duration-300 flex flex-col justify-between space-y-6"
                 >
                   <div className="space-y-1">
-                    <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
-                      <span className="text-[#8c5ff8] font-bold">{c.num}</span>
-                      <span>{c.label}</span>
+                    <div className="flex items-start justify-between gap-2 text-xs font-mono text-zinc-400">
+                      <span className="text-[#8c5ff8] font-bold shrink-0">{c.num}</span>
+                      <span className="text-right leading-snug">{c.label}</span>
                     </div>
-                    <div className="text-4xl sm:text-5xl font-black font-heading tracking-tight text-white pt-2">
+                    <div className="text-3xl sm:text-4xl xl:text-5xl font-black font-heading tracking-tight text-white pt-2">
                       {c.metric}
                     </div>
                   </div>
