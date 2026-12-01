@@ -241,7 +241,7 @@ function MiniStage({
         </div>
         <div className="relative h-28 rounded-xl overflow-hidden bg-[#141126]">
           <Image
-            src="/placeholders/resort-photo-1.svg"
+            src="/placeholders/resort-photo-1.jpg"
             alt="Amber Woods Resort Reel preview"
             fill
             sizes="240px"

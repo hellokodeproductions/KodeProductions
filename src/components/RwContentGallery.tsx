@@ -26,7 +26,7 @@ const reels: ReelItem[] = [
     views: "1.4M Views",
     roas: "6.8× ROAS",
     audioTrack: "Original Score · 48kHz",
-    image: "/placeholders/resort-cover.svg",
+    image: "/placeholders/resort-cover.jpg",
     category: "4K CINEMA REEL",
   },
   {
@@ -37,7 +37,7 @@ const reels: ReelItem[] = [
     views: "980k Views",
     roas: "5.4× ROAS",
     audioTrack: "Sensory Audio Mastering",
-    image: "/placeholders/resort-photo-2.svg",
+    image: "/placeholders/resort-photo-2.jpg",
     category: "DRONE CINEMATOGRAPHY",
   },
   {
@@ -48,7 +48,7 @@ const reels: ReelItem[] = [
     views: "850k Views",
     roas: "+340% Footfall",
     audioTrack: "Ambient Cafe Soundscape",
-    image: "/placeholders/cafe-cover.svg",
+    image: "/placeholders/cafe-cover.jpg",
     category: "VIRAL FOOD REEL",
   },
   {
@@ -59,7 +59,7 @@ const reels: ReelItem[] = [
     views: "640k Views",
     roas: "₹38L Revenue",
     audioTrack: "Binaural Nature Audio",
-    image: "/placeholders/property-cover.svg",
+    image: "/placeholders/property-cover.jpg",
     category: "HNW ARCHITECTURE",
   },
 ];

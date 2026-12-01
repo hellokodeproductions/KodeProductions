@@ -111,7 +111,7 @@ export default function RwAbout() {
 
   const studioPhotos = [
     {
-      src: "/placeholders/studio-cover.svg",
+      src: "/placeholders/studio-cover.jpg",
       caption: "On-location cinema production",
       badge: "◎",
       aspect: "aspect-[5/4]",
@@ -127,7 +127,7 @@ export default function RwAbout() {
       offset: "md:mt-14",
     },
     {
-      src: "/placeholders/studio-systems.svg",
+      src: "/placeholders/studio-systems.jpg",
       caption: "Resort & hospitality growth systems",
       badge: "✓",
       aspect: "aspect-square",

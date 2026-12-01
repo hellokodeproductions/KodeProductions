@@ -36,9 +36,9 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Muhammed Abdulla",
       role: "Founder & Creative Director",
-      image: "/placeholders/portrait-dummy.svg",
+      image: "/placeholders/portrait-dummy.jpg",
     },
-    coverImage: "/placeholders/resort-cover.svg",
+    coverImage: "/placeholders/resort-cover.jpg",
     tags: [
       "Resort Marketing Agency in Kerala",
       "Resort Photography in Kerala",
@@ -86,9 +86,9 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Muhammed Abdulla",
       role: "Founder & Creative Director",
-      image: "/placeholders/portrait-dummy.svg",
+      image: "/placeholders/portrait-dummy.jpg",
     },
-    coverImage: "/placeholders/resort-photo-2.svg",
+    coverImage: "/placeholders/resort-photo-2.jpg",
     tags: [
       "Performance Marketing Agency in Kerala",
       "Hospitality Marketing Agency",
@@ -135,9 +135,9 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Muhammed Abdulla",
       role: "Founder & Creative Director",
-      image: "/placeholders/portrait-dummy.svg",
+      image: "/placeholders/portrait-dummy.jpg",
     },
-    coverImage: "/placeholders/cafe-cover.svg",
+    coverImage: "/placeholders/cafe-cover.jpg",
     tags: [
       "Cafe Photography in Kerala",
       "Food Videography",
@@ -179,9 +179,9 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Muhammed Abdulla",
       role: "Founder & Creative Director",
-      image: "/placeholders/portrait-dummy.svg",
+      image: "/placeholders/portrait-dummy.jpg",
     },
-    coverImage: "/placeholders/blog-cover.svg",
+    coverImage: "/placeholders/blog-cover.jpg",
     tags: [
       "Property Photography in Kerala",
       "Architectural Filmmaking",

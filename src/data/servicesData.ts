@@ -27,7 +27,7 @@ export const servicesData: ServiceItem[] = [
       "Full-scale cinematic production for luxury resorts, boutique villas, and hotels. Combining architectural photography, 4K aerial drone filmmaking, room lighting, and social reels.",
     fullDescription:
       "As a premier Resort Marketing Agency in Kerala, we know resort marketing begins with emotion. Travelers don't book rooms—they book feelings: morning mist rolling over the Wayanad hills, infinity pool sunsets, and serene private retreats. At KODE Productions, we specialize in high-end resort photography, 4K aerial drone filmmaking, interior styling, and short-form social reels that showcase the soul of your hospitality brand.",
-    heroImage: "/placeholders/resort-cover.svg",
+    heroImage: "/placeholders/resort-cover.jpg",
     accentColor: "#703fed",
     seoKeywords: [
       "Resort Marketing Agency in Kerala",
@@ -100,7 +100,7 @@ export const servicesData: ServiceItem[] = [
       "Premier resort photography in Kerala. We document villa architecture, infinity pools, dining atmospheres, and sunrise vistas with high dynamic range cameras and cinema primes.",
     fullDescription:
       "Capturing a resort requires an eye for natural light, spatial balance, and emotional connection. As Kerala's specialized resort photography and videography studio, KODE Productions delivers imagery that stands out on OTAs, social media, and luxury travel publications. We banish flat, distorted wide-angle shots in favor of rich, depth-filled frames that command premium room rates.",
-    heroImage: "/placeholders/resort-photo-1.svg",
+    heroImage: "/placeholders/resort-photo-1.jpg",
     accentColor: "#703fed",
     seoKeywords: [
       "Resort Photography in Kerala",
@@ -157,7 +157,7 @@ export const servicesData: ServiceItem[] = [
       "Specialized cafe photography in Kerala. High-energy food reels, barista action captures, interior dining moods, and signature dish spotlights designed for viral local reach.",
     fullDescription:
       "Modern cafes and bistros win on visual appetite appeal. At KODE Productions, we capture the steam rising from freshly pulled espresso, the glisten of artisanal sourdough pizzas, and the vibrant social atmosphere of your cafe. Our culinary productions are crafted to stop Instagram scrollers in their tracks and convert cravings into foot traffic.",
-    heroImage: "/placeholders/cafe-cover.svg",
+    heroImage: "/placeholders/cafe-cover.jpg",
     accentColor: "#703fed",
     seoKeywords: [
       "Cafe Photography in Kerala",
@@ -214,7 +214,7 @@ export const servicesData: ServiceItem[] = [
       "High-end architectural photography, 4K drone surveys, virtual walkthroughs, and developer sales brochures for gated villas, estates, and commercial real estate.",
     fullDescription:
       "Selling luxury real estate requires communicating craftsmanship, prestige, and spatial elegance. KODE Productions provides architectural imaging that respects geometric lines without distortion, combined with panoramic drone videography that illustrates surrounding greenery, accessibility, and neighborhood value.",
-    heroImage: "/placeholders/property-cover.svg",
+    heroImage: "/placeholders/property-cover.jpg",
     accentColor: "#703fed",
     seoKeywords: [
       "Property Photography in Kerala",
@@ -271,7 +271,7 @@ export const servicesData: ServiceItem[] = [
       "Targeted Meta Ads (Instagram/Facebook) and Google Ads campaigns built specifically for hospitality, resorts, and growing businesses seeking direct booking conversions.",
     fullDescription:
       "As a data-driven Performance Marketing Agency in Kerala, KODE Productions combines cinema-grade visual creatives with ruthless ad optimization. We build multi-tiered booking funnels that target weekend vacationers, family holidaymakers, and corporate groups, generating qualified WhatsApp leads and direct reservations without exorbitant OTA fees.",
-    heroImage: "/placeholders/service-preview.svg",
+    heroImage: "/placeholders/service-preview.jpg",
     accentColor: "#703fed",
     seoKeywords: [
       "Performance Marketing Agency in Kerala",
@@ -330,7 +330,7 @@ export const servicesData: ServiceItem[] = [
       "Direct-response lead generation for resorts, property developers, and service businesses. High-intent lead forms, direct WhatsApp booking pipelines, and CRM integration.",
     fullDescription:
       "Attracting clicks is easy; attracting qualified buyers who can afford your premium rates is where most marketing agencies fail. Our Lead Generation Services focus strictly on customer quality: verified phone numbers, pre-qualified travel dates, and seamless WhatsApp automation that connects ready-to-book clients directly to your front desk.",
-    heroImage: "/placeholders/service-preview.svg",
+    heroImage: "/placeholders/service-preview.jpg",
     accentColor: "#703fed",
     seoKeywords: [
       "Lead Generation Services Kerala",
@@ -387,7 +387,7 @@ export const servicesData: ServiceItem[] = [
       "End-to-end Instagram and social media management for resorts and lifestyle brands. Cinematic reels, aesthetic feeds, scheduled publishing, and community engagement.",
     fullDescription:
       "Your Instagram feed is your brand's modern digital lobby. For hospitality destinations and premium cafes, an inconsistent or low-resolution profile damages perceived value. KODE manages your entire social presence with cohesive visual design, trending audio curation, storytelling captions, and purposeful content designed to drive saves, shares, and inquiries.",
-    heroImage: "/placeholders/service-preview.svg",
+    heroImage: "/placeholders/service-preview.jpg",
     accentColor: "#703fed",
     seoKeywords: [
       "Digital Marketing Agency in Kerala",
@@ -446,7 +446,7 @@ export const servicesData: ServiceItem[] = [
       "Custom, mobile-optimized, ultra-responsive websites engineered for resorts, hospitality groups, and growing businesses. Built with Next.js, sub-second speed, and direct booking funnels.",
     fullDescription:
       "Your website should be as breathtaking as your physical destination. As a specialized Website Development Company in Kerala, we engineer bespoke web experiences that load instantly, feature cinematic video hero sections, showcase room galleries with intuitive room details, and seamlessly convert visitors through integrated WhatsApp booking, direct phone links, or custom inquiry forms.",
-    heroImage: "/placeholders/studio-systems.svg",
+    heroImage: "/placeholders/studio-systems.jpg",
     accentColor: "#703fed",
     seoKeywords: [
       "Website Development Company in Kerala",
@@ -506,7 +506,7 @@ export const servicesData: ServiceItem[] = [
       "From bespoke logomarks and distinct typography to color psychology, brand guidelines, stationery, and creative direction that sets your property apart in crowded markets.",
     fullDescription:
       "A great brand is more than just a logo—it is the unspoken feeling that lingers in every interaction. We define complete brand identity systems for hospitality groups, boutique retreats, cafes, and forward-thinking businesses. We build the visual guidelines, typography rules, color palettes, and brand collateral that make your business instantly recognizable and respected.",
-    heroImage: "/placeholders/studio-cover.svg",
+    heroImage: "/placeholders/studio-cover.jpg",
     accentColor: "#703fed",
     seoKeywords: [
       "Creative Production Agency in Kerala",
