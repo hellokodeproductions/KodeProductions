@@ -157,7 +157,7 @@ type Pal = {
 const DEF: Pal = {
   bone: "#EEEEE8",
   ink: "#0D0E10",
-  brass: "#D4FF3A", // Signal Lime
+  brass: "#8C5FF8", // KODE Electric Violet
   pine: "#16181B",
   fog: "#DCDCD3",
   stone: "#75766F",
@@ -529,18 +529,18 @@ export interface RwHeroProps {
 export default function RwHero({
   heading = "Get seen by|the *right crowd.*",
   subCopy = "KODE Productions is a creative production and marketing agency. We run resort storytelling, cinematic films, and direct performance funnels that bring high-value guests straight to your door.",
-  eyebrow = "Now booking Q1/Q2 2026 · Limited production slots",
+  eyebrow = "Check availability",
   primary = "Book a strategy call",
   primaryLink = "/contact",
   secondary = "Explore Selected Work",
-  secondaryLink = "/#featured-work",
+  secondaryLink = "/#case-studies",
   chips = "❤|1.4M views on Amber reel;+|120 new direct bookings;★|New 5-star resort review;#1|“luxury resort wayanad”;●|₹48k direct booking today;↗|CTR up to 5.2%;✓|Villa reserved · Wayanad;◎|+4,200 profile visits;▶|82k video reel views;$|ROAS 6.8× direct funnel",
   services = "Resort Production, Cinematic 4K Films, Direct Booking Funnels, Hospitality Branding, Paid Ads",
   counterLabel = "Guests reached for clients this month",
   counterStart = 1482900,
   hint = "Move to reach · click to launch a campaign",
   showNav = true,
-  navLinks = "Work:/#featured-work, Services:/services, ROI Engine:/#growth-engine, Pricing:/pricing, About:/about, Contact:/contact",
+  navLinks = "Home:/, About:/about, Services:/services, Projects:/projects, Contact:/contact",
   navCta = "Book a call",
   style,
 }: RwHeroProps) {
@@ -554,11 +554,10 @@ export default function RwHero({
   const copyEl = useRef<HTMLDivElement>(null);
   const { w, vh } = useSize(root);
 
-  const [inn0, setIn] = useState(false);
+  const [inn0, setIn] = useState(true);
   useEffect(() => {
     if (!live) return;
-    const t = window.setTimeout(() => setIn(true), 80);
-    return () => window.clearTimeout(t);
+    setIn(true);
   }, [live]);
   const inn = inn0 || rm;
 
@@ -656,7 +655,7 @@ export default function RwHero({
       uDiag = U("uDiag"),
       uDim = U("uDim");
 
-    const lime = cssRgb(r, c.brass, "212,255,58")
+    const lime = cssRgb(r, c.brass, "140,95,248")
       .split(",")
       .map((v) => Number(v) / 255);
     g.uniform3f(uLime, lime[0], lime[1], lime[2]);
@@ -1097,16 +1096,20 @@ export default function RwHero({
       <div className="rwh-in">
         <div ref={copyEl} className="rwh-copy">
           {eyebrow && (
-            <p
-              className="rwh-ann"
+            <a
+              href={primaryLink}
+              className="rwh-ann hover:bg-white/10 transition-colors"
               style={{
                 fontFamily: "'Geist Mono', monospace",
+                color: "#ffffff",
+                textDecoration: "none",
                 ...rise(inn, 180, 12),
               }}
             >
               <i className="rw-port" aria-hidden />
-              {eyebrow}
-            </p>
+              <span>{eyebrow}</span>
+              <span aria-hidden style={{ opacity: 0.75 }}>→</span>
+            </a>
           )}
 
           <h1

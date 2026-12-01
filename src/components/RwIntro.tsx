@@ -1,115 +1,429 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
-import Image from "next/image";
+import React, { useRef, useState, useEffect, useLayoutEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Sparkles, TrendingUp, ShieldCheck, Film, Compass } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 interface RwIntroProps {
   eyebrow?: string;
   heading?: string;
   subtext?: string;
-  btnLabel?: string;
-  btnHref?: string;
+  facts?: string[];
+  buyersShare?: number;
 }
 
-export default function RwIntro({
-  eyebrow = "(01) THE KODE ADVANTAGE",
-  heading = "More Than Just Creative.|*Built for Measurable Growth*.",
-  subtext = "At KODE Productions, we don't believe in vanity metrics or empty aesthetics. We combine cinematic resort storytelling with performance-engineered direct booking funnels so luxury properties command attention, capture qualified inquiries, and eliminate OTA commissions.",
-  btnLabel = "Our Story & Team",
-  btnHref = "/about",
-}: RwIntroProps) {
-  const [inView, setInView] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-  useEffect(() => {
-    const el = ref.current;
+const rwinRand = (seed: number) => {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+};
+
+const CLUSTERS = [
+  { t: "SEARCH", n: 312, l: 'searching "pool villa wayanad"' },
+  { t: "FEEDS & REELS", n: 1204, l: "following #keralaresorts" },
+  { t: "AUDIENCES", n: 88, l: "verified luxury travelers" },
+];
+
+export default function RwIntro({
+  eyebrow = "(01) Why KODE Productions",
+  heading = "Everyone is a crowd.|We find *your guests*.",
+  subtext = "Most resorts and boutique hospitality brands aren't invisible. They're simply talking to the wrong audience. We find the luxury travelers, weekend escapists, and high-margin booking decision-makers where they already are — and put you there.",
+  facts = ["RESORT & HOSPITALITY", "4K CINEMA PRODUCTION", "KERALA & SOUTH INDIA"],
+  buyersShare = 12,
+}: RwIntroProps) {
+  const rootRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const ratioRef = useRef<HTMLSpanElement>(null);
+  const cntRefs = useRef<(HTMLSpanElement | null)[]>([]);
+
+  const [width, setWidth] = useState(1440);
+  useLayoutEffect(() => {
+    const el = rootRef.current;
     if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-        }
-      },
-      { threshold: 0.15 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
+    const measure = () => {
+      const x = Math.round(el.offsetWidth);
+      if (x > 0) setWidth(x);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
   }, []);
 
-  const facts = [
-    "Zero Guesswork Funnels",
-    "4K Cinema Drone Fleet",
-    "Wayanad & Kerala Specialists",
-    "Direct Booking Systems",
-    "Full-Stack Production + Paid Ads",
-  ];
+  const phone = width < 810;
+  const tab = width >= 810 && width < 1100;
+  const N = phone ? 600 : tab ? 900 : 1200;
+  const share = Math.max(2, Math.round(buyersShare || 12));
 
-  const pillars = [
-    {
-      num: "01",
-      tag: "CREATE",
-      title: "Resort Cinema & Aerial Photography",
-      desc: "Evocative 4K drone cinematography, architectural villa photography, and sensory food reels that captivate travelers in their social feeds.",
-      badge: "4K 10-Bit Log",
-      stat: "1.4M+ reach",
-      icon: Film,
-    },
-    {
-      num: "02",
-      tag: "CONNECT",
-      title: "High-Intent Meta & Google Funnels",
-      desc: "Targeted paid traffic systems built specifically for luxury travel seekers, weekend escapists, and corporate retreat decision-makers.",
-      badge: "6.8× ROAS",
-      stat: "4.8% CTR",
-      icon: TrendingUp,
-    },
-    {
-      num: "03",
-      tag: "CONVERT",
-      title: "Direct Booking Engine & WhatsApp Funnel",
-      desc: "Automated booking workflows and friction-free direct reservations that bypass 18–25% OTA commissions and put profits back into your property.",
-      badge: "0% OTA Cut",
-      stat: "₹48k Avg Ticket",
-      icon: Compass,
-    },
-  ];
+  // Cluster anchors matching Framer reference layout for desktop vs tablet vs mobile
+  const anchors: [number, number][] = phone
+    ? [
+        [0.22, 0.2],
+        [0.22, 0.5],
+        [0.22, 0.8],
+      ]
+    : tab
+    ? [
+        [0.36, 0.52],
+        [0.6, 0.4],
+        [0.84, 0.56],
+      ]
+    : [
+        [0.42, 0.52],
+        [0.63, 0.38],
+        [0.84, 0.58],
+      ];
 
-  // Parse heading pipes and asterisks for Reachwise highlighted italics
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const pn = panelRef.current;
+    if (!canvas || !pn) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ink = "255,255,255";
+    const violet = "140,95,248"; // KODE Electric Violet (#8c5ff8)
+
+    const R = rwinRand(1207 + N);
+    const hx = new Float32Array(N);
+    const hy = new Float32Array(N);
+    const sz = new Float32Array(N);
+    const ph = new Float32Array(N);
+    const buyer = new Int8Array(N).fill(-1);
+    const dl = new Float32Array(N);
+    const ord = new Float32Array(N);
+    const bend = new Float32Array(N);
+    const ox = new Float32Array(N);
+    const oy = new Float32Array(N);
+    const gl = new Float32Array(N);
+
+    let k = 0;
+    while (k < N) {
+      const gx = R();
+      const gy = R();
+      const g = R() < 0.3 ? 2 + Math.floor(R() * 3) : 1;
+      for (let j = 0; j < g && k < N; j++, k++) {
+        hx[k] = Math.min(0.99, Math.max(0.01, gx + (R() - 0.5) * 0.018 * (j ? 1 : 0)));
+        hy[k] = Math.min(0.98, Math.max(0.02, gy + (R() - 0.5) * 0.03 * (j ? 1 : 0)));
+        sz[k] = 1.25 + R() * 0.6;
+        ph[k] = R() * 6.283;
+      }
+    }
+
+    const wts = [0.34, 0.4, 0.26];
+    const bi: number[][] = [[], [], []];
+    for (let i = 0; i < N; i++) {
+      if (R() < 1 / share) {
+        const r = R();
+        const cl = r < wts[0] ? 0 : r < wts[0] + wts[1] ? 1 : 2;
+        if (CLUSTERS[cl]) {
+          buyer[i] = cl;
+          bi[cl].push(i);
+          dl[i] = R() * 0.42;
+          bend[i] = (R() - 0.5) * 0.5;
+        }
+      }
+    }
+    bi.forEach((arr) =>
+      arr.forEach((i, j) => {
+        ord[i] = j;
+      })
+    );
+
+    let W = 1;
+    let H = 1;
+    let dpr = 1;
+    let dirty = true;
+
+    const size = () => {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      const r = canvas.getBoundingClientRect();
+      W = Math.max(1, r.width);
+      H = Math.max(1, r.height);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      dirty = true;
+    };
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(canvas);
+
+    const fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+    let mx = -9999;
+    let my = -9999;
+    let mon = 0;
+    const mv = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      mx = e.clientX - r.left;
+      my = e.clientY - r.top;
+      mon = 1;
+    };
+    const lv = () => {
+      mon = 0;
+      mx = my = -9999;
+    };
+    if (fine && !rm) {
+      canvas.addEventListener("pointermove", mv);
+      canvas.addEventListener("pointerleave", lv);
+    }
+
+    let vis = true;
+    const io = new IntersectionObserver(
+      (es) => {
+        vis = es[0].isIntersecting;
+        dirty = true;
+      },
+      { rootMargin: "10% 0px 10% 0px" }
+    );
+    io.observe(canvas);
+
+    const ease = (t: number) => {
+      const x = clamp01(t);
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    };
+
+    // Start partially sorted and sort cleanly when in viewport
+    let p = rm ? 1 : 0.65;
+    let pt = rm ? 1 : 1;
+    let lastRatio = "";
+    const lastCnt = ["", "", ""];
+    let animId = 0;
+
+    const draw = (tm: number) => {
+      const t = tm / 1000;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const sp = Math.min(W, H) * (phone ? 0.021 : 0.019) + 2.2;
+      const cx = anchors.map((a) => a[0] * W);
+      const cy = anchors.map((a) => a[1] * H);
+      const idle = rm ? 0 : 1;
+
+      const crowdA = 0.62 - 0.4 * ease(p);
+      ctx.fillStyle = `rgba(${ink},${crowdA.toFixed(3)})`;
+      ctx.beginPath();
+      const glowList: number[] = [];
+
+      for (let i = 0; i < N; i++) {
+        if (buyer[i] >= 0) continue;
+        let x = hx[i] * W + Math.sin(t * 0.6 + ph[i]) * 1.4 * idle;
+        let y = hy[i] * H + Math.cos(t * 0.5 + ph[i] * 1.3) * 1.2 * idle;
+
+        let best = 0;
+        let bd = 1e9;
+        for (let q = 0; q < 3; q++) {
+          const d = (x - cx[q]) ** 2 + (y - cy[q]) ** 2;
+          if (d < bd) {
+            bd = d;
+            best = q;
+          }
+        }
+        const d = Math.sqrt(bd) || 1;
+        const push =
+          ease(p) *
+          Math.max(0, 1 - d / (Math.min(W, H) * 0.55)) *
+          Math.min(W, H) *
+          0.12;
+        x += ((x - cx[best]) / d) * push + ox[i];
+        y += ((y - cy[best]) / d) * push + oy[i];
+        const r = sz[i];
+        if (gl[i] > 0.05) {
+          glowList.push(i, x, y);
+          continue;
+        }
+        ctx.moveTo(x + r, y);
+        ctx.arc(x, y, r, 0, 6.2832);
+      }
+      ctx.fill();
+
+      for (let j = 0; j < glowList.length; j += 3) {
+        const i = glowList[j];
+        ctx.fillStyle = `rgba(${ink},${Math.min(1, crowdA + gl[i] * 0.7).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(glowList[j + 1], glowList[j + 2], sz[i] * (1 + gl[i] * 0.6), 0, 6.2832);
+        ctx.fill();
+      }
+
+      // Cluster Halos in KODE Electric Violet
+      for (let q = 0; q < 3; q++) {
+        if (!bi[q].length) continue;
+        const e = ease((p - 0.55) / 0.45);
+        if (e <= 0) continue;
+        const rr = sp * Math.sqrt(bi[q].length) * 0.5 + 14;
+        ctx.strokeStyle = `rgba(${violet},${(0.65 * e).toFixed(3)})`;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.arc(cx[q], cy[q], rr + (1 - e) * 30, 0, 6.2832);
+        ctx.stroke();
+        ctx.fillStyle = `rgba(${violet},${(0.1 * e).toFixed(3)})`;
+        ctx.fill();
+      }
+
+      // Buyers migrate into sunflower pack
+      for (let i = 0; i < N; i++) {
+        const b = buyer[i];
+        if (b < 0) continue;
+        const lp = ease((p - dl[i]) / 0.58);
+        const hxp = hx[i] * W + Math.sin(t * 0.6 + ph[i]) * 1.4 * idle * (1 - lp);
+        const hyp = hy[i] * H + Math.cos(t * 0.5 + ph[i] * 1.3) * 1.2 * idle * (1 - lp);
+        const j = ord[i];
+        const ang = j * 2.39996;
+        const rad = sp * 0.5 * Math.sqrt(j + 0.5);
+        const tx = cx[b] + Math.cos(ang) * rad + Math.sin(t * 1.3 + ph[i]) * 0.6 * idle;
+        const ty = cy[b] + Math.sin(ang) * rad + Math.cos(t * 1.1 + ph[i]) * 0.6 * idle;
+        const dx = tx - hxp;
+        const dy = ty - hyp;
+        const cb = Math.sin(lp * Math.PI) * bend[i];
+        const x = hxp + dx * lp - dy * cb + ox[i];
+        const y = hyp + dy * lp + dx * cb + oy[i];
+        const r = sz[i] * (1 + 0.65 * lp) * (1 + gl[i] * 0.5);
+
+        if (lp < 0.999) {
+          ctx.fillStyle = `rgba(${ink},${(0.62 * (1 - lp)).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, 6.2832);
+          ctx.fill();
+        }
+        if (lp > 0.001) {
+          if (gl[i] > 0.05 || (lp > 0.05 && lp < 0.95)) {
+            ctx.fillStyle = `rgba(${violet},${(0.22 * lp).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(x, y, r * 2.6, 0, 6.2832);
+            ctx.fill();
+          }
+          ctx.fillStyle = `rgba(${violet},${lp.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, 6.2832);
+          ctx.fill();
+        }
+      }
+    };
+
+    const writeText = () => {
+      const e = ease(p);
+      const den = Math.round(N - (N - share) * Math.pow(e, 0.6));
+      const rs = Math.round(den).toLocaleString("en-US");
+      if (rs !== lastRatio && ratioRef.current) {
+        lastRatio = rs;
+        ratioRef.current.textContent = rs;
+      }
+      CLUSTERS.forEach((cl, q) => {
+        const el = cntRefs.current[q];
+        if (!el) return;
+        const v = Math.round(cl.n * ease((p - 0.35) / 0.65)).toLocaleString("en-US");
+        if (v !== lastCnt[q]) {
+          lastCnt[q] = v;
+          el.textContent = v;
+        }
+      });
+      pn.style.setProperty("--p", p.toFixed(3));
+    };
+
+    const R2 = 70;
+    const loop = (tm: number) => {
+      if (vis) {
+        const r = canvas.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        const q = (vh - r.top) / (vh + r.height);
+        pt = rm ? 1 : Math.max(0.4, clamp01((q - 0.15) / 0.4));
+
+        const was = p;
+        p += (pt - p) * 0.12;
+        if (Math.abs(pt - p) < 0.0005) p = pt;
+
+        for (let i = 0; i < N; i++) {
+          let tx = 0;
+          let ty = 0;
+          let tg = 0;
+          if (mon) {
+            const bx = buyer[i] >= 0 && p > 0.5 ? null : 1;
+            const px = hx[i] * W;
+            const py = hy[i] * H;
+            const ddx = px - mx;
+            const ddy = py - my;
+            const d2 = ddx * ddx + ddy * ddy;
+            if (bx && d2 < R2 * R2) {
+              const d = Math.sqrt(d2) || 1;
+              const f = 1 - d / R2;
+              tx = (ddx / d) * f * 16;
+              ty = (ddy / d) * f * 16;
+              tg = f;
+            }
+          }
+          if (Math.abs(tx - ox[i]) + Math.abs(ty - oy[i]) + Math.abs(tg - gl[i]) > 0.01) {
+            ox[i] += (tx - ox[i]) * 0.14;
+            oy[i] += (ty - oy[i]) * 0.14;
+            gl[i] += (tg - gl[i]) * (tg > gl[i] ? 0.3 : 0.05);
+          }
+        }
+
+        draw(tm);
+        if (was !== p || dirty) {
+          writeText();
+          dirty = false;
+        }
+      }
+      animId = requestAnimationFrame(loop);
+    };
+
+    writeText();
+    animId = requestAnimationFrame(loop);
+
+    return () => {
+      cancelAnimationFrame(animId);
+      ro.disconnect();
+      io.disconnect();
+      canvas.removeEventListener("pointermove", mv);
+      canvas.removeEventListener("pointerleave", lv);
+    };
+  }, [N, share, phone, tab]);
+
   const parts = heading.split("|");
 
   return (
-    <section ref={ref} className="rwin relative bg-[#07070d] py-28 sm:py-36 border-t border-white/[0.06] overflow-hidden">
-      {/* Background ambient radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[#703fed]/12 blur-[140px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      ref={rootRef}
+      className={`rwin relative bg-[#ececeb] text-[#0d0e10] py-24 sm:py-32 border-t border-black/10 overflow-x-clip${
+        phone ? " is-ph" : tab ? " is-tab" : ""
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-14">
         {/* Top Header Grid */}
-        <div className="rwin-top grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end mb-16 sm:mb-20">
-          <div className="lg:col-span-7 space-y-6">
-            <span className="inline-flex items-center space-x-2 text-xs font-mono font-bold tracking-[0.2em] text-[#d4ff3a] uppercase bg-[#d4ff3a]/10 px-3 py-1 rounded-full border border-[#d4ff3a]/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#d4ff3a] animate-ping" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end">
+          <div className="lg:col-span-7 space-y-5">
+            <span className="inline-flex items-center space-x-2 text-xs font-mono font-bold tracking-[0.2em] text-[#0d0e10] uppercase bg-black/[0.05] px-3.5 py-1.5 rounded-full border border-black/10">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#703fed] animate-ping" />
               <span>{eyebrow}</span>
             </span>
 
-            <h2 className={`text-4xl sm:text-6xl md:text-7xl font-black font-heading tracking-tight text-white leading-[1.02] ${inView ? "is-on" : ""}`}>
+            <h2 className="text-4xl sm:text-6xl md:text-7xl font-black font-heading tracking-tight text-[#0d0e10] leading-[1.08]">
               {parts.map((p, i) => {
                 if (p.includes("*")) {
-                  const [before, midAndAfter] = p.split("*");
-                  const [highlighted, after] = midAndAfter.split("*");
+                  const segments = p.split(/(\*[^*]+\*)/g);
                   return (
                     <React.Fragment key={i}>
-                      {before}
-                      <span className="rw-it relative inline-block text-[#d4ff3a] font-black px-1 mx-1 italic">
-                        <span className="relative z-10">{highlighted}</span>
-                        <span
-                          className={`absolute inset-0 bg-[#d4ff3a]/15 rounded-md -rotate-1 transition-transform duration-700 origin-left ${
-                            inView ? "scale-x-100" : "scale-x-0"
-                          }`}
-                        />
-                      </span>
-                      {after}
+                      {segments.map((seg, si) => {
+                        if (seg.startsWith("*") && seg.endsWith("*")) {
+                          const word = seg.slice(1, -1);
+                          return (
+                            <span
+                              key={si}
+                              className="inline-block bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white font-black px-3 py-0.5 rounded-[0.2em] ml-1 leading-none shadow-[0_0_20px_rgba(112,63,237,0.4)]"
+                            >
+                              {word}
+                            </span>
+                          );
+                        }
+                        return seg;
+                      })}
                       {i < parts.length - 1 && <br />}
                     </React.Fragment>
                   );
@@ -124,76 +438,92 @@ export default function RwIntro({
             </h2>
           </div>
 
-          <div className="lg:col-span-5 space-y-6 lg:pb-2">
-            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-sans">
+          <div className="lg:col-span-5 space-y-5">
+            <p className="text-base sm:text-lg text-[#4a4a52] leading-relaxed font-sans">
               {subtext}
             </p>
 
-            <div className="flex items-center gap-4 pt-2">
+            <div>
               <Link
-                href={btnHref}
-                className="inline-flex items-center px-6 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-mono uppercase tracking-wider text-white border border-white/10 transition-all duration-300 group"
+                href="/about"
+                className="inline-flex items-center px-6 py-3 rounded-full bg-[#0d0e10] hover:bg-black text-xs font-mono uppercase tracking-wider text-white transition-all duration-300 shadow-[0_4px_15px_rgba(0,0,0,0.15)] group"
               >
-                <span>{btnLabel}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 ml-1.5 text-[#d4ff3a] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <span>About us</span>
+                <ArrowUpRight className="w-3.5 h-3.5 ml-1.5 text-[#bfaeff] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </Link>
             </div>
 
-            <ul className="flex flex-wrap gap-2.5 pt-4 border-t border-white/[0.08] text-[11px] font-mono uppercase tracking-wider text-zinc-400">
-              {facts.map((fact, idx) => (
-                <li key={idx} className="flex items-center gap-1.5 bg-white/[0.03] px-3 py-1 rounded-full border border-white/[0.06]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#d4ff3a]" />
-                  <span>{fact}</span>
-                </li>
+            <div className="pt-4 border-t border-black/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-mono uppercase tracking-wider text-[#555562]">
+              {facts.map((f, idx) => (
+                <span key={idx} className="inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#703fed]" />
+                  <span>{f}</span>
+                </span>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
 
-        {/* The 3 Pillars Interactive Bento Panel */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {pillars.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
+        {/* 1,200 Crowd Sort Panel (Framer Architecture in KODE Violet) */}
+        <div
+          ref={panelRef}
+          className="rwin-panel rounded-[28px]"
+          style={{ ["--p" as any]: 1 }}
+        >
+          <div className="rwin-ratio">
+            <p className="rwin-ratio-k font-mono">
+              <i className="rwin-live" aria-hidden />
+              {N.toLocaleString("en-US")} travelers in the crowd
+            </p>
+            <p className="rwin-ratio-n font-heading">
+              <span className="rwin-ratio-a">1 in</span>{" "}
+              <span ref={ratioRef} className="rwin-ratio-v text-[#8c5ff8]">
+                {share}
+              </span>
+            </p>
+            <p className="rwin-ratio-t font-heading">is your confirmed guest</p>
+          </div>
+
+          <div className="rwin-field">
+            <canvas
+              ref={canvasRef}
+              className="rwin-cv"
+              role="img"
+              aria-label={`A crowd of ${N} travelers sorts into Search, Feeds & Reels, and Audiences`}
+            />
+            {CLUSTERS.map((cl, q) => (
               <div
-                key={pillar.num}
-                className="group relative rounded-[28px] p-8 sm:p-9 bg-gradient-to-b from-[#111022] to-[#0a0a14] border border-white/[0.08] hover:border-[#d4ff3a]/50 transition-all duration-500 flex flex-col justify-between space-y-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(212,255,58,0.1)]"
+                key={q}
+                className={`rwin-lab rwin-lab-${q}`}
+                style={{
+                  left: `${anchors[q][0] * 100}%`,
+                  top: `${anchors[q][1] * 100}%`,
+                  ["--q" as any]: q,
+                }}
               >
-                {/* Header row */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-2xl font-black text-white/20 group-hover:text-[#d4ff3a] transition-colors">
-                      {pillar.num}
-                    </span>
-                    <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4ff3a] bg-[#d4ff3a]/10 px-2.5 py-0.5 rounded-md border border-[#d4ff3a]/25">
-                      {pillar.tag}
-                    </span>
-                  </div>
-                  <div className="w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-300 group-hover:scale-110 group-hover:text-[#d4ff3a] group-hover:border-[#d4ff3a]/30 transition-all">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="space-y-3">
-                  <h3 className="text-xl sm:text-2xl font-black text-white font-heading group-hover:text-[#d4ff3a] transition-colors leading-snug">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed font-sans">
-                    {pillar.desc}
-                  </p>
-                </div>
-
-                {/* Bottom stats row */}
-                <div className="pt-6 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono">
-                  <span className="text-zinc-500 uppercase tracking-wider">{pillar.stat}</span>
-                  <span className="px-3 py-1 rounded-full bg-[#ff3e88]/15 text-[#ff8ab5] border border-[#ff3e88]/30 font-bold">
-                    {pillar.badge}
-                  </span>
-                </div>
+                <b
+                  className="rwin-tag font-mono"
+                  style={{
+                    background: "linear-gradient(135deg, #703fed, #8c5ff8)",
+                    color: "#ffffff",
+                  }}
+                >
+                  {cl.t}
+                </b>
+                <span className="rwin-cnt font-mono">
+                  <span
+                    ref={(el) => {
+                      cntRefs.current[q] = el;
+                    }}
+                    className="rwin-num"
+                  >
+                    {cl.n.toLocaleString("en-US")}
+                  </span>{" "}
+                  {cl.l}
+                </span>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -37,21 +37,28 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="relative bg-[#040408] text-white pt-24 pb-12 overflow-hidden border-t border-white/[0.08]">
+    <footer className="relative bg-[#040408] text-white pt-24 pb-24 sm:pb-12 overflow-hidden border-t border-white/[0.08]">
       {/* Background Volumetric Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-48 bg-[#703fed]/10 blur-[130px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* TOP STATUS BAR (OVERTAKE & GROWDIO STANDARD) */}
+        {/* TOP STATUS BAR */}
         <div className="pb-12 mb-12 border-b border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-center space-x-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 shadow-[0_0_8px_#10b981]" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#8c5ff8] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#703fed] shadow-[0_0_8px_#703fed]" />
             </span>
             <span className="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#d3c2ff]">
-              STUDIO STATUS: ACCEPTING Q1/Q2 2026 COMMISSIONS
+              PRODUCTION DESK &bull; KERALA &amp; SOUTH INDIA
             </span>
+            <a
+              href="/contact"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#703fed]/20 hover:bg-[#703fed]/35 border border-[#703fed]/40 text-[11px] font-mono font-bold uppercase tracking-wider text-white transition-colors"
+            >
+              <span>Check availability</span>
+              <ArrowUpRight className="w-3 h-3" />
+            </a>
           </div>
 
           <div className="flex items-center space-x-2 text-xs font-mono text-zinc-400">
@@ -97,11 +104,12 @@ export default function Footer() {
               Navigation
             </h4>
             <ul className="space-y-2.5 text-sm text-zinc-400 font-medium">
-              <li><a href="/#featured-work" className="hover:text-white transition-colors">Selected Work</a></li>
+              <li><a href="/projects" className="hover:text-white transition-colors">Projects</a></li>
               <li><a href="/services" className="hover:text-white transition-colors">All Services</a></li>
-              <li><a href="/#growth-engine" className="hover:text-white transition-colors">Growth Engine</a></li>
+              <li><a href="/#process" className="hover:text-white transition-colors">How We Work</a></li>
+              <li><a href="/#numbers" className="hover:text-white transition-colors">Telemetry & Numbers</a></li>
+              <li><a href="/#pricing" className="hover:text-white transition-colors">Pricing Suites</a></li>
               <li><a href="/about" className="hover:text-white transition-colors">About KODE</a></li>
-              <li><a href="/pricing" className="hover:text-white transition-colors">Pricing Suites</a></li>
               <li><a href="/blog" className="hover:text-white transition-colors">Journal & Insights</a></li>
               <li><a href="/contact" className="hover:text-white transition-colors">Start a Project</a></li>
             </ul>
@@ -164,9 +172,9 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* GIANT EDITORIAL WATERMARK (PREDICTABLE PAPAYA & OVERTAKE BENCHMARK) */}
+        {/* GIANT EDITORIAL WATERMARK */}
         <div className="pt-12 pb-6 overflow-hidden select-none pointer-events-none">
-          <p className="text-[12vw] font-black font-heading leading-none tracking-[-0.04em] text-white/[0.03] text-center uppercase whitespace-nowrap">
+          <p className="text-[8.8vw] font-black font-heading leading-none tracking-[-0.04em] text-white/[0.03] text-center uppercase whitespace-nowrap">
             KODE PRODUCTIONS
           </p>
         </div>
@@ -174,10 +182,11 @@ export default function Footer() {
         {/* Copyright & Legal */}
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 space-y-4 sm:space-y-0">
           <p>&copy; 2026 KODE Productions. All Rights Reserved.</p>
-          <div className="flex items-center space-x-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <a href="/privacy" className="hover:text-zinc-300 transition-colors">Privacy Policy</a>
             <a href="/terms" className="hover:text-zinc-300 transition-colors">Terms & Conditions</a>
-            <span className="text-zinc-600">|</span>
+            <a href="/cookies" className="hover:text-zinc-300 transition-colors">Cookie Policy</a>
+            <span className="text-zinc-600 hidden sm:inline">|</span>
             <span className="text-[#bfaeff] font-mono">The House of Creatives</span>
           </div>
         </div>

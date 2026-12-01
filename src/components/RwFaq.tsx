@@ -2,31 +2,38 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, MessageSquare, Phone, ArrowUpRight, HelpCircle } from "lucide-react";
+import { ChevronDown, ArrowUpRight } from "lucide-react";
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
 
 interface RwFaqProps {
   eyebrow?: string;
   heading?: string;
+  items?: FaqItem[];
 }
 
 export default function RwFaq({
-  eyebrow = "(06) FREQUENTLY ASKED",
-  heading = "Everything You|*Need to Know*.",
+  eyebrow = "(09) FAQ",
+  heading = "Questions|& *answers*.",
+  items,
 }: RwFaqProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const faqs = [
+  const defaultFaqs: FaqItem[] = [
     {
-      q: "How long does a resort production shoot take from start to final delivery?",
-      a: "A typical resort production takes 2–3 shoot days on location to capture golden hour, twilight villa lighting, pool ambiance, and aerial drone coverage. First-cut cinematic reels and color-graded stills are delivered within 7–10 business days.",
+      q: "How long does a resort production shoot take from start to delivery?",
+      a: "A standard resort production takes 2–3 on-location shoot days to capture golden hour, twilight villa lighting, pool ambiance, and licensed 4K aerial drone surveys. Final edited photos and color-graded reels are delivered within 7–10 business days.",
     },
     {
-      q: "Do you handle drone permissions and aerial licensing in Wayanad & Kerala?",
+      q: "Do you handle drone permissions and aerial licensing in Wayanad?",
       a: "Yes. All our drone pilots are DGCA-certified and operate licensed commercial 4K drones. We coordinate local permissions and terrain clearance across Wayanad, Munnar, Varkala, and South India to ensure 100% compliant shoots.",
     },
     {
       q: "How does KODE help us reduce reliance on OTAs (MakeMyTrip, Booking.com)?",
-      a: "OTAs take 18–25% of your gross booking value on every stay. We build high-converting direct booking funnels via targeted Meta ads, automated WhatsApp concierge workflows, and custom fast-loading landing pages that drive travelers to book directly with your front desk.",
+      a: "OTAs deduct 18–25% commission fees from every single booking. We build high-converting direct booking funnels via targeted Meta ads, automated WhatsApp concierge workflows, and custom fast-loading landing pages that drive travelers to book directly with your front desk.",
     },
     {
       q: "What camera gear and production standards do you shoot with?",
@@ -42,36 +49,42 @@ export default function RwFaq({
     },
   ];
 
+  const faqs = items && items.length > 0 ? items : defaultFaqs;
+
   const parts = heading.split("|");
 
   return (
-    <section id="faq" className="rwfq relative bg-[#07070d] py-28 sm:py-36 border-t border-white/[0.06] overflow-hidden">
-      {/* Background ambient radial glow */}
-      <div className="absolute top-1/3 left-1/3 w-[600px] h-[500px] bg-[#703fed]/8 blur-[160px] pointer-events-none" />
-
+    <section id="faq" className="rwfq relative bg-[#ececeb] text-[#0d0e10] py-28 sm:py-36 border-t border-black/10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Sticky Header & Direct Support Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-8">
             <div className="space-y-4">
-              <span className="inline-flex items-center space-x-2 text-xs font-mono font-bold tracking-[0.2em] text-[#d4ff3a] uppercase bg-[#d4ff3a]/10 px-3 py-1 rounded-full border border-[#d4ff3a]/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#d4ff3a] animate-ping" />
+              <span className="inline-flex items-center space-x-2 text-xs font-mono font-bold tracking-[0.2em] text-[#0d0e10] uppercase bg-black/[0.05] px-3.5 py-1.5 rounded-full border border-black/10">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#703fed] animate-ping" />
                 <span>{eyebrow}</span>
               </span>
 
-              <h2 className="text-4xl sm:text-5xl font-black font-heading tracking-tight text-white leading-[1.04]">
+              <h2 className="text-4xl sm:text-6xl font-black font-heading tracking-tight text-[#0d0e10] leading-[0.98]">
                 {parts.map((p, i) => {
                   if (p.includes("*")) {
-                    const [before, midAndAfter] = p.split("*");
-                    const [highlighted, after] = midAndAfter.split("*");
+                    const segments = p.split(/(\*[^*]+\*)/g);
                     return (
                       <React.Fragment key={i}>
-                        {before}
-                        <span className="relative inline-block text-[#d4ff3a] italic font-black px-1 mx-1">
-                          <span className="relative z-10">{highlighted}</span>
-                          <span className="absolute inset-0 bg-[#d4ff3a]/15 rounded-md -rotate-1" />
-                        </span>
-                        {after}
+                        {segments.map((seg, si) => {
+                          if (seg.startsWith("*") && seg.endsWith("*")) {
+                            const word = seg.slice(1, -1);
+                            return (
+                              <span
+                                key={si}
+                                className="inline-block bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white font-black px-3 py-0.5 rounded-[0.2em] mx-1 leading-none shadow-[0_0_20px_rgba(112,63,237,0.4)]"
+                              >
+                                {word}
+                              </span>
+                            );
+                          }
+                          return seg;
+                        })}
                         {i < parts.length - 1 && <br />}
                       </React.Fragment>
                     );
@@ -85,35 +98,35 @@ export default function RwFaq({
                 })}
               </h2>
 
-              <p className="text-base text-zinc-300 leading-relaxed font-sans pt-2">
-                Have a specific question about dates, custom packages, or commercial licensing? We&apos;re here to help.
+              <p className="text-base text-[#4a4a52] leading-relaxed font-sans pt-2">
+                Have questions about shoot dates, customized packages, or commercial licensing? We&apos;re here to clarify.
               </p>
             </div>
 
-            {/* Direct Consultation Sticky Card */}
-            <div className="rounded-[28px] bg-gradient-to-b from-[#121026] to-[#090816] border border-white/[0.1] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.6)] space-y-6">
+            {/* Direct Consultation Sticky Card (Framer Dark Inset Card) */}
+            <div className="rounded-[28px] bg-[#16161b] text-white p-8 shadow-[0_25px_60px_rgba(0,0,0,0.3)] space-y-6 border border-black/20">
               <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#d4ff3a] animate-ping" />
-                <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#d4ff3a] font-bold">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#8c5ff8] animate-ping" />
+                <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#bfaeff] font-bold">
                   DIRECT CONSULTATION
                 </span>
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-xl font-bold font-heading text-white">
-                  Talk directly with our Creative Director.
+                <h3 className="text-xl sm:text-2xl font-bold font-heading text-white">
+                  Ask us on a free 30-minute call.
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-400 font-sans leading-relaxed">
-                  Book a free 20-minute discovery call to evaluate your resort&apos;s current marketing and identify direct booking opportunities.
+                  Book a zero-pressure discovery call to evaluate your resort&apos;s current visual footprint and identify high-margin booking opportunities.
                 </p>
               </div>
 
               <div className="pt-2">
                 <Link
                   href="/contact"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#d4ff3a] hover:bg-[#c2ed2f] text-black font-mono text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-[0_0_20px_rgba(212,255,58,0.35)]"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#703fed] hover:bg-[#8352ff] text-white font-mono text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-[0_0_20px_rgba(112,63,237,0.4)]"
                 >
-                  <span>Book 20-Min Discovery</span>
+                  <span>Book Strategy Call</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -134,8 +147,8 @@ export default function RwFaq({
                   key={idx}
                   className={`rounded-2xl transition-all duration-300 border ${
                     isOpen
-                      ? "bg-[#111022] border-[#d4ff3a]/40 shadow-[0_10px_30px_rgba(0,0,0,0.4)]"
-                      : "bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.04]"
+                      ? "bg-white border-black/20 shadow-[0_10px_30px_rgba(0,0,0,0.06)]"
+                      : "bg-black/[0.02] border-black/5 hover:bg-black/[0.04]"
                   }`}
                 >
                   <button
@@ -143,21 +156,19 @@ export default function RwFaq({
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
                     className="w-full p-6 text-left flex items-start justify-between gap-4"
                   >
-                    <span className={`text-base sm:text-lg font-bold font-heading transition-colors ${
-                      isOpen ? "text-[#d4ff3a]" : "text-white"
-                    }`}>
+                    <span className="text-base sm:text-lg font-bold font-heading text-[#0d0e10]">
                       {faq.q}
                     </span>
                     <ChevronDown
                       className={`w-5 h-5 shrink-0 transition-transform duration-300 mt-1 ${
-                        isOpen ? "rotate-180 text-[#d4ff3a]" : "text-zinc-500"
+                        isOpen ? "rotate-180 text-[#0d0e10]" : "text-black/30"
                       }`}
                     />
                   </button>
 
                   {isOpen && (
-                    <div className="px-6 pb-6 pt-2 border-t border-white/[0.06] animate-fadeIn">
-                      <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-sans">
+                    <div className="px-6 pb-6 pt-2 border-t border-black/5 animate-fadeIn">
+                      <p className="text-sm sm:text-base text-[#4a4a52] leading-relaxed font-sans">
                         {faq.a}
                       </p>
                     </div>

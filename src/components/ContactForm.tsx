@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
-import { Send, CheckCircle2, AlertCircle, MessageCircle, ArrowRight, Loader2 } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
+import { Send, CheckCircle2, AlertCircle, MessageCircle, ArrowRight, Loader2, Sparkles } from "lucide-react";
 
 interface ContactFormProps {
   initialService?: string;
@@ -12,20 +13,37 @@ export default function ContactForm({
   initialService = "Resort & Hospitality Production",
   initialPackage = "",
 }: ContactFormProps) {
+  const searchParams = useSearchParams();
+  const queryPackage = searchParams?.get("package") || initialPackage || "";
+  const queryService = searchParams?.get("service") || initialService || "Resort & Hospitality Production";
+
   const [formData, setFormData] = useState({
     fullName: "",
     brandName: "",
     email: "",
     phone: "",
     industry: "Resorts & Hospitality",
-    serviceRequired: initialService,
-    packageSelection: initialPackage,
+    serviceRequired: queryService,
+    packageSelection: queryPackage,
     budget: "₹25,000 – ₹50,000",
     description: "",
   });
 
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [serverMsg, setServerMsg] = useState("");
+
+  // Sync with searchParams if navigated with new URL query
+  useEffect(() => {
+    const pkg = searchParams?.get("package");
+    const srv = searchParams?.get("service");
+    if (pkg) {
+      setFormData((prev) => ({ ...prev, packageSelection: pkg }));
+    }
+    if (srv) {
+      setFormData((prev) => ({ ...prev, serviceRequired: srv }));
+    }
+  }, [searchParams]);
 
   const industries = [
     "Resorts & Hospitality",
@@ -58,9 +76,28 @@ export default function ContactForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.fullName.trim() || !formData.email.trim() || !formData.phone.trim()) {
+
+    // Client-side validation
+    const nameTrimmed = formData.fullName.trim();
+    if (!nameTrimmed || nameTrimmed.length < 2) {
       setStatus("error");
-      setErrorMessage("Please fill in your name, email, and phone number.");
+      setErrorMessage("Please enter your full name or property contact name (minimum 2 characters).");
+      return;
+    }
+
+    const emailTrimmed = formData.email.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailTrimmed || !emailRegex.test(emailTrimmed)) {
+      setStatus("error");
+      setErrorMessage("Please enter a valid email address (e.g. name@resort.com).");
+      return;
+    }
+
+    const phoneTrimmed = formData.phone.trim();
+    const cleanPhone = phoneTrimmed.replace(/[^\d+]/g, "");
+    if (!cleanPhone || cleanPhone.length < 7) {
+      setStatus("error");
+      setErrorMessage("Please enter a valid phone or WhatsApp number (minimum 7 digits).");
       return;
     }
 
@@ -68,12 +105,38 @@ export default function ContactForm({
     setErrorMessage("");
 
     try {
-      // Functional mock submit with client confirmation
-      await new Promise((resolve) => setTimeout(resolve, 800));
-      setStatus("success");
+      // Connect to real server API endpoint
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          source: "contact-form",
+          fullName: nameTrimmed,
+          brandName: formData.brandName.trim(),
+          email: emailTrimmed,
+          phone: phoneTrimmed,
+          industry: formData.industry,
+          serviceRequired: formData.serviceRequired,
+          packageSelection: formData.packageSelection,
+          budget: formData.budget,
+          description: formData.description.trim(),
+        }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        setStatus("success");
+        setServerMsg(data.message || "Enquiry accepted successfully. Our team will contact you within 24 hours.");
+      } else {
+        setStatus("error");
+        setErrorMessage(data.error || "The server could not process your enquiry. Please verify your details.");
+      }
     } catch {
       setStatus("error");
-      setErrorMessage("Something went wrong while submitting. Please reach us directly via WhatsApp.");
+      setErrorMessage("Network error connecting to the server. Please check your connection or reach us on WhatsApp.");
     }
   };
 
@@ -99,11 +162,16 @@ export default function ContactForm({
         </div>
         <div className="space-y-2">
           <h3 className="text-2xl font-bold text-white font-heading">
-            Enquiry Received Successfully
+            Enquiry Accepted Successfully
           </h3>
           <p className="text-sm text-zinc-300 max-w-md mx-auto leading-relaxed">
-            Thank you, <span className="text-[#bfaeff] font-semibold">{formData.fullName}</span>. Our creative director and production team will review your project brief and connect with you within 24 hours.
+            Thank you, <span className="text-[#bfaeff] font-semibold">{formData.fullName}</span>. {serverMsg}
           </p>
+          {formData.packageSelection && (
+            <div className="inline-block mt-3 px-3.5 py-1 rounded-full bg-[#703fed]/20 border border-[#703fed]/40 text-xs font-mono text-[#bfaeff]">
+              Reserved Tier: {formData.packageSelection}
+            </div>
+          )}
         </div>
 
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -118,7 +186,20 @@ export default function ContactForm({
           </a>
           <button
             type="button"
-            onClick={() => setStatus("idle")}
+            onClick={() => {
+              setStatus("idle");
+              setFormData({
+                fullName: "",
+                brandName: "",
+                email: "",
+                phone: "",
+                industry: "Resorts & Hospitality",
+                serviceRequired: initialService,
+                packageSelection: "",
+                budget: "₹25,000 – ₹50,000",
+                description: "",
+              });
+            }}
             className="w-full sm:w-auto px-6 py-3 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 hover:text-white text-sm font-medium border border-white/[0.08] transition-colors"
           >
             Submit Another Inquiry
@@ -133,20 +214,26 @@ export default function ContactForm({
       onSubmit={handleSubmit}
       className="rounded-3xl bg-[#0f0f1c]/80 backdrop-blur-xl border border-white/[0.08] p-6 sm:p-10 space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
     >
-      {initialPackage && (
-        <div className="p-3.5 rounded-xl bg-[#703fed]/15 border border-[#703fed]/40 flex items-center justify-between">
+      {formData.packageSelection && (
+        <div className="p-3.5 rounded-xl bg-[#703fed]/15 border border-[#703fed]/40 flex items-center justify-between animate-fadeIn">
           <div className="flex items-center space-x-2">
             <span className="w-2 h-2 rounded-full bg-[#703fed] animate-ping" />
             <span className="text-xs text-zinc-300 font-mono">Selected Package:</span>
-            <span className="text-xs font-bold text-white uppercase">{initialPackage}</span>
+            <span className="text-xs font-bold text-white uppercase tracking-wider">{formData.packageSelection}</span>
           </div>
-          <span className="text-[11px] text-[#bfaeff]">Pre-filled</span>
+          <button
+            type="button"
+            onClick={() => setFormData((prev) => ({ ...prev, packageSelection: "" }))}
+            className="text-[11px] text-zinc-400 hover:text-white underline cursor-pointer"
+          >
+            Change
+          </button>
         </div>
       )}
 
       {status === "error" && (
-        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-start space-x-3 text-red-300 text-xs">
-          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-start space-x-3 text-red-300 text-xs animate-in fade-in">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -219,7 +306,7 @@ export default function ContactForm({
           <select
             value={formData.industry}
             onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
-            className="w-full px-4 py-3 rounded-xl bg-[#121224] border border-white/[0.08] text-white text-sm focus:outline-none focus:border-[#703fed] focus:ring-1 focus:ring-[#703fed] transition-all"
+            className="w-full px-4 py-3 rounded-xl bg-[#121224] border border-white/[0.08] text-white text-sm focus:outline-none focus:border-[#703fed] focus:ring-1 focus:ring-[#703fed] transition-all cursor-pointer"
           >
             {industries.map((ind) => (
               <option key={ind} value={ind} className="bg-[#121224] text-white">
@@ -237,7 +324,7 @@ export default function ContactForm({
           <select
             value={formData.serviceRequired}
             onChange={(e) => setFormData({ ...formData, serviceRequired: e.target.value })}
-            className="w-full px-4 py-3 rounded-xl bg-[#121224] border border-white/[0.08] text-white text-sm focus:outline-none focus:border-[#703fed] focus:ring-1 focus:ring-[#703fed] transition-all"
+            className="w-full px-4 py-3 rounded-xl bg-[#121224] border border-white/[0.08] text-white text-sm focus:outline-none focus:border-[#703fed] focus:ring-1 focus:ring-[#703fed] transition-all cursor-pointer"
           >
             {services.map((srv) => (
               <option key={srv} value={srv} className="bg-[#121224] text-white">
@@ -290,7 +377,7 @@ export default function ContactForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="w-full sm:flex-1 py-4 px-6 rounded-full bg-[#703fed] hover:bg-[#8352ff] text-white font-semibold text-sm transition-all shadow-[0_0_25px_rgba(112,63,237,0.4)] hover:shadow-[0_0_35px_rgba(112,63,237,0.7)] flex items-center justify-center disabled:opacity-50"
+          className="w-full sm:flex-1 py-4 px-6 rounded-full bg-[#703fed] hover:bg-[#8352ff] text-white font-semibold text-sm transition-all shadow-[0_0_25px_rgba(112,63,237,0.4)] hover:shadow-[0_0_35px_rgba(112,63,237,0.7)] flex items-center justify-center disabled:opacity-50 cursor-pointer"
         >
           {status === "submitting" ? (
             <>
@@ -323,4 +410,3 @@ export default function ContactForm({
     </form>
   );
 }
-

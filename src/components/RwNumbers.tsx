@@ -1,324 +1,234 @@
 "use client";
 
 import React, { useState } from "react";
-import { TrendingUp, ArrowUpRight, DollarSign, Users, Award, Zap } from "lucide-react";
+import { ArrowUpRight, TrendingUp, BarChart3, ShieldCheck } from "lucide-react";
 
 interface RwNumbersProps {
   eyebrow?: string;
   heading?: string;
-  intro?: string;
+  line?: string;
 }
 
 export default function RwNumbers({
-  eyebrow = "(04) THE NUMBERS",
-  heading = "What Our Clients|*Achieved* Last Year.",
-  intro = "Every campaign, video shoot, and ad rupee we spend is tied to transparent hospitality business metrics: direct guest inquiries, reduced OTA reliance, and verified bank receipts.",
+  eyebrow = "(05) THE NUMBERS",
+  heading = "What our clients|*achieved* in 2025.",
+  line = "Every campaign, video shoot, and ad rupee we spend is tied to transparent hospitality metrics: direct guest inquiries, reduced OTA reliance, and verified revenue.",
 }: RwNumbersProps) {
-  const [activeTab, setActiveTab] = useState(0);
+  const [activeTab, setActiveTab] = useState("overview");
 
-  const tabs = ["Overview", "Resort Production", "Direct Bookings", "Paid Ads"];
-
-  const tabData = [
+  const cards = [
     {
-      label: "Overview",
-      report: "ANNUAL HOSPITALITY PORTFOLIO",
-      tiles: [
-        {
-          num: "01",
-          value: "+340%",
-          label: "Direct Booking Growth",
-          sub: "Year-over-year direct inquiries",
-          path: "M0,60 C30,55 60,40 90,45 C120,50 150,25 180,30 C210,35 240,15 270,10 L300,5",
-        },
-        {
-          num: "02",
-          value: "₹1.48Cr",
-          label: "Direct Revenue Generated",
-          sub: "Commission saved from OTAs",
-          path: "M0,65 C40,60 80,45 120,50 C160,35 200,20 250,15 L300,8",
-        },
-        {
-          num: "03",
-          value: "6.8×",
-          label: "Average Meta Ad ROAS",
-          sub: "Every ₹1 spent returned ₹6.80",
-          path: "M0,70 C50,65 100,50 150,45 C200,30 250,20 280,10 L300,6",
-        },
-        {
-          num: "04",
-          value: "1.48M+",
-          label: "Qualified Guest Impressions",
-          sub: "Across 4K drone reels & ads",
-          path: "M0,68 C45,55 90,60 135,40 C180,30 225,15 270,8 L300,4",
-        },
-      ],
+      num: "01",
+      metric: "212%",
+      label: "AVERAGE DIRECT GROWTH",
+      note: "▲ VS LAST YEAR",
+      sparkline: "M0,32 Q30,30 60,25 T120,18 T180,10 L240,4",
     },
     {
-      label: "Resort Production",
-      report: "CINEMATOGRAPHY & DRONE REACH",
-      tiles: [
-        {
-          num: "01",
-          value: "1.48M+",
-          label: "Total Video Views",
-          sub: "Targeted to South India travelers",
-          path: "M0,60 C40,50 80,45 130,30 C180,25 240,15 300,6",
-        },
-        {
-          num: "02",
-          value: "90+",
-          label: "Cinema Assets Per Resort",
-          sub: "Photos, 4K reels, and drone surveys",
-          path: "M0,50 C50,45 100,35 150,30 C200,20 250,15 300,10",
-        },
-        {
-          num: "03",
-          value: "4.8%",
-          label: "Instagram Reel Engagement",
-          sub: "3.2× industry benchmark (1.5%)",
-          path: "M0,65 C60,55 120,40 180,30 C240,20 270,12 L300,5",
-        },
-        {
-          num: "04",
-          value: "100%",
-          label: "4K 10-Bit Color Delivery",
-          sub: "Cinema grade color grading",
-          path: "M0,40 C50,40 100,40 150,40 C200,40 250,40 300,40",
-        },
-      ],
+      num: "02",
+      metric: "6.2×",
+      label: "RETURN ON AD SPEND",
+      note: "▲ VS LAST YEAR",
+      sparkline: "M0,34 Q30,33 60,28 T120,20 T180,12 L240,3",
     },
     {
-      label: "Direct Bookings",
-      report: "OTA COMMISSION RECOVERY",
-      tiles: [
-        {
-          num: "01",
-          value: "₹24.8L",
-          label: "Avg OTA Commissions Saved",
-          sub: "Retained direct by resort owners",
-          path: "M0,68 C40,60 90,45 140,40 C190,25 240,15 300,8",
-        },
-        {
-          num: "02",
-          value: "₹48,000",
-          label: "Avg Direct Booking Value",
-          sub: "Multi-night pool villa stays",
-          path: "M0,55 C50,50 100,40 150,35 C200,25 250,15 300,10",
-        },
-        {
-          num: "03",
-          value: "78%",
-          label: "Direct Weekend Occupancy",
-          sub: "Direct guest reservations",
-          path: "M0,60 C60,50 120,45 180,35 C240,20 300,10",
-        },
-        {
-          num: "04",
-          value: "<2 min",
-          label: "WhatsApp Response Time",
-          sub: "Automated booking dispatch",
-          path: "M0,30 C60,40 120,50 180,60 C240,70 300,75",
-        },
-      ],
+      num: "03",
+      metric: "38M",
+      label: "GUESTS REACHED IN 2025",
+      note: "▲ VS LAST YEAR",
+      sparkline: "M0,35 Q30,34 60,30 T120,22 T180,14 L240,5",
     },
     {
-      label: "Paid Ads",
-      report: "HIGH-INTENT META & GOOGLE ADS",
-      tiles: [
-        {
-          num: "01",
-          value: "6.8×",
-          label: "Blended Funnel ROAS",
-          sub: "Across all active client campaigns",
-          path: "M0,70 C50,60 100,50 150,35 C200,25 250,15 300,5",
-        },
-        {
-          num: "02",
-          value: "₹4.20",
-          label: "Cost Per Click (CPC)",
-          sub: "Optimized travel audience targeting",
-          path: "M0,40 C50,50 100,60 150,70 200,75 300,80",
-        },
-        {
-          num: "03",
-          value: "180+",
-          label: "Verified Leads / Month",
-          sub: "High-ticket weekend travelers",
-          path: "M0,65 C60,55 120,40 180,30 240,20 300,8",
-        },
-        {
-          num: "04",
-          value: "92.4%",
-          label: "Campaign Delivery Accuracy",
-          sub: "Bangalore, Kochi, Calicut travelers",
-          path: "M0,50 C50,45 100,35 150,25 200,20 300,12",
-        },
-      ],
+      num: "04",
+      metric: "140+",
+      label: "HOSPITALITY CLIENTS",
+      note: "▲ VS LAST YEAR",
+      sparkline: "M0,33 Q30,31 60,26 T120,19 T180,11 L240,4",
     },
   ];
 
-  const current = tabData[activeTab];
   const parts = heading.split("|");
 
   return (
-    <section className="rwnm relative bg-[#07070d] py-28 sm:py-36 border-t border-white/[0.06] overflow-hidden">
-      {/* Background ambient radial glow */}
-      <div className="absolute top-1/2 right-1/4 w-[600px] h-[500px] bg-[#d4ff3a]/8 blur-[160px] pointer-events-none" />
+    <div id="numbers">
+      {/* KODE LUXURY VIOLET TELEMETRY SECTION */}
+      <section className="relative bg-gradient-to-b from-[#140e2b] via-[#0d091d] to-[#07070d] text-white pt-24 sm:pt-32 pb-16 rounded-t-[36px] sm:rounded-t-[48px] -mt-8 z-10 overflow-hidden border-t border-[#703fed]/30 shadow-[0_-20px_50px_rgba(112,63,237,0.15)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          {/* Top Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+            <div className="space-y-4 max-w-2xl">
+              <span className="inline-flex items-center space-x-2 text-xs font-mono font-bold tracking-[0.2em] text-[#bfaeff] uppercase bg-white/[0.06] px-3.5 py-1.5 rounded-full border border-white/10">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#8c5ff8] animate-ping" />
+                <span>{eyebrow}</span>
+              </span>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
-        {/* Top Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <div className="space-y-4 max-w-2xl">
-            <span className="inline-flex items-center space-x-2 text-xs font-mono font-bold tracking-[0.2em] text-[#d4ff3a] uppercase bg-[#d4ff3a]/10 px-3 py-1 rounded-full border border-[#d4ff3a]/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#d4ff3a] animate-ping" />
-              <span>{eyebrow}</span>
-            </span>
-
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black font-heading tracking-tight text-white leading-[1.04]">
-              {parts.map((p, i) => {
-                if (p.includes("*")) {
-                  const [before, midAndAfter] = p.split("*");
-                  const [highlighted, after] = midAndAfter.split("*");
+              <h2 className="text-4xl sm:text-6xl md:text-7xl font-black font-heading tracking-tight text-white leading-[0.98]">
+                {parts.map((p, i) => {
+                  if (p.includes("*")) {
+                    const segments = p.split(/(\*[^*]+\*)/g);
+                    return (
+                      <React.Fragment key={i}>
+                        {segments.map((seg, si) => {
+                          if (seg.startsWith("*") && seg.endsWith("*")) {
+                            const word = seg.slice(1, -1);
+                            return (
+                              <span
+                                key={si}
+                                className="inline-block bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white font-black px-3 py-0.5 rounded-[0.2em] mx-1 leading-none shadow-[0_0_25px_rgba(112,63,237,0.45)]"
+                              >
+                                {word}
+                              </span>
+                            );
+                          }
+                          return seg;
+                        })}
+                        {i < parts.length - 1 && <br />}
+                      </React.Fragment>
+                    );
+                  }
                   return (
                     <React.Fragment key={i}>
-                      {before}
-                      <span className="relative inline-block text-[#d4ff3a] italic font-black px-1 mx-1">
-                        <span className="relative z-10">{highlighted}</span>
-                        <span className="absolute inset-0 bg-[#d4ff3a]/15 rounded-md -rotate-1" />
-                      </span>
-                      {after}
+                      {p}
                       {i < parts.length - 1 && <br />}
                     </React.Fragment>
                   );
-                }
-                return (
-                  <React.Fragment key={i}>
-                    {p}
-                    {i < parts.length - 1 && <br />}
-                  </React.Fragment>
-                );
-              })}
-            </h2>
+                })}
+              </h2>
+            </div>
 
-            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-sans">
-              {intro}
+            <p className="max-w-md text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
+              {line}
             </p>
           </div>
 
-          <div className="text-xs font-mono text-zinc-400 flex items-center gap-2 self-start md:self-end bg-white/[0.04] px-4 py-2 rounded-full border border-white/[0.08]">
-            <span className="w-2 h-2 rounded-full bg-[#d4ff3a]" />
-            <span>Audited Data · 40+ Partner Properties</span>
-          </div>
-        </div>
+          {/* Telemetry Console Chassis */}
+          <div className="rounded-3xl bg-[#080612] border border-white/10 p-6 sm:p-8 shadow-[0_30px_90px_rgba(0,0,0,0.8)] space-y-8">
+            {/* Console Control Bar */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-mono font-bold tracking-widest text-zinc-400 uppercase">
+                  TELEMETRY:
+                </span>
+                <span className="px-3 py-1 rounded-full bg-[#ff3e88]/15 border border-[#ff3e88]/40 text-[#ff3e88] text-[11px] font-mono font-bold uppercase tracking-wider">
+                  RESORT DIRECT BOOKINGS
+                </span>
+              </div>
 
-        {/* Dashboard Chassis */}
-        <div className="rounded-[32px] bg-gradient-to-b from-[#111024] to-[#090814] border border-white/[0.1] shadow-[0_30px_80px_rgba(0,0,0,0.8)] overflow-hidden">
-          {/* Top Chassis Telemetry Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-b border-white/[0.08] bg-black/30">
-            <div className="flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ff3e88] animate-ping" />
-              <span className="text-xs font-mono uppercase tracking-[0.16em] text-zinc-300 font-bold">
-                TELEMETRY:
-              </span>
-              <span className="text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#ff3e88]/15 text-[#ff8ab5] border border-[#ff3e88]/30 font-bold">
-                {current.report}
+              {/* Tabs */}
+              <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-white/[0.04] border border-white/10 self-start sm:self-auto max-w-full">
+                {[
+                  { id: "overview", label: "OVERVIEW" },
+                  { id: "cinema", label: "RESORT PRODUCTION" },
+                  { id: "direct", label: "DIRECT BOOKINGS" },
+                  { id: "ads", label: "PAID ADS" },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all duration-200 ${
+                      activeTab === tab.id
+                        ? "bg-[#703fed] text-white shadow-[0_0_15px_rgba(112,63,237,0.5)]"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              <span className="text-xs font-mono text-zinc-500 hidden lg:inline">
+                Timeframe: Last 12 Months
               </span>
             </div>
 
-            {/* Category Filter Tabs */}
-            <div className="flex items-center gap-1.5 p-1 rounded-full bg-white/[0.05] border border-white/[0.08] self-start sm:self-auto overflow-x-auto max-w-full">
-              {tabs.map((tab, idx) => (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setActiveTab(idx)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider uppercase transition-all duration-300 whitespace-nowrap ${
-                    activeTab === idx
-                      ? "bg-[#d4ff3a] text-black shadow-[0_0_15px_rgba(212,255,58,0.4)]"
-                      : "text-zinc-400 hover:text-white"
+            {/* Metrics 4-Card Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {cards.map((c, i) => (
+                <div
+                  key={c.num}
+                  className={`p-6 rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-[#703fed]/50 transition-all duration-300 flex flex-col justify-between space-y-6 ${
+                    i < 3 ? "lg:border-r lg:border-white/[0.08]" : ""
                   }`}
                 >
-                  {tab}
-                </button>
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
+                      <span className="text-[#8c5ff8] font-bold">{c.num}</span>
+                      <span>{c.label}</span>
+                    </div>
+                    <div className="text-4xl sm:text-5xl font-black font-heading tracking-tight text-white pt-2">
+                      {c.metric}
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#703fed]/20 text-[#bfaeff] text-[10px] font-mono font-bold">
+                      {c.note}
+                    </span>
+
+                    {/* SVG Sparkline Graph */}
+                    <div className="h-12 w-full pt-2">
+                      <svg
+                        viewBox="0 0 240 40"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="w-full h-12 overflow-visible stroke-[#8c5ff8]"
+                      >
+                        <path
+                          d={c.sparkline}
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          fill="none"
+                        />
+                        <defs>
+                          <linearGradient
+                            id={`spark-${i}`}
+                            x1="0"
+                            y1="0"
+                            x2="0"
+                            y2="1"
+                          >
+                            <stop offset="0%" stopColor="#8c5ff8" />
+                            <stop offset="100%" stopColor="#8c5ff8" stopOpacity="0" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                    </div>
+
+                    <div className="flex items-center justify-between text-[10px] font-mono text-zinc-600 pt-1">
+                      <span>JAN</span>
+                      <span>DEC</span>
+                    </div>
+                  </div>
+                </div>
               ))}
             </div>
-
-            <div className="text-xs font-mono text-zinc-500 hidden lg:block">
-              Timeframe: Last 12 Months
-            </div>
-          </div>
-
-          {/* 4-Tile Performance Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
-            {current.tiles.map((tile) => (
-              <div
-                key={tile.num}
-                className="p-8 sm:p-9 space-y-6 group hover:bg-white/[0.02] transition-colors"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-white/30 group-hover:text-[#d4ff3a] transition-colors">
-                    {tile.num}
-                  </span>
-                  <span className="w-2 h-2 rounded-full bg-[#d4ff3a]/40 group-hover:bg-[#d4ff3a] transition-colors" />
-                </div>
-
-                <div className="space-y-1">
-                  <div className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-white tracking-tight group-hover:text-[#d4ff3a] transition-colors">
-                    {tile.value}
-                  </div>
-                  <h4 className="text-sm sm:text-base font-bold text-zinc-200 font-heading">
-                    {tile.label}
-                  </h4>
-                  <p className="text-xs text-zinc-400 font-sans">
-                    {tile.sub}
-                  </p>
-                </div>
-
-                {/* Dynamic SVG Sparkline */}
-                <div className="pt-4">
-                  <svg
-                    viewBox="0 0 300 80"
-                    fill="none"
-                    className="w-full h-12 overflow-visible stroke-[#d4ff3a] group-hover:stroke-[#d4ff3a] transition-colors"
-                  >
-                    <path
-                      d={tile.path}
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d={`${tile.path} L300,80 L0,80 Z`}
-                      fill="url(#sparkline-grad)"
-                      opacity="0.12"
-                    />
-                    <defs>
-                      <linearGradient id="sparkline-grad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#d4ff3a" />
-                        <stop offset="100%" stopColor="#d4ff3a" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Bottom Live Event Readout Stream */}
-          <div className="p-4 sm:p-5 bg-black/50 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
-            <div className="flex items-center gap-2 text-zinc-400">
-              <span className="w-2 h-2 rounded-full bg-[#d4ff3a]" />
-              <span className="text-white font-bold">Latest Verified Event:</span>
-              <span className="text-[#d4ff3a]">
-                Amber Resort (Wayanad) · ₹48,000 Direct Villa Reservation
-              </span>
-            </div>
-            <span className="text-zinc-500">
-              3 mins ago · 0% OTA Commission Paid
-            </span>
           </div>
         </div>
+      </section>
+
+      {/* CONTINUOUS TICKER STRIP IN KODE VIOLET */}
+      <div className="w-full bg-[#703fed] py-3.5 border-y border-[#8c5ff8]/40 overflow-hidden relative z-20">
+        <div className="flex w-max animate-marquee space-x-8 items-center text-xs sm:text-sm font-mono font-black tracking-widest uppercase text-white whitespace-nowrap">
+          {[...Array(2)].map((_, loopIdx) => (
+            <React.Fragment key={loopIdx}>
+              <span className="inline-flex items-center space-x-2">
+                <span className="w-2 h-2 rounded-full bg-[#ff3e88] animate-ping" />
+                <span>#1 FOR &ldquo;RESORT IN WAYANAD&rdquo; · SILENT SLOPES · 26 MIN AGO</span>
+              </span>
+              <span>&bull;</span>
+              <span>★★★★★ 5-STAR REVIEW · TERRAWOODS ESTATE · 34 MIN AGO</span>
+              <span>&bull;</span>
+              <span>₹48,000 DIRECT VILLA RESERVATION · GRAND PAVILION · 42 MIN AGO</span>
+              <span>&bull;</span>
+              <span>+340% GOOGLE INQUIRIES · AMBER RESORT &bull; 1 HR AGO</span>
+              <span>&bull;</span>
+              <span>PRORES 422 HQ MASTER DELIVERED · VYTHIRI WOODS · 2 HR AGO</span>
+              <span>&bull;</span>
+            </React.Fragment>
+          ))}
+        </div>
       </div>
-    </section>
+    </div>
   );
 }

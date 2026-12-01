@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X, Phone, MessageSquare } from "lucide-react";
 
@@ -38,69 +39,64 @@ export default function Navbar() {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { label: "Work", href: "/#featured-work" },
-    { label: "Services", href: "/services" },
-    { label: "Growth Engine", href: "/#growth-engine" },
-    { label: "Pricing", href: "/pricing" },
+    { label: "Home", href: "/" },
     { label: "About", href: "/about" },
+    { label: "Services", href: "/services" },
+    { label: "Projects", href: "/projects" },
     { label: "Contact", href: "/contact" },
   ];
 
   return (
     <>
-      {/* Floating Island Navigation (Growdio & Overtake Style) */}
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 flex justify-center px-4 sm:px-6 pt-4 pointer-events-none ${
-          pathname === "/" && !scrolled
-            ? "opacity-0 -translate-y-4 pointer-events-none"
-            : "opacity-100 translate-y-0"
-        }`}
-      >
+      {/* Unified Single Floating Island Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 flex justify-center px-4 sm:px-6 pt-4 pointer-events-none">
         <div
-          className={`pointer-events-auto w-full max-w-5xl transition-all duration-500 rounded-full border ${
+          className={`pointer-events-auto w-full max-w-6xl transition-all duration-500 rounded-full border ${
             scrolled
-              ? "bg-[#0a0a14]/85 border-white/[0.12] shadow-[0_20px_50px_rgba(0,0,0,0.8),inset_0_1px_0_0_rgba(255,255,255,0.15)] py-2.5 px-4 sm:px-6 backdrop-blur-2xl"
-              : "bg-[#0c0c18]/60 border-white/[0.08] shadow-[0_10px_35px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)] py-3 px-4 sm:px-6 backdrop-blur-xl"
+              ? "bg-[#07070d]/90 border-white/[0.12] shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_20px_rgba(112,63,237,0.15)] py-2.5 px-4 sm:px-6 backdrop-blur-2xl"
+              : "bg-[#0a0a14]/75 border-white/[0.08] shadow-[0_10px_35px_rgba(0,0,0,0.6)] py-3 px-4 sm:px-6 backdrop-blur-xl"
           }`}
         >
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <a href="/" className="flex items-center group">
-              <div className="relative w-32 sm:w-36 h-8 transition-transform duration-300 group-hover:scale-105">
+            <Link href="/" className="flex items-center group shrink-0">
+              <div className="relative w-24 sm:w-32 h-8 transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src="/assets/brand/kode-logo-white.svg"
                   alt="KODE Productions"
                   fill
-                  sizes="160px"
+                  sizes="140px"
                   className="object-contain object-left"
                   priority
                 />
               </div>
-            </a>
+            </Link>
 
             {/* Desktop Center Links */}
             <nav className="hidden md:flex items-center space-x-1 lg:space-x-1.5">
               {navLinks.map((link) => {
-                const isActive = pathname === link.href;
+                const isActive =
+                  pathname === link.href ||
+                  (link.href !== "/" && !link.href.startsWith("/#") && pathname?.startsWith(link.href));
                 return (
-                  <a
+                  <Link
                     key={link.label}
                     href={link.href}
                     className={`px-3.5 py-1.5 text-xs lg:text-sm font-medium rounded-full transition-all duration-200 ${
                       isActive
-                        ? "text-white bg-[#703fed]/25 border border-[#703fed]/40 shadow-[0_0_15px_rgba(112,63,237,0.3)]"
-                        : "text-zinc-400 hover:text-white hover:bg-white/[0.06]"
+                        ? "text-white bg-[#703fed]/30 border border-[#703fed]/50 shadow-[0_0_15px_rgba(112,63,237,0.3)]"
+                        : "text-zinc-300 hover:text-white hover:bg-white/[0.08]"
                     }`}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 );
               })}
             </nav>
 
             {/* Action Cluster */}
             <div className="hidden sm:flex items-center space-x-3">
-              <a
+              <Link
                 href="/contact"
                 className="relative group inline-flex items-center justify-center px-5 py-2 text-xs font-bold text-white bg-[#703fed] hover:bg-[#8352ff] rounded-full overflow-hidden shadow-[0_0_25px_rgba(112,63,237,0.45)] hover:shadow-[0_0_35px_rgba(112,63,237,0.7)] transition-all duration-300"
               >
@@ -109,17 +105,17 @@ export default function Navbar() {
                   <ArrowUpRight className="ml-1 w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
                 <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-              </a>
+              </Link>
             </div>
 
             {/* Mobile Hamburger */}
             <div className="flex md:hidden items-center space-x-2">
-              <a
+              <Link
                 href="/contact"
                 className="px-3 py-1.5 text-[11px] font-bold text-white bg-[#703fed] rounded-full"
               >
                 Let&apos;s Talk
-              </a>
+              </Link>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -145,7 +141,7 @@ export default function Navbar() {
           </p>
           <div className="flex flex-col space-y-2">
             {navLinks.map((link, idx) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
@@ -153,7 +149,7 @@ export default function Navbar() {
               >
                 <span>{link.label}</span>
                 <span className="text-xs text-zinc-600 font-mono">0{idx + 1}</span>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -177,14 +173,14 @@ export default function Navbar() {
               <span>WhatsApp</span>
             </a>
           </div>
-          <a
+          <Link
             href="/contact"
             onClick={() => setMobileMenuOpen(false)}
             className="w-full flex items-center justify-center py-3.5 px-6 rounded-full bg-[#703fed] text-white font-bold text-sm shadow-[0_0_25px_rgba(112,63,237,0.5)]"
           >
             Start a Project
             <ArrowUpRight className="ml-2 w-4 h-4" />
-          </a>
+          </Link>
         </div>
       </div>
     </>

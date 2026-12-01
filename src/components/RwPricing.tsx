@@ -24,7 +24,7 @@ export default function RwPricing({
       name: "Boutique & Cafe Stays",
       tagline: "Essential content & local visibility.",
       monthlyPrice: "₹45,000",
-      quarterlyPrice: "₹38,500",
+      quarterlyPrice: "₹38,250",
       featured: false,
       features: [
         "Monthly 4K Photo Shoot (40+ Edited Images)",
@@ -79,30 +79,37 @@ export default function RwPricing({
   return (
     <section id="pricing" className="rwpr relative bg-[#07070d] py-28 sm:py-36 border-t border-white/[0.06] overflow-hidden">
       {/* Background ambient radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[550px] bg-[#d4ff3a]/7 blur-[180px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[550px] bg-[#703fed]/15 blur-[180px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
         {/* Top Header & Billing Toggle */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div className="space-y-4 max-w-2xl">
-            <span className="inline-flex items-center space-x-2 text-xs font-mono font-bold tracking-[0.2em] text-[#d4ff3a] uppercase bg-[#d4ff3a]/10 px-3 py-1 rounded-full border border-[#d4ff3a]/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#d4ff3a] animate-ping" />
+            <span className="inline-flex items-center space-x-2 text-xs font-mono font-bold tracking-[0.2em] text-[#bfaeff] uppercase bg-white/[0.06] px-3 py-1 rounded-full border border-white/10">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8c5ff8] animate-ping" />
               <span>{eyebrow}</span>
             </span>
 
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black font-heading tracking-tight text-white leading-[1.04]">
+            <h2 className="text-4xl sm:text-6xl md:text-7xl font-black font-heading tracking-tight text-white leading-[0.98]">
               {parts.map((p, i) => {
                 if (p.includes("*")) {
-                  const [before, midAndAfter] = p.split("*");
-                  const [highlighted, after] = midAndAfter.split("*");
+                  const segments = p.split(/(\*[^*]+\*)/g);
                   return (
                     <React.Fragment key={i}>
-                      {before}
-                      <span className="relative inline-block text-[#d4ff3a] italic font-black px-1 mx-1">
-                        <span className="relative z-10">{highlighted}</span>
-                        <span className="absolute inset-0 bg-[#d4ff3a]/15 rounded-md -rotate-1" />
-                      </span>
-                      {after}
+                      {segments.map((seg, si) => {
+                        if (seg.startsWith("*") && seg.endsWith("*")) {
+                          const word = seg.slice(1, -1);
+                          return (
+                            <span
+                              key={si}
+                              className="inline-block bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white font-black px-3 py-0.5 rounded-[0.2em] ml-1 leading-none shadow-[0_0_20px_rgba(112,63,237,0.45)]"
+                            >
+                              {word}
+                            </span>
+                          );
+                        }
+                        return seg;
+                      })}
                       {i < parts.length - 1 && <br />}
                     </React.Fragment>
                   );
@@ -129,7 +136,7 @@ export default function RwPricing({
                 onClick={() => setBillingQuarterly(false)}
                 className={`px-5 py-2 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 ${
                   !billingQuarterly
-                    ? "bg-[#d4ff3a] text-black shadow-[0_0_15px_rgba(212,255,58,0.35)]"
+                    ? "bg-[#703fed] text-white shadow-[0_0_15px_rgba(112,63,237,0.5)]"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -141,7 +148,7 @@ export default function RwPricing({
                 onClick={() => setBillingQuarterly(true)}
                 className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 ${
                   billingQuarterly
-                    ? "bg-[#d4ff3a] text-black shadow-[0_0_15px_rgba(212,255,58,0.35)]"
+                    ? "bg-[#703fed] text-white shadow-[0_0_15px_rgba(112,63,237,0.5)]"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -165,15 +172,15 @@ export default function RwPricing({
                 key={plan.num}
                 className={`relative rounded-[32px] p-8 sm:p-10 flex flex-col justify-between space-y-8 transition-all duration-500 ${
                   isFeatured
-                    ? "bg-gradient-to-b from-[#171433] via-[#110e26] to-[#0a0817] border-2 border-[#d4ff3a] shadow-[0_25px_70px_rgba(212,255,58,0.18)] scale-[1.02] z-10"
+                    ? "bg-gradient-to-b from-[#181133] via-[#100b24] to-[#07070d] border-2 border-[#703fed] shadow-[0_25px_70px_rgba(112,63,237,0.25)] scale-[1.02] z-10"
                     : "bg-[#0b0a16] border border-white/[0.08] hover:border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
                 }`}
               >
                 {/* Featured Badge */}
                 {isFeatured && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#d4ff3a] text-black text-xs font-mono font-black uppercase tracking-wider shadow-[0_0_20px_rgba(212,255,58,0.5)] flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Most Popular For Resorts</span>
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#703fed] to-[#8c5ff8] text-white text-xs font-mono font-black uppercase tracking-wider shadow-[0_0_20px_rgba(112,63,237,0.6)] flex items-center gap-1.5 border border-white/20 whitespace-nowrap">
+                    <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                    <span>Most Popular</span>
                   </div>
                 )}
 
@@ -215,7 +222,7 @@ export default function RwPricing({
                     <ul className="space-y-2.5">
                       {plan.features.map((feat, idx) => (
                         <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300 font-sans">
-                          <Check className="w-4 h-4 text-[#d4ff3a] shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-[#8c5ff8] shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -229,7 +236,7 @@ export default function RwPricing({
                     href={`/contact?package=${encodeURIComponent(plan.name)}`}
                     className={`w-full py-4 rounded-full font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 ${
                       isFeatured
-                        ? "bg-[#d4ff3a] hover:bg-[#c2ed2f] text-black shadow-[0_0_25px_rgba(212,255,58,0.4)]"
+                        ? "bg-[#703fed] hover:bg-[#8352ff] text-white shadow-[0_0_25px_rgba(112,63,237,0.5)]"
                         : "bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/10"
                     }`}
                   >

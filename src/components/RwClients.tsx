@@ -362,9 +362,9 @@ export default function RwClients({
         on ? " is-on" : ""
       }${moving ? " is-mv" : " is-park"}`}
       style={{
-        background: "#08090a",
-        color: "#ffffff",
-        padding: "clamp(64px, 5.5vw, 100px) 0",
+        background: "#ececeb",
+        color: "#0d0e10",
+        padding: "clamp(80px, 7vw, 120px) 0",
         overflowX: "clip",
         ...(style || {}),
       }}
@@ -376,12 +376,12 @@ export default function RwClients({
               className="rw-eb is-on"
               style={{
                 fontFamily: "'Geist Mono', monospace",
-                background: "rgba(255, 255, 255, 0.06)",
-                color: "#d4ff3a",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
+                background: "rgba(0, 0, 0, 0.05)",
+                color: "#0d0e10",
+                border: "1px solid rgba(0, 0, 0, 0.1)",
               }}
             >
-              <i style={{ background: "#d4ff3a" }} />
+              <i style={{ background: "#703fed" }} />
               {eyebrow}
             </p>
           )}
@@ -390,8 +390,8 @@ export default function RwClients({
             className="rw-hd is-on"
             style={{
               fontFamily: "'Funnel Display', 'Magnetik', sans-serif",
-              fontSize: phone ? "clamp(38px, 10vw, 48px)" : "clamp(42px, 4.8vw, 68px)",
-              lineHeight: 0.95,
+              fontSize: phone ? "clamp(36px, 9.5vw, 46px)" : "clamp(42px, 4.8vw, 68px)",
+              lineHeight: 1.15,
               fontWeight: 800,
             }}
           >
@@ -402,10 +402,11 @@ export default function RwClients({
                     <span
                       className={`rw-hd-i${w.acc ? " is-acc" : ""}`}
                       style={{
-                        color: w.acc ? "#0d0e10" : "#ffffff",
-                        background: w.acc ? "#d4ff3a" : "transparent",
-                        padding: w.acc ? "0 0.12em" : "0",
-                        borderRadius: w.acc ? "0.15em" : "0",
+                        color: w.acc ? "#ffffff" : "#0d0e10",
+                        background: w.acc ? "linear-gradient(135deg, #703fed 0%, #8c5ff8 100%)" : "transparent",
+                        padding: w.acc ? "0.02em 0.14em" : "0",
+                        borderRadius: w.acc ? "0.18em" : "0",
+                        boxShadow: w.acc ? "0 0 14px rgba(112, 63, 237, 0.35)" : "none",
                       }}
                     >
                       {w.t}
@@ -421,7 +422,7 @@ export default function RwClients({
             <p
               className="rwcl-line"
               style={{
-                color: "rgba(255, 255, 255, 0.7)",
+                color: "#4a4a52",
                 fontSize: 16,
                 lineHeight: 1.6,
                 ...rise(on, 380, 14),
@@ -434,23 +435,23 @@ export default function RwClients({
           <div
             className="rwcl-meta"
             style={{
-              borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+              borderTop: "1px solid rgba(0, 0, 0, 0.12)",
               fontFamily: "'Geist Mono', monospace",
               ...rise(on, 480, 12),
             }}
           >
-            <p className="rwcl-rate" style={{ color: "#ffffff" }}>
-              <span className="rwcl-stars" style={{ color: "#d4ff3a" }} aria-hidden>
+            <p className="rwcl-rate" style={{ color: "#0d0e10" }}>
+              <span className="rwcl-stars" style={{ color: "#0d0e10" }} aria-hidden>
                 ★★★★★
               </span>
               {ratingLine.replace(/^★\s*/, "")}
             </p>
-            <p className="rwcl-read" aria-live="off" style={{ color: "rgba(255, 255, 255, 0.6)" }}>
-              <i className="rwcl-live" style={{ background: "#d4ff3a" }} aria-hidden />
-              <span className="rwcl-read-l" style={{ color: "rgba(255, 255, 255, 0.8)" }}>
+            <p className="rwcl-read" aria-live="off" style={{ color: "#555560" }}>
+              <i className="rwcl-live" style={{ background: "#703fed" }} aria-hidden />
+              <span className="rwcl-read-l" style={{ color: "#0d0e10" }}>
                 {readout}:
               </span>
-              <span ref={rd} className="rwcl-read-v" style={{ color: "#d4ff3a", fontWeight: 700 }}>
+              <span ref={rd} className="rwcl-read-v" style={{ color: "#0d0e10", fontWeight: 700 }}>
                 {names[[...parked][0] ?? 0]} · {nums[([...parked][0] ?? 0) % Math.max(1, nums.length)] || ""}
               </span>
             </p>
@@ -464,8 +465,8 @@ export default function RwClients({
             role="img"
             aria-label={`Client radar: ${names.join(", ")}`}
             style={{
-              border: "1px solid rgba(255, 255, 255, 0.12)",
-              background: "radial-gradient(circle, rgba(14, 14, 26, 0.8) 0%, rgba(8, 9, 10, 0.95) 70%)",
+              border: "1px solid rgba(0, 0, 0, 0.14)",
+              background: "#ececeb",
             }}
           >
             <div className="rwcl-grid" aria-hidden />
@@ -476,19 +477,19 @@ export default function RwClients({
                   cx="100"
                   cy="100"
                   r={92 * f}
-                  stroke={i === 3 ? "rgba(212, 255, 58, 0.4)" : "rgba(255, 255, 255, 0.12)"}
+                  stroke={i === 3 ? "rgba(0, 0, 0, 0.25)" : "rgba(0, 0, 0, 0.1)"}
                   strokeWidth={i === 3 ? "0.8" : "0.5"}
                   fill="none"
                 />
               ))}
               <path
                 d="M100 6V194M6 100H194"
-                stroke="rgba(255, 255, 255, 0.1)"
+                stroke="rgba(0, 0, 0, 0.08)"
                 strokeWidth="0.5"
               />
               <path
                 d="M34.9 34.9L165.1 165.1M165.1 34.9L34.9 165.1"
-                stroke="rgba(255, 255, 255, 0.08)"
+                stroke="rgba(0, 0, 0, 0.06)"
                 strokeDasharray="1 2.2"
                 strokeWidth="0.5"
               />
@@ -504,7 +505,7 @@ export default function RwClients({
                     y1={100 - Math.cos(a) * r1}
                     x2={100 + Math.sin(a) * r2}
                     y2={100 - Math.cos(a) * r2}
-                    stroke={long ? "rgba(212, 255, 58, 0.5)" : "rgba(255, 255, 255, 0.2)"}
+                    stroke={long ? "rgba(0, 0, 0, 0.35)" : "rgba(0, 0, 0, 0.15)"}
                     strokeWidth={long ? "0.6" : "0.4"}
                   />
                 );
@@ -518,7 +519,7 @@ export default function RwClients({
                   className={`rwcl-deg rwcl-deg-${i}`}
                   style={{
                     fontFamily: "'Geist Mono', monospace",
-                    color: "rgba(255, 255, 255, 0.5)",
+                    color: "rgba(0, 0, 0, 0.45)",
                     fontSize: 10,
                   }}
                   aria-hidden
@@ -535,9 +536,9 @@ export default function RwClients({
                   fontFamily: "'Geist Mono', monospace",
                   left: `${50 + Math.sin(0.698) * 46 * (0.25 * (i + 1))}%`,
                   top: `${50 - Math.cos(0.698) * 46 * (0.25 * (i + 1))}%`,
-                  color: "#d4ff3a",
-                  background: "rgba(8, 9, 10, 0.8)",
-                  border: "1px solid rgba(212, 255, 58, 0.2)",
+                  color: "#0d0e10",
+                  background: "rgba(255, 255, 255, 0.9)",
+                  border: "1px solid rgba(0, 0, 0, 0.12)",
                   fontSize: 10,
                 }}
                 aria-hidden
@@ -552,14 +553,14 @@ export default function RwClients({
               style={{
                 transform: `rotate(${PARK}deg)`,
                 background:
-                  "conic-gradient(from 285deg, transparent 0deg, rgba(212, 255, 58, 0.08) 30deg, rgba(212, 255, 58, 0.4) 68deg, rgba(212, 255, 58, 0.85) 75deg, transparent 75.2deg)",
+                  "conic-gradient(from 285deg, transparent 0deg, rgba(140, 95, 248, 0.08) 30deg, rgba(140, 95, 248, 0.45) 68deg, rgba(140, 95, 248, 0.9) 75deg, transparent 75.2deg)",
               }}
               aria-hidden
             >
               <i
                 className="rwcl-edge"
                 style={{
-                  background: "linear-gradient(0deg, rgba(212, 255, 58, 0.2), #d4ff3a)",
+                  background: "linear-gradient(0deg, rgba(140, 95, 248, 0.2), #8c5ff8)",
                 }}
               />
             </div>
@@ -567,12 +568,12 @@ export default function RwClients({
             <span
               className="rwcl-core"
               style={{
-                background: "#08090a",
-                boxShadow: "0 0 0 4px #d4ff3a, 0 0 0 6px rgba(212, 255, 58, 0.3)",
+                background: "#ececeb",
+                boxShadow: "0 0 0 3px #0d0e10, 0 0 0 6px #703fed",
               }}
               aria-hidden
             >
-              <i />
+              <i style={{ background: "#703fed" }} />
             </span>
 
             {names.map((nm, i) => {
@@ -590,11 +591,12 @@ export default function RwClients({
                   }`}
                   style={{ left: `${x}%`, top: `${y}%` }}
                 >
-                  <i className="rwcl-dot" aria-hidden />
+                  <i className="rwcl-dot" style={{ background: "#0d0e10" }} aria-hidden />
                   <span
                     className="rwcl-nm"
                     style={{
-                      color: "rgba(255, 255, 255, 0.85)",
+                      color: "#0d0e10",
+                      fontWeight: 600,
                       fontFamily:
                         st === "mono"
                           ? "'Geist Mono', monospace"
@@ -609,7 +611,7 @@ export default function RwClients({
                       style={{
                         fontFamily: "'Geist Mono', monospace",
                         background: "#ff3e88",
-                        color: "#0d0e10",
+                        color: "#ffffff",
                       }}
                     >
                       {nums[i % Math.max(1, nums.length)]}
